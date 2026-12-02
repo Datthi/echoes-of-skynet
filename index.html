@@ -312,6 +312,16 @@
       box-shadow: 0 0 0 2px #050609, 0 0 0 3.5px #ffffff;
       transform: scale(1.12);
     }
+    .theme-dot-rainbow {
+      background: conic-gradient(from 0deg, #ef233c, #f59e0b, #22c55e, #38bdf8, #a855f7, #ef233c);
+    }
+    @keyframes rainbowSpin {
+      from { transform: scale(1.12) rotate(0deg); }
+      to   { transform: scale(1.12) rotate(360deg); }
+    }
+    .theme-dot-rainbow.is-active {
+      animation: rainbowSpin 5s linear infinite;
+    }
 
     /* Active section highlight in fixed top navigation bar */
     .nav-section-link {
@@ -488,12 +498,13 @@
             <span id="label-sound" class="hidden md:inline">MUSIC: ON</span>
           </button>
 
-          <!-- 4 Dark Color Theme Options -->
+          <!-- 4 Dark Color Theme Options + Rainbow Auto-Randomizer -->
           <div id="theme-switcher" class="flex items-center gap-1.5 sm:gap-2 rounded border border-white/15 bg-black/55 px-2 sm:px-2.5 py-1.5" role="group" aria-label="Choose color theme">
             <button type="button" data-theme-pick="red" class="theme-dot is-active h-4 w-4 rounded-full bg-[#ef233c]" title="Red Theme" aria-label="Red Theme"></button>
             <button type="button" data-theme-pick="blue" class="theme-dot h-4 w-4 rounded-full bg-[#38bdf8]" title="Blue Theme" aria-label="Blue Theme"></button>
             <button type="button" data-theme-pick="purple" class="theme-dot h-4 w-4 rounded-full bg-[#a855f7]" title="Purple Theme" aria-label="Purple Theme"></button>
             <button type="button" data-theme-pick="green" class="theme-dot h-4 w-4 rounded-full bg-[#22c55e]" title="Green Theme" aria-label="Green Theme"></button>
+            <button type="button" data-theme-pick="rainbow" class="theme-dot theme-dot-rainbow h-4 w-4 rounded-full" title="Rainbow Auto (Random Colors)" aria-label="Rainbow Auto Random Colors"></button>
           </div>
         </div>
       </div>
@@ -4328,20 +4339,59 @@
 
       // 4-Color Dark HUD Theme Engine (Red, Blue, Purple, Green)
       const THEME_KEY = 'echoes_of_skynet_theme_v1';
+      const BASE_THEMES = ['red', 'blue', 'purple', 'green'];
       const THEME_NAMES = {
         red: 'RED DARK (T-800 CRIMSON)',
         blue: 'BLUE DARK (CYBERDYNE PLASMA)',
         purple: 'PURPLE DARK (NEURAL VIOLET)',
-        green: 'GREEN DARK (RESISTANCE TERMINAL)'
+        green: 'GREEN DARK (RESISTANCE TERMINAL)',
+        rainbow: 'RAINBOW AUTO (RANDOM COLORS)'
       };
 
       const ThemeEngine = {
         current: 'red',
+        mode: 'red',
+        rainbowTimerId: null,
+        RAINBOW_INTERVAL_MS: 8000,
+
+        pickRandomBase() {
+          const candidates = BASE_THEMES.filter((t) => t !== this.current);
+          return candidates[Math.floor(Math.random() * candidates.length)] || 'red';
+        },
+
+        stopRainbow() {
+          if (this.rainbowTimerId) {
+            clearInterval(this.rainbowTimerId);
+            this.rainbowTimerId = null;
+          }
+        },
+
+        startRainbow() {
+          this.stopRainbow();
+          const first = this.pickRandomBase();
+          this.current = first;
+          document.documentElement.setAttribute('data-theme', first);
+          this.rainbowTimerId = setInterval(() => {
+            if (document.hidden || this.mode !== 'rainbow') return;
+            const next = this.pickRandomBase();
+            this.current = next;
+            document.documentElement.setAttribute('data-theme', next);
+          }, this.RAINBOW_INTERVAL_MS);
+        },
+
         apply(theme, announce = false) {
           const valid = theme in THEME_NAMES ? theme : 'red';
-          this.current = valid;
-          document.documentElement.setAttribute('data-theme', valid);
+          this.mode = valid;
           Storage.set(THEME_KEY, valid);
+
+          if (valid === 'rainbow') {
+            this.startRainbow();
+          } else {
+            this.stopRainbow();
+            this.current = valid;
+            document.documentElement.setAttribute('data-theme', valid);
+          }
+
           document.querySelectorAll('[data-theme-pick]').forEach((btn) => {
             btn.classList.toggle('is-active', btn.dataset.themePick === valid);
           });
@@ -4350,6 +4400,7 @@
             showToast(`HUD THEME: ${THEME_NAMES[valid]}`);
           }
         },
+
         init() {
           const saved = Storage.get(THEME_KEY, 'red');
           this.apply(saved, false);
