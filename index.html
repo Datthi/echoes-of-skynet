@@ -459,61 +459,50 @@
           <div id="hero-reel-stage" class="absolute inset-0 overflow-hidden bg-black">
             <img id="hero-reel-a" src="./assets/hero.webp" alt="Terminator T-800 optical cinema reel" class="reel-layer is-visible motion-0" />
             <img id="hero-reel-b" src="./assets/skynet_2029.webp" alt="" class="reel-layer" />
-            <!-- Optional real MP4/WebM background video if user adds a direct URL -->
             <video id="hero-custom-video" class="hidden absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline></video>
             <!-- Readability Gradients -->
-            <div class="absolute inset-0 bg-gradient-to-r from-[#050609]/94 via-[#050609]/76 to-[#050609]/25"></div>
-            <div class="absolute inset-0 bg-gradient-to-t from-[#050609]/92 via-transparent to-[#050609]/50"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-[#050609]/92 via-[#050609]/70 to-[#050609]/20"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-[#050609]/90 via-transparent to-[#050609]/45"></div>
             <div class="hud-scan-beam"></div>
           </div>
 
           <!-- Top Telemetry Strip -->
-          <div class="relative z-10 flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-black/40 px-5 py-2.5 font-mono-hud text-xs text-slate-300">
-            <div class="flex items-center gap-3">
+          <div class="relative z-10 flex items-center justify-between gap-2 border-b border-white/10 bg-black/40 px-5 py-2 font-mono-hud text-xs text-slate-300">
+            <div class="flex items-center gap-2.5">
               <span class="text-[var(--t-red)] font-semibold">SYS.OPTICS // ONLINE</span>
-              <span class="hidden sm:inline text-slate-500">|</span>
-              <span id="hero-handle-display" class="hidden sm:inline text-slate-200">@Echoes_of_Skynet</span>
+              <span id="hero-handle-display" class="hidden sm:inline text-slate-400">@Echoes_of_Skynet</span>
             </div>
-            <div class="flex items-center gap-4 text-slate-400">
-              <span>TARGET: <strong class="text-slate-100">RESISTANCE</strong></span>
-              <span id="hud-clock" class="text-[var(--t-accent-soft)]">00:00:00</span>
-            </div>
+            <span id="hud-clock" class="text-[var(--t-accent-soft)]">00:00:00</span>
           </div>
 
           <!-- Hero Main Copy -->
-          <div class="relative z-10 px-5 py-10 sm:px-9 sm:py-14 max-w-2xl space-y-5">
-            <p class="font-mono-hud text-xs uppercase tracking-[0.2em] text-[var(--t-accent-soft)]">
-              // ECHOES OF SKYNET • OFFICIAL CHANNEL HQ
-            </p>
+          <div class="relative z-10 px-5 py-12 sm:px-9 sm:py-16 max-w-2xl space-y-5">
             <h1 id="hero-title-display" class="text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.06] text-white">
               CAN YOU SURVIVE SKYNET?
             </h1>
-            <p id="hero-subtitle-display" class="text-sm sm:text-base leading-relaxed text-slate-200 max-w-xl">
-              Welcome to <strong class="text-white">Echoes of Skynet</strong> — the official portal for Terminator lore, future-war breakdowns, and cinematic episodes, featuring our interactive <strong class="text-white">T-800 HUD Trivia Quiz</strong>.
+            <p id="hero-subtitle-display" class="text-sm sm:text-lg leading-relaxed text-slate-200 max-w-xl">
+              Terminator films, Future War lore &amp; the interactive T-800 Quiz.
             </p>
 
-            <div class="flex flex-wrap items-center gap-3 pt-2">
+            <div class="flex flex-wrap items-center gap-3 pt-1">
               <a href="#quiz" id="cta-start-quiz" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <circle cx="12" cy="12" r="9" />
                   <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
                 </svg>
-                LAUNCH T-800 QUIZ
+                PLAY T-800 QUIZ
               </a>
               <a href="https://youtu.be/wpGskznbjMk" id="cta-watch-trailer" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider border-[rgba(var(--t-accent-rgb),0.55)]">
                 <svg class="h-4 w-4 text-[var(--t-red)]" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
                 </svg>
-                WATCH TRAILER ON YOUTUBE ↗
-              </a>
-              <a href="https://www.youtube.com/@Echoes_of_Skynet" id="cta-watch-videos" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider">
-                @ECHOES_OF_SKYNET ↗
+                WATCH TRAILER ↗
               </a>
             </div>
           </div>
 
-          <!-- Bottom Live 10-Clip Randomized Cinema Feed HUD Scrubber -->
-          <div class="relative z-10 border-t border-white/10 bg-black/55 backdrop-blur-sm px-5 py-3 space-y-2.5">
+          <!-- Bottom Live 10-Clip Cinema Feed Bar -->
+          <div class="relative z-10 border-t border-white/10 bg-black/55 backdrop-blur-sm px-5 py-2.5 space-y-2">
             <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
               <div class="flex items-center gap-2.5 min-w-0">
                 <span class="inline-flex items-center gap-1.5 rounded bg-[rgba(var(--t-accent-rgb),0.2)] border border-[rgba(var(--t-accent-rgb),0.45)] px-2 py-0.5 text-[var(--t-accent-light)] font-bold shrink-0">
@@ -523,79 +512,41 @@
                 <span id="reel-scene-label" class="truncate text-white font-bold uppercase tracking-wider">MODEL 101 OPTICAL CORE</span>
               </div>
 
-              <div class="flex items-center gap-2">
-                <button id="btn-reel-shuffle" type="button" class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-2 py-0.5 text-[var(--t-accent-light)] hover:border-[var(--t-red)] hover:text-white transition" title="Roll 10 new random scenes from the 55-image archive">
-                  ↻ SHUFFLE
-                </button>
+              <div class="flex items-center gap-1.5">
                 <button id="btn-reel-prev" type="button" class="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-slate-300 hover:border-[var(--t-red)] hover:text-white transition" title="Previous scene">
-                  ◂ PREV
+                  ◂
                 </button>
                 <button id="btn-reel-playpause" type="button" class="rounded border border-white/15 bg-white/5 px-2.5 py-0.5 text-slate-200 hover:border-[var(--t-red)] hover:text-white transition">
                   PAUSE
                 </button>
                 <button id="btn-reel-next" type="button" class="rounded border border-white/15 bg-white/5 px-2 py-0.5 text-slate-300 hover:border-[var(--t-red)] hover:text-white transition" title="Next scene">
-                  NEXT ▸
+                  ▸
                 </button>
               </div>
             </div>
 
-            <!-- 10 Interactive Clip Progress Segments -->
-            <div id="reel-scrubber" class="grid grid-cols-10 gap-1.5" role="tablist" aria-label="Background reel clips"></div>
+            <!-- 10 Visual Clip Progress Segments -->
+            <div id="reel-scrubber" class="grid grid-cols-10 gap-1.5" aria-hidden="true"></div>
           </div>
-        </div>
-
-        <!-- Official YouTube Channel + Live Chat Quick Strip -->
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <a id="social-link-youtube" href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hud-btn-steel flex items-center justify-between rounded-md px-5 py-3.5 border-[rgba(var(--t-accent-rgb),0.35)]">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-[rgba(var(--t-accent-rgb),0.2)] text-[var(--t-red)]">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-              </span>
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-bold text-white truncate">Official YouTube Channel</div>
-                <div class="font-mono-hud text-xs text-[var(--t-accent-light)] truncate">youtube.com/@Echoes_of_Skynet</div>
-              </div>
-            </div>
-            <span class="font-mono-hud shrink-0 rounded bg-[rgba(var(--t-accent-rgb),0.2)] px-2.5 py-1 text-xs font-bold text-white">SUBSCRIBE ↗</span>
-          </a>
-
-          <a href="#live-chat" class="hud-btn-steel flex items-center justify-between rounded-md px-5 py-3.5">
-            <div class="flex items-center gap-3 min-w-0">
-              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded bg-emerald-500/15 text-emerald-400">
-                <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                  <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-                </svg>
-              </span>
-              <div class="min-w-0">
-                <div class="text-xs sm:text-sm font-bold text-white truncate">Resistance Live Chat</div>
-                <div class="font-mono-hud flex items-center gap-1.5 text-xs text-slate-400 truncate">
-                  <span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                  <span>COMMUNITY COMMS ONLINE</span>
-                </div>
-              </div>
-            </div>
-            <span class="font-mono-hud shrink-0 text-xs font-semibold text-slate-300">OPEN CHAT ↓</span>
-          </a>
         </div>
       </section>
 
-      <!-- SECTION 1.5: GLOBAL HUMANITY SCAN (PRE-SKYNET VS POST-JUDGMENT DAY) -->
+      <!-- SECTION 1.5: GLOBAL HUMANITY SCAN -->
       <section id="telemetry" class="scroll-mt-20 space-y-3">
         <div class="flex items-center gap-2.5">
           <span class="rec-dot inline-block h-2 w-2 rounded-full bg-[var(--t-red)]"></span>
           <p class="font-mono-hud text-xs uppercase tracking-[0.16em] text-slate-300">
-            // SKYNET SATELLITE UPLINK • <span class="text-white font-bold">GLOBAL HUMANITY SCAN</span>
+            // <span class="text-white font-bold">SKYNET HUMANITY SCAN</span>
           </p>
         </div>
 
-        <!-- Immersive Lore Telemetry: Current Earth Population vs After Skynet -->
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <!-- Left: Current Earth Population (Pre-Skynet) -->
+          <!-- Left: Current Earth Population -->
           <div class="hud-frame rounded-lg p-4 space-y-2.5 bg-[#070b11]/95">
             <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
               <span class="inline-flex items-center gap-1.5 text-emerald-300 font-bold uppercase tracking-wider">
                 <span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                CURRENT EARTH POPULATION
+                EARTH POPULATION
               </span>
               <span id="stat-pop-current-delta" class="rounded border border-emerald-500/35 bg-emerald-500/12 px-2 py-0.5 text-[11px] text-emerald-300 font-semibold">
                 +2.3 / SEC LIVE
@@ -610,26 +561,26 @@
               <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div class="h-full w-full bg-gradient-to-r from-emerald-500 to-teal-300"></div>
               </div>
-              <div class="font-mono-hud flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
-                <span>PRE-SKYNET HUMAN BIOSIGNATURES</span>
-                <span class="text-emerald-300 font-semibold">SPECIES INTEGRITY: 100.0%</span>
+              <div class="font-mono-hud flex items-center justify-between text-[11px] text-slate-400">
+                <span>PRE-SKYNET</span>
+                <span class="text-emerald-300 font-semibold">100.0%</span>
               </div>
             </div>
           </div>
 
-          <!-- Right: Population After Skynet (Post-Judgment Day) -->
+          <!-- Right: Population After Skynet -->
           <div id="card-pop-skynet" class="hud-frame rounded-lg p-4 space-y-2.5 bg-[#0d070a]/95 border-[rgba(var(--t-accent-rgb),0.45)] transition">
             <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
               <span class="inline-flex items-center gap-1.5 text-[var(--t-accent-light)] font-bold uppercase tracking-wider">
                 <span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-[var(--t-red)]"></span>
-                POPULATION AFTER SKYNET
+                AFTER SKYNET
               </span>
               <div class="flex items-center gap-1.5">
                 <span id="stat-pop-skynet-delta" class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2 py-0.5 text-[11px] text-[var(--t-accent-light)] font-semibold">
-                  -14 / SEC • HK PATROLS
+                  -14 / SEC
                 </span>
-                <button id="btn-sim-judgment" type="button" class="hud-btn-primary rounded px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider" title="Simulate Judgment Day nuclear impact in real time">
-                  ☢ SIMULATE JUDGMENT DAY
+                <button id="btn-sim-judgment" type="button" class="hud-btn-primary rounded px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider" title="Simulate Judgment Day">
+                  ☢ SIMULATE
                 </button>
               </div>
             </div>
@@ -639,7 +590,7 @@
                 2,841,920,115
               </div>
               <span id="stat-pop-skynet-status" class="font-mono-hud text-[10px] uppercase text-amber-300">
-                POST-JUDGMENT DAY • FUTURE WAR
+                FUTURE WAR
               </span>
             </div>
 
@@ -647,9 +598,9 @@
               <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                 <div id="stat-pop-skynet-bar" class="h-full bg-[var(--t-red)] transition-all duration-200" style="width: 34.4%;"></div>
               </div>
-              <div id="stat-pop-skynet-meta" class="font-mono-hud flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+              <div id="stat-pop-skynet-meta" class="font-mono-hud flex items-center justify-between text-[11px] text-slate-400">
                 <span>SURVIVORS: <strong class="text-white">34.4%</strong></span>
-                <span class="text-[var(--t-accent-soft)]">WIPED OUT: <strong>5.42B (65.6%)</strong></span>
+                <span class="text-[var(--t-accent-soft)]">WIPED OUT: <strong>65.6%</strong></span>
               </div>
             </div>
           </div>
@@ -660,112 +611,90 @@
       <section id="quiz" class="scroll-mt-20 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// 260-QUESTION ARCHIVE • 4 DIFFICULTY LEVELS</p>
-            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">T-800 QUIZ: SKYNET PROTOCOL</h2>
-          </div>
-          <div class="font-mono-hud text-xs text-slate-400">
-            KEYS: <span class="rounded border border-white/15 bg-black/50 px-1.5 py-0.5 text-slate-200">A–G</span> / <span class="rounded border border-white/15 bg-black/50 px-1.5 py-0.5 text-slate-200">1–7</span> / <span class="rounded border border-white/15 bg-black/50 px-1.5 py-0.5 text-slate-200">TYPE</span> • <span class="rounded border border-white/15 bg-black/50 px-1.5 py-0.5 text-slate-200">ENTER</span>
+            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// 260 QUESTIONS • 4 LEVELS</p>
+            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">T-800 QUIZ</h2>
           </div>
         </div>
 
         <div class="hud-frame rounded-lg overflow-hidden">
           <!-- QUIZ VIEW A: MISSION BRIEFING -->
-          <div id="quiz-screen-start" class="p-5 sm:p-8 space-y-6">
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-              <div class="lg:col-span-8 space-y-5">
-                <div>
-                  <label for="input-player-name" class="font-mono-hud block text-xs uppercase tracking-wider text-slate-400 mb-2">
-                    OPERATIVE CALLSIGN (DISPLAYED ON LEADERBOARD)
+          <div id="quiz-screen-start" class="p-5 sm:p-7 space-y-5">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+              <div class="lg:col-span-8 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center gap-3">
+                  <label for="input-player-name" class="font-mono-hud shrink-0 text-xs uppercase tracking-wider text-slate-400">
+                    CALLSIGN
                   </label>
                   <input
                     id="input-player-name"
                     type="text"
                     maxlength="20"
                     placeholder="EX: CONNOR_2029"
-                    class="font-mono-hud w-full sm:max-w-sm rounded border border-white/15 bg-[#07090e]/90 px-3.5 py-2.5 text-sm uppercase tracking-wider text-white placeholder-slate-500 focus:border-[var(--t-red)] focus:outline-none"
+                    class="font-mono-hud w-full sm:max-w-xs rounded border border-white/15 bg-[#07090e]/90 px-3.5 py-2 text-sm uppercase tracking-wider text-white placeholder-slate-500 focus:border-[var(--t-red)] focus:outline-none"
                   />
                 </div>
 
-                <!-- 4-Level Quiz Difficulty Selector -->
-                <div class="space-y-2.5">
-                  <div class="font-mono-hud flex flex-wrap items-center justify-between gap-2 text-xs uppercase tracking-wider text-slate-400">
-                    <span>SELECT QUIZ DIFFICULTY (4 LEVELS • 10 TARGETS / MATCH)</span>
-                    <span class="rounded border border-[rgba(var(--t-accent-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.12)] px-2 py-0.5 text-[11px] font-bold text-[var(--t-accent-light)]">260 QUESTIONS</span>
-                  </div>
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="difficulty-selector">
-                    <button type="button" data-diff="1" class="diff-card text-left rounded-md border border-emerald-500/80 bg-emerald-500/14 p-4 transition">
-                      <div class="font-mono-hud flex items-center justify-between text-xs text-emerald-300 font-bold mb-1.5">
-                        <span>LEVEL 01</span>
-                        <span>30s • 1.0x PTS</span>
-                      </div>
-                      <div class="text-sm font-bold text-white mb-1">Recruit (Easy)</div>
-                      <div class="font-mono-hud inline-block rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] font-bold text-emerald-300 mb-1.5">3 OPTIONS (A–C) • 70 POOL</div>
-                      <p class="text-xs text-slate-300 leading-relaxed">
-                        Iconic quotes, main characters, and essential Terminator lore with 3 choices per question.
-                      </p>
-                    </button>
+                <!-- 4-Level Visual Difficulty Selector -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="difficulty-selector">
+                  <button type="button" data-diff="1" class="diff-card text-left rounded-md border border-emerald-500/80 bg-emerald-500/14 p-4 transition">
+                    <div class="font-mono-hud flex items-center justify-between text-xs text-emerald-300 font-bold mb-1">
+                      <span>LVL 01</span>
+                      <span>30s • 1.0x</span>
+                    </div>
+                    <div class="text-base font-black text-white">Recruit (Easy)</div>
+                    <div class="font-mono-hud text-[11px] text-emerald-300/90 mt-1">3 CHOICES (A–C)</div>
+                  </button>
 
-                    <button type="button" data-diff="2" class="diff-card text-left rounded-md border border-white/10 bg-[#0d111a]/85 p-4 hover:border-amber-400/60 transition">
-                      <div class="font-mono-hud flex items-center justify-between text-xs text-amber-300 font-bold mb-1.5">
-                        <span>LEVEL 02</span>
-                        <span>20s • 1.5x PTS</span>
-                      </div>
-                      <div class="text-sm font-bold text-white mb-1">Commander (Medium)</div>
-                      <div class="font-mono-hud inline-block rounded bg-amber-500/20 px-1.5 py-0.5 text-[10px] font-bold text-amber-300 mb-1.5">5 OPTIONS (A–E) • 70 POOL</div>
-                      <p class="text-xs text-slate-400 leading-relaxed">
-                        Dates, weapons, Cyberdyne lore, and series trivia with 5 choices to make guessing harder.
-                      </p>
-                    </button>
+                  <button type="button" data-diff="2" class="diff-card text-left rounded-md border border-white/10 bg-[#0d111a]/85 p-4 hover:border-amber-400/60 transition">
+                    <div class="font-mono-hud flex items-center justify-between text-xs text-amber-300 font-bold mb-1">
+                      <span>LVL 02</span>
+                      <span>20s • 1.5x</span>
+                    </div>
+                    <div class="text-base font-black text-white">Commander (Medium)</div>
+                    <div class="font-mono-hud text-[11px] text-amber-300/90 mt-1">5 CHOICES (A–E)</div>
+                  </button>
 
-                    <button type="button" data-diff="3" class="diff-card text-left rounded-md border border-white/10 bg-[#0d111a]/85 p-4 hover:border-[rgba(var(--t-accent-rgb),0.7)] transition">
-                      <div class="font-mono-hud flex items-center justify-between text-xs text-[var(--t-accent-soft)] font-bold mb-1.5">
-                        <span>LEVEL 03</span>
-                        <span>12s • 2.2x PTS</span>
-                      </div>
-                      <div class="text-sm font-bold text-white mb-1">Skynet Core (Hard)</div>
-                      <div class="font-mono-hud inline-block rounded bg-[rgba(var(--t-accent-rgb),0.22)] px-1.5 py-0.5 text-[10px] font-bold text-[var(--t-accent-light)] mb-1.5">7 OPTIONS (A–G) • 70 POOL</div>
-                      <p class="text-xs text-slate-400 leading-relaxed">
-                        Deep-cut specs, filming secrets, and 7 choices per target — almost impossible to guess!
-                      </p>
-                    </button>
+                  <button type="button" data-diff="3" class="diff-card text-left rounded-md border border-white/10 bg-[#0d111a]/85 p-4 hover:border-[rgba(var(--t-accent-rgb),0.7)] transition">
+                    <div class="font-mono-hud flex items-center justify-between text-xs text-[var(--t-accent-soft)] font-bold mb-1">
+                      <span>LVL 03</span>
+                      <span>12s • 2.2x</span>
+                    </div>
+                    <div class="text-base font-black text-white">Skynet Core (Hard)</div>
+                    <div class="font-mono-hud text-[11px] text-[var(--t-accent-light)] mt-1">7 CHOICES (A–G)</div>
+                  </button>
 
-                    <button type="button" data-diff="4" class="diff-card text-left rounded-md border border-white/10 bg-[#0d111a]/85 p-4 hover:border-fuchsia-400/80 transition">
-                      <div class="font-mono-hud flex items-center justify-between text-xs text-fuchsia-300 font-bold mb-1.5">
-                        <span>☢ LEVEL 04</span>
-                        <span>20s • 3.5x PTS</span>
-                      </div>
-                      <div class="text-sm font-black uppercase text-white mb-1">INSANE: Skynet Nuclear Warfare</div>
-                      <div class="font-mono-hud inline-block rounded bg-fuchsia-500/25 border border-fuchsia-400/40 px-1.5 py-0.5 text-[10px] font-bold text-fuchsia-200 mb-1.5">TYPE ANSWER • ZERO OPTIONS • 50 POOL</div>
-                      <p class="text-xs text-slate-300 leading-relaxed">
-                        No multiple choices at all — you must type the exact answer manually on the terminal before nuclear countdown hits zero!
-                      </p>
-                    </button>
-                  </div>
+                  <button type="button" data-diff="4" class="diff-card text-left rounded-md border border-white/10 bg-[#0d111a]/85 p-4 hover:border-fuchsia-400/80 transition">
+                    <div class="font-mono-hud flex items-center justify-between text-xs text-fuchsia-300 font-bold mb-1">
+                      <span>☢ LVL 04</span>
+                      <span>20s • 3.5x</span>
+                    </div>
+                    <div class="text-base font-black uppercase text-white">INSANE: Nuclear</div>
+                    <div class="font-mono-hud text-[11px] text-fuchsia-300 mt-1">TYPE ANSWER • NO OPTIONS</div>
+                  </button>
                 </div>
               </div>
 
-              <!-- Tactical Loadout Card -->
-              <div class="lg:col-span-4 rounded-md border border-white/10 bg-[#070a10]/90 p-4 space-y-4">
-                <div class="font-mono-hud flex items-center justify-between border-b border-white/10 pb-2.5 text-xs">
-                  <span class="text-[var(--t-red)] font-bold">TACTICAL MODULES</span>
-                  <span class="text-slate-500">1 USE / MATCH</span>
+              <!-- Compact Powerups + Launch Card -->
+              <div class="lg:col-span-4 rounded-md border border-white/10 bg-[#070a10]/90 p-4 flex flex-col justify-between gap-4">
+                <div class="space-y-2.5">
+                  <div class="font-mono-hud text-xs text-[var(--t-red)] font-bold uppercase">POWERUPS (1x EACH)</div>
+                  <div class="space-y-2 font-mono-hud text-xs">
+                    <div class="flex items-center justify-between rounded bg-black/50 border border-white/10 px-3 py-2">
+                      <span class="text-[var(--t-accent-soft)] font-bold">50/50</span>
+                      <span class="text-slate-300">CUT WRONG OPTIONS</span>
+                    </div>
+                    <div class="flex items-center justify-between rounded bg-black/50 border border-white/10 px-3 py-2">
+                      <span class="text-sky-300 font-bold">FREEZE</span>
+                      <span class="text-slate-300">STOP TIMER</span>
+                    </div>
+                    <div class="flex items-center justify-between rounded bg-black/50 border border-white/10 px-3 py-2">
+                      <span class="text-amber-300 font-bold">HINT</span>
+                      <span class="text-slate-300">ARCHIVE CLUE</span>
+                    </div>
+                  </div>
                 </div>
-                <ul class="space-y-3 text-xs">
-                  <li class="flex items-start gap-2.5">
-                    <span class="font-mono-hud shrink-0 rounded bg-[rgba(var(--t-accent-rgb),0.15)] px-1.5 py-0.5 text-[var(--t-accent-soft)] font-bold">50/50</span>
-                    <span class="text-slate-300"><strong class="text-white">Optical Scanner:</strong> eliminates half of false targets — or decrypts 50% of letters on Level 04!</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="font-mono-hud shrink-0 rounded bg-sky-500/15 px-1.5 py-0.5 text-sky-300 font-bold">FREEZE</span>
-                    <span class="text-slate-300"><strong class="text-white">Temporal Lock:</strong> freezes the countdown timer on the current question.</span>
-                  </li>
-                  <li class="flex items-start gap-2.5">
-                    <span class="font-mono-hud shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-amber-300 font-bold">HINT</span>
-                    <span class="text-slate-300"><strong class="text-white">Skynet Archive:</strong> pulls a direct intel clue from the database.</span>
-                  </li>
-                </ul>
 
-                <button id="btn-launch-quiz" type="button" class="hud-btn-primary font-mono-hud w-full rounded py-3 text-sm font-bold uppercase tracking-wider">
+                <button id="btn-launch-quiz" type="button" class="hud-btn-primary font-mono-hud w-full rounded py-3.5 text-sm font-bold uppercase tracking-wider">
                   START QUIZ →
                 </button>
               </div>
@@ -931,56 +860,31 @@
         <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
       </section>
 
-      <!-- SECTION 4: TERMINATOR MOVIES (VISUAL WATCH SEQUENCE & PLATFORMS) -->
+      <!-- SECTION 4: TERMINATOR MOVIES (VISUAL WATCH SEQUENCE) -->
       <section id="terminator-movies" class="scroll-mt-20 space-y-4">
-        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-3">
+        <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// WATCH ORDER &amp; STREAMING</p>
             <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">TERMINATOR MOVIES</h2>
           </div>
-
-          <!-- Interactive Watch-Order Filter -->
-          <div id="movies-order-tabs" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 font-mono-hud text-xs">
-            <button type="button" data-order="release" class="movie-order-btn rounded border border-[var(--t-red)] bg-[rgba(var(--t-accent-rgb),0.25)] px-3 py-1.5 text-white font-semibold">ALL (ORDER)</button>
-            <button type="button" data-order="cameron" class="movie-order-btn rounded border border-white/10 bg-black/50 px-3 py-1.5 text-slate-300 hover:border-white/25">CAMERON CANON</button>
-            <button type="button" data-order="futurewar" class="movie-order-btn rounded border border-white/10 bg-black/50 px-3 py-1.5 text-slate-300 hover:border-white/25">FUTURE WAR</button>
-            <button type="button" data-order="series" class="movie-order-btn rounded border border-white/10 bg-black/50 px-3 py-1.5 text-slate-300 hover:border-white/25">SERIES</button>
-          </div>
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs text-slate-400">
-          <div id="movies-order-note">ORDER: <span class="text-white">1984 → 1991 → 2003 → 2009 → 2015 → 2019</span></div>
-          <a href="https://www.justwatch.com/us/search?q=terminator" target="_blank" rel="noopener noreferrer" class="text-[var(--t-accent-soft)] hover:text-white font-semibold">CHECK STREAMING IN MY COUNTRY ↗</a>
+          <a href="https://www.justwatch.com/us/search?q=terminator" target="_blank" rel="noopener noreferrer" class="font-mono-hud text-xs text-[var(--t-accent-soft)] hover:text-white font-semibold uppercase">
+            STREAMING BY COUNTRY ↗
+          </a>
         </div>
 
         <div id="terminator-movies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
       </section>
 
-      <!-- SECTION 4B: LORE EXPLAINED (CONDENSED MOVIE SUMMARIES & TIMELINE RECAPS) -->
-      <section id="lore-explained" class="scroll-mt-20 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
+      <!-- SECTION 4B: LORE EXPLAINED (VISUAL QUICK RECAPS) -->
+      <section id="lore-explained" class="scroll-mt-20 space-y-4">
+        <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// SKYNET ARCHIVE • CONDENSED PLOT &amp; TIMELINE RECAPS</p>
+            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// TIMELINE ARCHIVE</p>
             <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">LORE EXPLAINED</h2>
           </div>
-          <div class="font-mono-hud inline-flex items-center gap-2 self-start sm:self-auto rounded border border-amber-400/45 bg-amber-500/15 px-3 py-1.5 text-[11px] font-bold text-amber-200 uppercase">
-            <span>⚠ BRIEF SUMMARIES ONLY • SPOILERS AHEAD</span>
-          </div>
-        </div>
-
-        <!-- Prominent Disclaimer Banner -->
-        <div class="rounded-lg border border-amber-400/45 bg-gradient-to-r from-amber-950/50 via-[#0b0e16]/95 to-black/90 p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4">
-          <div class="space-y-1.5">
-            <div class="font-mono-hud text-xs font-bold uppercase tracking-wider text-amber-300">
-              ⚠ IMPORTANT NOTICE: THESE ARE CONDENSED SUMMARIES — NOT A SUBSTITUTE FOR THE FULL MOVIES
-            </div>
-            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
-              Every file below is a <strong class="text-white">quick big-picture recap</strong> of each film's plot and timeline impact so you can follow the saga's lore at a glance. To truly understand every twist, emotional beat, and cinematic detail, <strong class="text-amber-200">watch the full movies</strong>!
-            </p>
-          </div>
-          <a href="#terminator-movies" class="hud-btn-steel font-mono-hud shrink-0 self-start md:self-center rounded px-3.5 py-2.5 text-xs font-bold uppercase tracking-wider text-center">
-            WHERE TO WATCH FULL MOVIES ↑
-          </a>
+          <span class="font-mono-hud rounded border border-amber-400/40 bg-amber-500/12 px-2.5 py-1 text-[11px] font-bold text-amber-200 uppercase">
+            ⚠ SPOILERS • QUICK RECAP
+          </span>
         </div>
 
         <!-- 6-Film Interactive Visual Poster Selector -->
@@ -989,37 +893,49 @@
             <div class="aspect-video w-full overflow-hidden bg-black">
               <img src="./assets/lore_t1.webp" alt="The Terminator (1984)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
-            <span class="absolute top-1.5 left-1.5 rounded bg-[var(--t-red)] px-1.5 py-0.5 text-[10px] font-black text-white shadow">#01</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
+            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-[var(--t-red)] px-1.5 py-0.5 text-[10px] font-black text-white shadow">#01</span>
+            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">T1 • 1984</span>
           </button>
           <button type="button" data-lore="t2" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
             <div class="aspect-video w-full overflow-hidden bg-black">
               <img src="./assets/lore_t2.webp" alt="Terminator 2: Judgment Day (1991)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
-            <span class="absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#02</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
+            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#02</span>
+            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">T2 • 1991</span>
           </button>
           <button type="button" data-lore="t3" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
             <div class="aspect-video w-full overflow-hidden bg-black">
               <img src="./assets/lore_t3.webp" alt="Terminator 3: Rise of the Machines (2003)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
-            <span class="absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#03</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
+            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#03</span>
+            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">T3 • 2003</span>
           </button>
           <button type="button" data-lore="t4" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
             <div class="aspect-video w-full overflow-hidden bg-black">
               <img src="./assets/lore_t4.webp" alt="Terminator Salvation (2009)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
-            <span class="absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#04</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
+            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#04</span>
+            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">SALVATION</span>
           </button>
           <button type="button" data-lore="t5" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
             <div class="aspect-video w-full overflow-hidden bg-black">
               <img src="./assets/lore_t5.webp" alt="Terminator Genisys (2015)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
-            <span class="absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#05</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
+            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#05</span>
+            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">GENISYS</span>
           </button>
           <button type="button" data-lore="t6" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
             <div class="aspect-video w-full overflow-hidden bg-black">
               <img src="./assets/lore_t6.webp" alt="Terminator: Dark Fate (2019)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
-            <span class="absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#06</span>
+            <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
+            <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#06</span>
+            <span class="absolute bottom-1.5 left-2 right-2 truncate text-[10px] font-bold text-white">DARK FATE</span>
           </button>
         </div>
 
@@ -1027,128 +943,79 @@
         <div id="lore-dossier-card" class="hud-frame rounded-lg overflow-hidden bg-[#080b11]/95"></div>
       </section>
 
-      <!-- SECTION 5: WHO I AM (CREATOR PRESENTATION DOSSIER) -->
-      <section id="about-creator" class="scroll-mt-20 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3">
-          <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OPERATOR DOSSIER • BEHIND THE CHANNEL</p>
-            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">WHO I AM</h2>
-          </div>
+      <!-- SECTION 5: WHO I AM -->
+      <section id="about-creator" class="scroll-mt-20 space-y-4">
+        <div>
+          <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// BEHIND THE CHANNEL</p>
+          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">WHO I AM</h2>
         </div>
 
-        <div class="hud-frame rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12">
+        <div class="hud-frame rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
           <!-- Creator Photo Frame -->
-          <div class="md:col-span-4 bg-[#070a10]/95 p-5 sm:p-6 flex flex-col items-center justify-between gap-4 border-b md:border-b-0 md:border-r border-white/10">
-            <div class="relative w-full max-w-[260px] aspect-square overflow-hidden rounded-lg border-2 border-[rgba(var(--t-accent-rgb),0.55)] bg-[#070a10] shadow-2xl">
+          <div class="md:col-span-4 bg-[#070a10]/95 p-5 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10">
+            <div class="relative w-full max-w-[230px] aspect-square overflow-hidden rounded-lg border-2 border-[rgba(var(--t-accent-rgb),0.55)] bg-[#070a10] shadow-2xl">
               <img id="about-photo-img" src="./assets/avatar.webp" alt="Rafael — Creator of Echoes of Skynet" class="h-full w-full object-cover" />
-              <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-black/20 pointer-events-none"></div>
-              <div class="font-mono-hud absolute top-2.5 left-2.5 flex items-center gap-1.5 rounded bg-black/80 border border-white/15 px-2 py-0.5 text-[10px] text-emerald-300">
-                <span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                <span>CREATOR ONLINE</span>
-              </div>
-              <div class="font-mono-hud absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between text-[10px] text-slate-200">
-                <span class="rounded bg-black/80 border border-[rgba(var(--t-accent-rgb),0.4)] px-1.5 py-0.5 text-[var(--t-accent-light)]">ID.HOST // 01</span>
-                <span class="rounded bg-black/80 px-1.5 py-0.5 text-slate-300">@Echoes_of_Skynet</span>
-              </div>
-            </div>
-
-            <div class="w-full max-w-[260px] grid grid-cols-2 gap-2 font-mono-hud text-[11px]">
-              <div class="rounded border border-white/10 bg-black/45 px-2.5 py-2 text-center">
-                <div class="text-slate-400 text-[10px]">PLATFORM</div>
-                <div class="text-white font-bold mt-0.5">YOUTUBE ONLY</div>
-              </div>
-              <div class="rounded border border-white/10 bg-black/45 px-2.5 py-2 text-center">
-                <div class="text-slate-400 text-[10px]">MISSION</div>
-                <div class="text-[var(--t-accent-light)] font-bold mt-0.5">SKYNET LORE</div>
-              </div>
+              <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
+              <span class="font-mono-hud absolute bottom-2.5 left-2.5 rounded bg-black/80 border border-white/15 px-2 py-0.5 text-[10px] text-slate-200">@Echoes_of_Skynet</span>
             </div>
           </div>
 
-          <!-- Creator Bio & Channel Story -->
-          <div class="md:col-span-8 p-5 sm:p-7 flex flex-col justify-between gap-5 bg-[#090c12]/90">
-            <div class="space-y-4">
-              <div class="space-y-1">
-                <div class="font-mono-hud text-xs text-[var(--t-accent-soft)] uppercase tracking-wider">
-                  // HOST &amp; CREATOR OF ECHOES OF SKYNET
-                </div>
-                <h3 id="about-name-display" class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
-                  CREATOR // ECHOES OF SKYNET
-                </h3>
-                <p id="about-role-display" class="font-mono-hud text-xs text-slate-400">
-                  Founder, Terminator Lore Researcher &amp; Visual Storyteller
-                </p>
-              </div>
-
-              <div id="about-bio-display" class="space-y-3 text-sm leading-relaxed text-slate-200">
-                <p>
-                  Welcome to the Resistance! I am the creator behind <strong class="text-white">Echoes of Skynet</strong> — a YouTube channel built for hardcore Terminator fans, sci-fi lovers, and anyone fascinated by the 1984–2029 timeline, cybernetic machines, and cinematic world-building.
-                </p>
-                <p>
-                  Every episode combines deep-dive lore research, visual storytelling, and behind-the-scenes passion designed to be enjoyed on the big screen. Whether you're here for the future-war breakdowns, the channel trailer, or the T-800 Trivia Quiz, thank you for being part of this journey!
-                </p>
-              </div>
-
-              <blockquote id="about-quote-display" class="rounded border-l-2 border-[var(--t-red)] bg-[rgba(var(--t-accent-rgb),0.08)] px-4 py-2.5 font-mono-hud text-xs text-slate-200 italic">
-                "Keeping the Terminator legacy alive — one transmission, breakdown, and Future War story at a time."
-              </blockquote>
-
-              <div id="about-tags-wrap" class="flex flex-wrap items-center gap-2 font-mono-hud text-[11px]"></div>
+          <!-- Creator Bio -->
+          <div class="md:col-span-8 p-5 sm:p-7 space-y-4 bg-[#090c12]/90">
+            <div class="space-y-1">
+              <h3 id="about-name-display" class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
+                RAFAEL // ECHOES OF SKYNET
+              </h3>
+              <p id="about-role-display" class="font-mono-hud text-xs text-[var(--t-accent-soft)]">
+                Independent Brazilian Filmmaker • Writer, Editor &amp; Sound Designer
+              </p>
             </div>
 
-            <div class="flex flex-wrap items-center gap-3 border-t border-white/10 pt-4">
+            <div id="about-bio-display" class="text-sm sm:text-base leading-relaxed text-slate-200"></div>
+
+            <div id="about-tags-wrap" class="flex flex-wrap items-center gap-2 font-mono-hud text-[11px]"></div>
+
+            <div class="pt-1">
               <a id="about-yt-subscribe" href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-2.5 text-xs font-bold uppercase tracking-wider">
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
                 </svg>
-                FOLLOW ON YOUTUBE ↗
-              </a>
-              <a href="https://youtu.be/wpGskznbjMk" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-semibold uppercase tracking-wider">
-                WATCH TRAILER ON YOUTUBE ↗
+                SUBSCRIBE ON YOUTUBE ↗
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- SECTION 5: HELP THE CREATOR (1 IDEA PER PERSON • MAX 200 CHARS) -->
+      <!-- SECTION 5: HELP THE CREATOR -->
       <section id="help-creator" class="scroll-mt-20 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// RESISTANCE INTEL • 1 IDEA PER PERSON • MAX 200 CHARS</p>
+            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// PITCH AN IDEA TO RAFAEL</p>
             <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">HELP THE CREATOR</h2>
           </div>
-          <div class="flex items-center gap-2 font-mono-hud text-xs">
-            <span id="ideas-count-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-3 py-1 text-[var(--t-accent-light)] font-bold">
-              0 IDEAS TRANSMITTED
-            </span>
-          </div>
+          <span id="ideas-count-badge" class="font-mono-hud rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-3 py-1 text-xs text-[var(--t-accent-light)] font-bold">
+            0 IDEAS
+          </span>
         </div>
 
         <div class="hud-frame rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12">
           <!-- Left: Submission Form / Locked Confirmation -->
           <div class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-white/10 bg-[#070a10]/95 p-5 sm:p-6 flex flex-col justify-between gap-4">
-            <!-- Active 1-per-person Submission Form -->
-            <form id="form-creator-idea" class="space-y-4">
-              <div class="space-y-1">
-                <div class="font-mono-hud text-xs text-[var(--t-accent-soft)] font-bold uppercase">// PITCH YOUR IDEA TO RAFAEL</div>
-                <p class="text-xs text-slate-300 leading-relaxed">
-                  Have an epic idea for the next <strong class="text-white">Terminator: Uprising</strong> chapter, a lore breakdown, or a future episode? Send your pitch below!
-                </p>
-              </div>
-
+            <form id="form-creator-idea" class="space-y-3.5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <div>
-                  <label for="idea-author" class="font-mono-hud block text-[11px] text-slate-400 mb-1">YOUR CALLSIGN</label>
+                  <label for="idea-author" class="font-mono-hud block text-[11px] text-slate-400 mb-1">CALLSIGN</label>
                   <input
                     id="idea-author"
                     type="text"
                     maxlength="20"
-                    placeholder="EX: CONNOR_84"
+                    placeholder="CONNOR_84"
                     class="font-mono-hud w-full rounded border border-white/15 bg-black/70 px-3 py-2 text-xs uppercase text-white placeholder-slate-500 focus:border-[var(--t-red)] focus:outline-none"
                   />
                 </div>
                 <div>
-                  <label for="idea-topic" class="font-mono-hud block text-[11px] text-slate-400 mb-1">IDEA CATEGORY</label>
+                  <label for="idea-topic" class="font-mono-hud block text-[11px] text-slate-400 mb-1">TOPIC</label>
                   <select id="idea-topic" class="font-mono-hud w-full rounded border border-white/15 bg-black/70 px-2.5 py-2 text-xs text-white focus:border-[var(--t-red)] focus:outline-none">
                     <option value="Next Chapter">Next Chapter / Film</option>
                     <option value="Lore Breakdown">Lore Breakdown</option>
@@ -1160,15 +1027,15 @@
 
               <div class="space-y-1.5">
                 <div class="flex items-center justify-between font-mono-hud text-[11px]">
-                  <label for="idea-input" class="text-slate-400">YOUR IDEA (MAX 200 CHARACTERS)</label>
+                  <label for="idea-input" class="text-slate-400">YOUR IDEA</label>
                   <span id="idea-char-count" class="text-slate-300 font-bold">0 / 200</span>
                 </div>
                 <textarea
                   id="idea-input"
-                  rows="4"
+                  rows="3"
                   maxlength="200"
                   required
-                  placeholder="Pitch a scene, villain, twist, or Terminator topic you want Rafael to create next..."
+                  placeholder="Pitch the next scene, villain, or episode..."
                   class="w-full rounded border border-white/15 bg-black/75 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[var(--t-red)] focus:outline-none resize-none"
                 ></textarea>
                 <div class="h-1 w-full overflow-hidden rounded-full bg-white/10">
@@ -1176,8 +1043,8 @@
                 </div>
               </div>
 
-              <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-                <span class="font-mono-hud text-[10px] text-slate-400 uppercase">LIMIT: 1 IDEA PER PERSON</span>
+              <div class="flex items-center justify-between gap-2 pt-1">
+                <span class="font-mono-hud text-[10px] text-slate-400 uppercase">1 IDEA / PERSON</span>
                 <button id="btn-submit-idea" type="submit" class="hud-btn-primary font-mono-hud rounded px-5 py-2.5 text-xs font-bold uppercase tracking-wider">
                   SEND IDEA →
                 </button>
@@ -1186,17 +1053,15 @@
 
             <!-- Locked State After 1 Idea Submitted -->
             <div id="idea-submitted-lock" class="hidden space-y-4">
-              <div class="rounded border border-emerald-500/45 bg-emerald-500/12 p-4 space-y-2">
+              <div class="rounded border border-emerald-500/45 bg-emerald-500/12 p-4 space-y-1.5">
                 <div class="font-mono-hud text-xs font-bold text-emerald-300 uppercase tracking-wider">
-                  ✓ IDEA TRANSMITTED (1 / 1 USED)
+                  ✓ IDEA TRANSMITTED
                 </div>
-                <p class="text-xs text-slate-200 leading-relaxed">
-                  Thank you for helping shape <strong class="text-white">Echoes of Skynet</strong>! To keep Rafael's ideas feed clean and focused, each person is limited to <strong class="text-white">1 submission</strong>.
-                </p>
+                <p class="text-xs text-slate-200">Thanks for pitching to Echoes of Skynet!</p>
               </div>
 
               <div class="rounded border border-white/10 bg-black/55 p-3.5 space-y-1.5">
-                <div class="font-mono-hud text-[10px] text-slate-400 uppercase">YOUR LOCKED SUBMISSION</div>
+                <div class="font-mono-hud text-[10px] text-slate-400 uppercase">YOUR IDEA</div>
                 <p id="idea-my-preview" class="text-xs sm:text-sm text-white leading-relaxed"></p>
                 <div id="idea-my-meta" class="font-mono-hud text-[10px] text-[var(--t-accent-soft)]"></div>
               </div>
@@ -1206,11 +1071,11 @@
           <!-- Right: Live Community Ideas Feed -->
           <div class="lg:col-span-7 bg-[#090c12]/90 p-5 sm:p-6 flex flex-col gap-3">
             <div class="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono-hud text-xs">
-              <span class="text-slate-300 font-bold uppercase">// COMMUNITY IDEA ARCHIVE</span>
-              <span id="ideas-sync-badge" class="text-[11px] text-slate-400">REAL SUBMISSIONS ONLY</span>
+              <span class="text-slate-300 font-bold uppercase">// COMMUNITY IDEAS</span>
+              <span id="ideas-sync-badge" class="text-[11px] text-slate-400">LIVE</span>
             </div>
 
-            <div id="ideas-list" class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1"></div>
+            <div id="ideas-list" class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1"></div>
           </div>
         </div>
       </section>
@@ -1219,17 +1084,15 @@
       <section id="live-chat" class="scroll-mt-20 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// ENCRYPTED FREQUENCY • REAL-TIME COMMUNITY COMMS</p>
+            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// COMMUNITY COMMS</p>
             <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">RESISTANCE LIVE CHAT</h2>
           </div>
           <div class="flex flex-wrap items-center gap-2 font-mono-hud text-xs">
             <span id="chat-online-pill" class="inline-flex items-center gap-2 rounded border border-emerald-500/40 bg-emerald-500/12 px-3 py-1 text-emerald-300 font-bold">
               <span class="rec-dot inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-              <span id="chat-online-count">0</span> RESISTANCE SOLDIERS ONLINE
+              <span id="chat-online-count">0</span> ONLINE
             </span>
-            <span id="chat-mode-badge" class="rounded border border-white/15 bg-white/5 px-2.5 py-1 text-slate-300">
-              LOCAL + TABS
-            </span>
+            <span id="chat-mode-badge" class="hidden">LOCAL</span>
           </div>
         </div>
 
@@ -1237,26 +1100,19 @@
           <div class="grid grid-cols-1 lg:grid-cols-12">
             <!-- Main Live Chat Stream -->
             <div class="lg:col-span-8 flex flex-col border-b lg:border-b-0 lg:border-r border-white/10">
-              <!-- Channel Header -->
-              <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#080b11]/90 px-4 py-2.5 font-mono-hud text-xs">
+              <div class="flex items-center justify-between gap-2 border-b border-white/10 bg-[#080b11]/90 px-4 py-2.5 font-mono-hud text-xs">
                 <div class="flex items-center gap-2 text-slate-300">
                   <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-                  <span>#ECHOES-OF-SKYNET-LIVE</span>
+                  <span>#ECHOES-OF-SKYNET</span>
                 </div>
-                <div class="flex items-center gap-3">
-                  <span id="chat-msg-count" class="text-slate-400">0 MESSAGES</span>
-                  <button id="btn-chat-header-join" type="button" class="hud-btn-primary rounded px-3 py-1 text-xs font-bold uppercase">
-                    JOIN CHAT
-                  </button>
-                </div>
+                <span id="chat-msg-count" class="text-slate-400">0 MESSAGES</span>
               </div>
 
               <!-- Scrollable Messages Feed -->
-              <div id="chat-messages-feed" class="h-[340px] sm:h-[380px] overflow-y-auto p-4 space-y-2.5 bg-black/25"></div>
+              <div id="chat-messages-feed" class="h-[320px] sm:h-[350px] overflow-y-auto p-4 space-y-2.5 bg-black/25"></div>
 
               <!-- Quick Tactical Phrases (Enabled when joined) -->
               <div id="chat-quick-bar" class="hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/10 bg-[#080b11]/70 px-4 py-2 font-mono-hud text-xs">
-                <span class="text-slate-500 mr-1">QUICK:</span>
                 <button type="button" data-quick="I'll be back 🤖" class="chat-quick-btn rounded border border-white/10 bg-white/5 px-2.5 py-1 text-slate-200 hover:border-[var(--t-red)] transition">I'll be back 🤖</button>
                 <button type="button" data-quick="No fate but what we make!" class="chat-quick-btn rounded border border-white/10 bg-white/5 px-2.5 py-1 text-slate-200 hover:border-[var(--t-red)] transition">No fate!</button>
                 <button type="button" data-quick="🔥 Awesome episode!" class="chat-quick-btn rounded border border-white/10 bg-white/5 px-2.5 py-1 text-slate-200 hover:border-[var(--t-red)] transition">🔥 Awesome!</button>
@@ -1271,7 +1127,7 @@
                   type="text"
                   maxlength="20"
                   autocomplete="off"
-                  placeholder="Enter your Resistance callsign (e.g. CONNOR_2029)..."
+                  placeholder="Your callsign (e.g. CONNOR_2029)..."
                   class="font-mono-hud flex-1 rounded border border-white/15 bg-[#0b0f17] px-3.5 py-2.5 text-xs sm:text-sm uppercase tracking-wider text-white placeholder-slate-500 focus:border-[var(--t-red)] focus:outline-none"
                 />
                 <button type="submit" class="hud-btn-primary font-mono-hud shrink-0 rounded px-5 py-2.5 text-xs font-bold uppercase tracking-wider">
@@ -1286,7 +1142,7 @@
                   type="text"
                   maxlength="280"
                   autocomplete="off"
-                  placeholder="Send a live message to Resistance Soldiers..."
+                  placeholder="Write a message..."
                   class="flex-1 rounded border border-white/15 bg-[#0b0f17] px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[var(--t-red)] focus:outline-none"
                 />
                 <button type="submit" class="hud-btn-primary font-mono-hud shrink-0 rounded px-5 py-2.5 text-xs font-bold uppercase tracking-wider">
@@ -1296,32 +1152,30 @@
             </div>
 
             <!-- Comms Presence Sidebar -->
-            <div class="lg:col-span-4 bg-[#070a10]/85 p-4 sm:p-5 flex flex-col justify-between gap-5">
-              <div class="space-y-4">
+            <div class="lg:col-span-4 bg-[#070a10]/85 p-4 sm:p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-3.5">
                 <div class="flex items-center justify-between border-b border-white/10 pb-2">
-                  <span class="font-mono-hud text-xs font-bold text-[var(--t-accent-soft)]">// RESISTANCE SOLDIERS ONLINE</span>
+                  <span class="font-mono-hud text-xs font-bold text-[var(--t-accent-soft)]">// ONLINE</span>
                   <span id="chat-roster-badge" class="font-mono-hud rounded bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-300">0</span>
                 </div>
 
                 <!-- Real Active Soldiers List -->
-                <div id="chat-soldiers-list" class="max-h-40 overflow-y-auto space-y-1.5 pr-1"></div>
+                <div id="chat-soldiers-list" class="max-h-36 overflow-y-auto space-y-1.5 pr-1"></div>
 
                 <!-- Your Profile / Status Controls -->
                 <div class="space-y-2.5 border-t border-white/10 pt-3">
-                  <div>
-                    <label for="chat-input-name" class="font-mono-hud block text-xs text-slate-400 mb-1">YOUR CALLSIGN</label>
-                    <input
-                      id="chat-input-name"
-                      type="text"
-                      maxlength="20"
-                      placeholder="EX: CONNOR_2029"
-                      class="font-mono-hud w-full rounded border border-white/15 bg-[#0b0f17] px-3 py-2 text-xs uppercase tracking-wider text-white placeholder-slate-500 focus:border-[var(--t-red)] focus:outline-none"
-                    />
-                  </div>
+                  <input
+                    id="chat-input-name"
+                    type="text"
+                    maxlength="20"
+                    placeholder="CALLSIGN"
+                    aria-label="Your callsign"
+                    class="font-mono-hud w-full rounded border border-white/15 bg-[#0b0f17] px-3 py-2 text-xs uppercase tracking-wider text-white placeholder-slate-500 focus:border-[var(--t-red)] focus:outline-none"
+                  />
 
                   <div class="grid grid-cols-2 gap-2">
                     <button id="btn-chat-sidebar-join" type="button" class="hud-btn-primary font-mono-hud rounded py-2 text-xs font-bold uppercase">
-                      JOIN CHAT
+                      JOIN
                     </button>
                     <button id="btn-chat-share-score" type="button" class="hud-btn-steel font-mono-hud rounded py-2 text-xs font-semibold uppercase">
                       SHARE SCORE
@@ -1330,15 +1184,11 @@
                 </div>
               </div>
 
-              <div class="space-y-2 border-t border-white/10 pt-3">
-                <p id="chat-sync-note" class="text-xs text-slate-400 leading-relaxed">
-                  Real users only (no bots). Join the channel to chat with other Resistance soldiers.
-                </p>
-                <div class="flex items-center justify-end gap-2">
-                  <button id="btn-chat-clear" type="button" class="font-mono-hud text-xs text-slate-500 hover:text-[var(--t-accent-soft)] transition">
-                    CLEAR LOG
-                  </button>
-                </div>
+              <div class="flex items-center justify-between border-t border-white/10 pt-3">
+                <p id="chat-sync-note" class="text-[11px] text-slate-400">Real users only.</p>
+                <button id="btn-chat-clear" type="button" class="font-mono-hud text-xs text-slate-500 hover:text-[var(--t-accent-soft)] transition">
+                  CLEAR
+                </button>
               </div>
             </div>
           </div>
@@ -1951,7 +1801,7 @@
         channelName: 'ECHOES OF SKYNET',
         channelHandle: '@Echoes_of_Skynet',
         heroTitle: 'CAN YOU SURVIVE SKYNET?',
-        heroSubtitle: 'Welcome to Echoes of Skynet — the official portal for Terminator lore, future-war breakdowns, and cinematic episodes, featuring our interactive T-800 HUD Trivia Quiz.',
+        heroSubtitle: 'Terminator films, Future War lore & the interactive T-800 Quiz.',
         reelIntervalMs: 5500,
         customBgVideoUrl: '',
         customBgmUrl: '',
@@ -1971,10 +1821,10 @@
         },
         about: {
           name: 'RAFAEL // ECHOES OF SKYNET',
-          role: 'Independent Brazilian Filmmaker — Writer, Editor & Sound Designer',
-          bio: 'Welcome to the Resistance! I am Rafael, an independent Brazilian filmmaker crafting connected sci-fi films, deep Terminator lore breakdowns, and cinematic future-war stories on Echoes of Skynet.\n\nEvery chapter is written, edited, and sound-designed to bring the 1984–2029 universe to life on the big screen — starting with our first full-length connected film, Terminator: Uprising (Chapter 1). Subscribe on YouTube to join every upcoming premiere!',
-          quote: '"Skynet didn\'t die. It evolved. Keeping the Terminator legacy alive — one full-length chapter and transmission at a time."',
-          tags: ['Independent Filmmaker', 'Writer & Editor', 'Sound Design', 'Terminator: Uprising', 'Future War 2029'],
+          role: 'Independent Brazilian Filmmaker • Writer, Editor & Sound Designer',
+          bio: 'Independent Brazilian filmmaker crafting connected Terminator sci-fi films, Future War stories, and deep lore — starting with our full-length premiere, Terminator: Uprising (Chapter 1).',
+          quote: '',
+          tags: ['Filmmaker', 'Terminator: Uprising', 'Future War 2029'],
           photo: ''
         },
         videos: [
@@ -1982,34 +1832,26 @@
             id: 'v_uprising_1',
             featured: true,
             comingSoon: true,
-            title: 'TERMINATOR UPRISING: Why Skynet\'s Newest Machine Has Blue Eyes (Chapter 1)',
+            title: 'TERMINATOR UPRISING: Why Skynet\'s Newest Machine Has Blue Eyes (Ch. 1)',
             category: 'Coming Soon',
             duration: '58:12',
-            views: 'FULL-LENGTH FILM • CHAPTER 1',
+            views: 'FULL-LENGTH FILM',
             date: 'SCHEDULED PREMIERE',
             cover: 'uprisingCh1',
             youtubeUrl: 'https://youtu.be/bqo43N1OLik',
-            desc: 'Years after Judgment Day, the war was supposed to be over. Instead, something deeper woke up beneath the ruins. Follow lone survivor Cole and tactical operative Vex as they uncover a terrifying truth: Skynet didn\'t die. It evolved. The first full-length connected sci-fi film in the Echoes of Skynet universe.',
-            chapters: [
-              '00:00 Act I — The Signal in the Ruins',
-              '19:01 Act II — Wasteland Ambush & The Arena',
-              '34:30 The Chrome Fighter Awakes',
-              '37:59 Act III — The Future War & The Red Core',
-              '41:44 Inside Skynet\'s Evolution',
-              '54:25 Final Confrontation in the Foundry'
-            ]
+            desc: 'Years after Judgment Day, something deeper woke up beneath the ruins. Skynet didn\'t die — it evolved.'
           },
           {
             id: 'v0',
             featured: true,
-            title: 'Echoes of Skynet — Official Channel Trailer, Introduction & Behind the Scenes',
+            title: 'Echoes of Skynet — Official Channel Trailer & Behind the Scenes',
             category: 'Trailer & Behind the Scenes',
-            duration: 'OFFICIAL TRAILER',
-            views: 'Official Channel Premiere',
-            date: 'Watch on YouTube',
+            duration: 'TRAILER',
+            views: 'Official Premiere',
+            date: 'YouTube',
             cover: 'hero',
             youtubeUrl: 'https://youtu.be/wpGskznbjMk',
-            desc: 'Welcome to Echoes of Skynet! Watch our official channel trailer, creator introduction, and an exclusive behind-the-scenes look at how we craft our Terminator lore breakdowns and cinematic episodes.'
+            desc: 'Official channel trailer, creator intro, and a look inside our Future War universe.'
           }
         ],
         channelQuestions: [
@@ -2454,22 +2296,19 @@
         buildScrubber() {
           const wrap = $('reel-scrubber');
           wrap.innerHTML = this.playlist.map((scene, idx) => `
-            <button
-              type="button"
+            <div
               data-scene-idx="${idx}"
-              role="tab"
-              aria-label="Switch to scene: ${scene.label}"
               title="${scene.label}"
-              class="reel-seg group relative h-2 rounded-full bg-white/15 overflow-hidden hover:bg-white/25 transition focus:outline-none"
+              class="reel-seg cursor-pointer relative h-1.5 rounded-full bg-white/15 overflow-hidden hover:bg-white/25 transition"
             >
               <span class="reel-seg-fill block h-full w-0 bg-[var(--t-red)]"></span>
-            </button>
+            </div>
           `).join('');
 
-          wrap.querySelectorAll('.reel-seg').forEach((btn) => {
-            btn.addEventListener('click', () => {
+          wrap.querySelectorAll('.reel-seg').forEach((seg) => {
+            seg.addEventListener('click', () => {
               SoundFX.click();
-              this.goTo(Number(btn.dataset.sceneIdx));
+              this.goTo(Number(seg.dataset.sceneIdx));
             });
           });
         },
@@ -2632,15 +2471,15 @@
       function applyChannelConfig() {
         $('brand-name-display').textContent = config.channelName || 'ECHOES OF SKYNET';
         $('footer-brand-name').textContent = config.channelName || 'ECHOES OF SKYNET';
-        $('hero-handle-display').textContent = config.channelHandle || '@Echoes_of_Skynet';
+        if ($('hero-handle-display')) $('hero-handle-display').textContent = config.channelHandle || '@Echoes_of_Skynet';
         $('hero-title-display').textContent = config.heroTitle || DEFAULT_CONFIG.heroTitle;
         $('hero-subtitle-display').textContent = config.heroSubtitle || DEFAULT_CONFIG.heroSubtitle;
 
         const ytHref = config.links.youtube || 'https://www.youtube.com/@Echoes_of_Skynet';
-        $('social-link-youtube').href = ytHref;
-        $('cta-watch-videos').href = ytHref;
-        $('nav-yt-logo').href = ytHref;
-        $('about-yt-subscribe').href = ytHref;
+        if ($('social-link-youtube')) $('social-link-youtube').href = ytHref;
+        if ($('cta-watch-videos')) $('cta-watch-videos').href = ytHref;
+        if ($('nav-yt-logo')) $('nav-yt-logo').href = ytHref;
+        if ($('about-yt-subscribe')) $('about-yt-subscribe').href = ytHref;
 
         renderAboutSection();
         ReelEngine.syncCustomVideo();
@@ -2662,9 +2501,11 @@
           .join('');
 
         const quoteEl = $('about-quote-display');
-        const q = (a.quote || '').trim();
-        quoteEl.textContent = q;
-        quoteEl.classList.toggle('hidden', !q);
+        if (quoteEl) {
+          const q = (a.quote || '').trim();
+          quoteEl.textContent = q;
+          quoteEl.classList.toggle('hidden', !q);
+        }
 
         const tags = Array.isArray(a.tags) ? a.tags.filter(Boolean) : [];
         $('about-tags-wrap').innerHTML = tags
@@ -2678,9 +2519,8 @@
 
         if (list.length === 0) {
           grid.innerHTML = `
-            <div class="md:col-span-2 rounded-lg border border-white/10 bg-[#0b0f16]/90 p-8 text-center space-y-2">
-              <div class="font-mono-hud text-xs text-slate-400">NO VIDEOS IN THIS CATEGORY</div>
-              <p class="text-xs text-slate-500">More episodes coming soon on @Echoes_of_Skynet.</p>
+            <div class="md:col-span-2 rounded-lg border border-white/10 bg-[#0b0f16]/90 p-8 text-center">
+              <p class="font-mono-hud text-xs text-slate-400">More episodes coming soon on @Echoes_of_Skynet.</p>
             </div>
           `;
           return;
@@ -2693,111 +2533,47 @@
           const targetUrl = (v.youtubeUrl && v.youtubeUrl.trim()) ? v.youtubeUrl.trim() : channelUrl;
           const isSoon = Boolean(v.comingSoon || v.category === 'Coming Soon');
 
-          if (v.featured || isSoon) {
-            const chaptersHtml = Array.isArray(v.chapters) && v.chapters.length ? `
-              <div class="rounded border border-white/10 bg-black/45 p-3 space-y-1.5">
-                <div class="font-mono-hud text-[10px] uppercase tracking-wider text-sky-300 font-bold">// FILM CHAPTERS (${escapeHtml(v.duration || '')})</div>
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-x-3 gap-y-1 font-mono-hud text-[11px] text-slate-300">
-                  ${v.chapters.map((ch) => `<div class="truncate">${escapeHtml(ch)}</div>`).join('')}
-                </div>
-              </div>
-            ` : '';
-
-            return `
-              <article class="md:col-span-2 hud-frame group rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12 ${isSoon ? 'border-amber-400/55 hover:border-amber-400' : 'border-[rgba(var(--t-accent-rgb),0.55)] hover:border-[var(--t-red)]'} transition">
-                <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="video-yt-link lg:col-span-6 relative aspect-video lg:aspect-auto lg:min-h-[270px] w-full overflow-hidden bg-black block focus:outline-none">
-                  <img src="${thumb}" alt="${escapeHtml(v.title)}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105 group-hover:brightness-95" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
-
-                  <div class="absolute top-3 left-3 flex flex-wrap items-center gap-2">
-                    ${isSoon
-                      ? '<span class="font-mono-hud inline-flex items-center gap-1.5 rounded bg-amber-400 px-2.5 py-0.5 text-xs font-black text-black uppercase tracking-wider shadow-lg"><span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-black"></span>COMING SOON</span>'
-                      : '<span class="font-mono-hud rounded bg-[var(--t-red)] px-2.5 py-0.5 text-xs font-bold text-white uppercase tracking-wider">★ START HERE</span>'
-                    }
-                    <span class="font-mono-hud rounded bg-black/80 border border-white/15 px-2 py-0.5 text-xs text-slate-200 uppercase">${escapeHtml(isSoon ? 'SCHEDULED PREMIERE' : v.category)}</span>
-                  </div>
-
-                  <span class="font-mono-hud absolute bottom-3 right-3 rounded bg-black/85 border ${isSoon ? 'border-amber-400/55 text-amber-300' : 'border-[rgba(var(--t-accent-rgb),0.5)] text-white'} px-2 py-0.5 text-xs font-semibold">
-                    ${escapeHtml(v.duration || 'OFFICIAL')}
-                  </span>
-
-                  <div class="absolute inset-0 flex items-center justify-center">
-                    <div class="flex h-14 w-14 items-center justify-center rounded-full border-2 ${isSoon ? 'border-amber-400 group-hover:bg-amber-400 group-hover:text-black' : 'border-[var(--t-red)] group-hover:bg-[var(--t-red)]'} bg-black/70 text-white shadow-xl transition duration-200 group-hover:scale-110">
-                      <svg class="h-6 w-6 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
-                        <polygon points="8 5 19 12 8 19 8 5" />
-                      </svg>
-                    </div>
-                  </div>
-                </a>
-
-                <div class="lg:col-span-6 p-5 sm:p-6 flex flex-col justify-between gap-4 bg-[#080b11]/92">
-                  <div class="space-y-2.5">
-                    <div class="font-mono-hud text-xs ${isSoon ? 'text-amber-300' : 'text-[var(--t-accent-soft)]'} uppercase tracking-wider font-bold">
-                      ${isSoon ? '// NEXT RELEASE • SCHEDULED ON YOUTUBE • COMING SOON' : '// CHANNEL TRAILER • INTRODUCTION • BEHIND THE SCENES'}
-                    </div>
-                    <h3 class="text-lg sm:text-xl font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
-                      <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="video-yt-link hover:underline">${escapeHtml(v.title)}</a>
-                    </h3>
-                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(v.desc)}</p>
-                    ${chaptersHtml}
-                  </div>
-
-                  <div class="space-y-2.5 border-t border-white/10 pt-4">
-                    <div class="flex flex-wrap items-center gap-2.5">
-                      <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="video-yt-link hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-5 py-2.5 text-xs font-bold uppercase tracking-wider">
-                        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
-                          <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
-                        </svg>
-                        ${isSoon ? 'NOTIFY ME ON YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗'}
-                      </a>
-                    </div>
-                    <div class="font-mono-hud text-[11px] text-slate-400">
-                      ${escapeHtml(v.views || 'Official Premiere')} • ${escapeHtml(v.date || 'YouTube')}
-                    </div>
-                  </div>
-                </div>
-              </article>
-            `;
-          }
-
           return `
-            <article class="hud-frame group rounded-lg overflow-hidden flex flex-col transition hover:border-[rgba(var(--t-accent-rgb),0.6)]">
-              <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="video-yt-link relative aspect-video w-full overflow-hidden bg-black block focus:outline-none">
-                <img src="${thumb}" alt="${escapeHtml(v.title)}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105 group-hover:brightness-90" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+            <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="video-yt-link hud-frame group rounded-lg overflow-hidden flex flex-col ${isSoon ? 'border-amber-400/55 hover:border-amber-400' : 'border-[rgba(var(--t-accent-rgb),0.55)] hover:border-[var(--t-red)]'} transition">
+              <div class="relative aspect-video w-full overflow-hidden bg-black">
+                <img src="${thumb}" alt="${escapeHtml(v.title)}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105 group-hover:brightness-95" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
 
                 <div class="absolute top-3 left-3 flex items-center gap-2">
-                  <span class="font-mono-hud rounded bg-black/75 border border-white/15 px-2 py-0.5 text-xs text-slate-200 uppercase">${escapeHtml(v.category)}</span>
-                  <span class="font-mono-hud rounded bg-[var(--t-red)] px-2 py-0.5 text-xs font-bold text-white">YOUTUBE</span>
+                  ${isSoon
+                    ? '<span class="font-mono-hud inline-flex items-center gap-1.5 rounded bg-amber-400 px-2.5 py-0.5 text-xs font-black text-black uppercase shadow-lg"><span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-black"></span>COMING SOON</span>'
+                    : '<span class="font-mono-hud rounded bg-[var(--t-red)] px-2.5 py-0.5 text-xs font-bold text-white uppercase">★ OFFICIAL TRAILER</span>'
+                  }
                 </div>
 
-                <span class="font-mono-hud absolute bottom-3 right-3 rounded bg-black/85 border border-white/15 px-2 py-0.5 text-xs font-semibold text-white">
-                  ${escapeHtml(v.duration || '12:00')}
+                <span class="font-mono-hud absolute bottom-3 right-3 rounded bg-black/85 border ${isSoon ? 'border-amber-400/55 text-amber-300' : 'border-[rgba(var(--t-accent-rgb),0.5)] text-white'} px-2 py-0.5 text-xs font-semibold">
+                  ${escapeHtml(v.duration || 'YOUTUBE')}
                 </span>
 
                 <div class="absolute inset-0 flex items-center justify-center">
-                  <div class="flex h-12 w-12 items-center justify-center rounded-full border border-[rgba(var(--t-accent-rgb),0.8)] bg-black/65 text-white shadow-lg transition duration-200 group-hover:scale-110 group-hover:bg-[var(--t-red)]">
-                    <svg class="h-5 w-5 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
+                  <div class="flex h-14 w-14 items-center justify-center rounded-full border-2 ${isSoon ? 'border-amber-400 group-hover:bg-amber-400 group-hover:text-black' : 'border-[var(--t-red)] group-hover:bg-[var(--t-red)]'} bg-black/70 text-white shadow-xl transition duration-200 group-hover:scale-110">
+                    <svg class="h-6 w-6 translate-x-0.5" viewBox="0 0 24 24" fill="currentColor">
                       <polygon points="8 5 19 12 8 19 8 5" />
                     </svg>
                   </div>
                 </div>
-              </a>
+              </div>
 
-              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3">
+              <div class="p-4 sm:p-5 flex-1 flex flex-col justify-between gap-3 bg-[#080b11]/92">
                 <div class="space-y-1.5">
-                  <h3 class="text-base font-bold text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
-                    <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="video-yt-link hover:underline">${escapeHtml(v.title)}</a>
+                  <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
+                    ${escapeHtml(v.title)}
                   </h3>
-                  <p class="text-xs text-slate-400 leading-relaxed line-clamp-2">${escapeHtml(v.desc)}</p>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">${escapeHtml(v.desc)}</p>
                 </div>
 
-                <div class="flex items-center justify-between border-t border-white/5 pt-3 font-mono-hud text-xs text-slate-400">
-                  <span>${escapeHtml(v.views || 'New upload')} • ${escapeHtml(v.date || 'Channel')}</span>
-                  <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="video-yt-link text-[var(--t-accent-soft)] hover:text-white font-semibold">WATCH ON YOUTUBE ↗</a>
+                <div class="pt-1 flex items-center justify-between font-mono-hud text-xs">
+                  <span class="${isSoon ? 'text-amber-300' : 'text-[var(--t-accent-light)]'} font-bold uppercase tracking-wider">
+                    ${isSoon ? 'NOTIFY ME ON YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗'}
+                  </span>
                 </div>
               </div>
-            </article>
+            </a>
           `;
         }).join('');
 
@@ -3540,15 +3316,23 @@
           const headerBtn = $('btn-chat-header-join');
           const sideBtn = $('btn-chat-sidebar-join');
           if (this.joined) {
-            headerBtn.textContent = 'LEAVE CHAT';
-            headerBtn.className = 'hud-btn-steel rounded px-3 py-1 text-xs font-bold uppercase text-slate-300';
-            sideBtn.textContent = 'LEAVE CHAT';
-            sideBtn.className = 'hud-btn-steel font-mono-hud rounded py-2 text-xs font-bold uppercase';
+            if (headerBtn) {
+              headerBtn.textContent = 'LEAVE';
+              headerBtn.className = 'hud-btn-steel rounded px-3 py-1 text-xs font-bold uppercase text-slate-300';
+            }
+            if (sideBtn) {
+              sideBtn.textContent = 'LEAVE';
+              sideBtn.className = 'hud-btn-steel font-mono-hud rounded py-2 text-xs font-bold uppercase';
+            }
           } else {
-            headerBtn.textContent = 'JOIN CHAT';
-            headerBtn.className = 'hud-btn-primary rounded px-3 py-1 text-xs font-bold uppercase';
-            sideBtn.textContent = 'JOIN CHAT';
-            sideBtn.className = 'hud-btn-primary font-mono-hud rounded py-2 text-xs font-bold uppercase';
+            if (headerBtn) {
+              headerBtn.textContent = 'JOIN';
+              headerBtn.className = 'hud-btn-primary rounded px-3 py-1 text-xs font-bold uppercase';
+            }
+            if (sideBtn) {
+              sideBtn.textContent = 'JOIN';
+              sideBtn.className = 'hud-btn-primary font-mono-hud rounded py-2 text-xs font-bold uppercase';
+            }
           }
         },
 
@@ -3778,10 +3562,9 @@
       // =========================================================
 
       $('btn-reel-toggle').addEventListener('click', () => { SoundFX.click(); ReelEngine.togglePlay(); });
-      $('btn-reel-shuffle').addEventListener('click', () => { SoundFX.click(); ReelEngine.shuffleNow(); showToast('10 NEW RANDOM SCENES LOADED (55-IMAGE ARCHIVE)'); });
-      $('btn-reel-playpause').addEventListener('click', () => { SoundFX.click(); ReelEngine.togglePlay(); });
-      $('btn-reel-next').addEventListener('click', () => { SoundFX.click(); ReelEngine.next(); });
-      $('btn-reel-prev').addEventListener('click', () => { SoundFX.click(); ReelEngine.prev(); });
+      if ($('btn-reel-playpause')) $('btn-reel-playpause').addEventListener('click', () => { SoundFX.click(); ReelEngine.togglePlay(); });
+      if ($('btn-reel-next')) $('btn-reel-next').addEventListener('click', () => { SoundFX.click(); ReelEngine.next(); });
+      if ($('btn-reel-prev')) $('btn-reel-prev').addEventListener('click', () => { SoundFX.click(); ReelEngine.prev(); });
 
       $('btn-sound-toggle').addEventListener('click', () => {
         SoundFX.enabled = !SoundFX.enabled;
@@ -3852,8 +3635,8 @@
         LiveChatEngine.join($('chat-gate-callsign').value.trim());
       });
 
-      $('btn-chat-header-join').addEventListener('click', () => LiveChatEngine.toggleJoin());
-      $('btn-chat-sidebar-join').addEventListener('click', () => LiveChatEngine.toggleJoin());
+      if ($('btn-chat-header-join')) $('btn-chat-header-join').addEventListener('click', () => LiveChatEngine.toggleJoin());
+      if ($('btn-chat-sidebar-join')) $('btn-chat-sidebar-join').addEventListener('click', () => LiveChatEngine.toggleJoin());
 
       $('chat-input-name').addEventListener('change', () => {
         if (LiveChatEngine.joined) {
@@ -4333,54 +4116,29 @@
         'ANIME': './assets/lore_tzero.webp'
       };
 
-      const MOVIE_ORDER_NOTES = {
-        release: 'ORDER: <span class="text-white">1984 → 1991 → 2003 → 2009 → 2015 → 2019</span> + Series',
-        cameron: 'ORDER: <span class="text-white">T1 (1984) → T2 (1991) → Dark Fate (2019)</span>',
-        futurewar: 'ORDER: <span class="text-white">T1 → T2 → T3 → Salvation</span>',
-        series: 'SERIES: <span class="text-white">Sarah Connor Chronicles • Terminator Zero</span>'
-      };
-
       const TerminatorMoviesEngine = {
-        activeOrder: 'release',
-
         init() {
-          document.querySelectorAll('.movie-order-btn').forEach((btn) => {
-            btn.addEventListener('click', () => {
-              SoundFX.click();
-              this.activeOrder = btn.dataset.order || 'release';
-              document.querySelectorAll('.movie-order-btn').forEach((b) => {
-                const on = b.dataset.order === this.activeOrder;
-                b.className = on
-                  ? 'movie-order-btn rounded border border-[var(--t-red)] bg-[rgba(var(--t-accent-rgb),0.25)] px-3 py-1.5 text-white font-semibold'
-                  : 'movie-order-btn rounded border border-white/10 bg-black/50 px-3 py-1.5 text-slate-300 hover:border-white/25';
-              });
-              this.render();
-            });
-          });
           this.render();
         },
 
         render() {
           const grid = $('terminator-movies-grid');
-          const note = $('movies-order-note');
-          if (note) note.innerHTML = MOVIE_ORDER_NOTES[this.activeOrder] || MOVIE_ORDER_NOTES.release;
+          if (!grid) return;
 
-          const items = TERMINATOR_MOVIES.filter((m) => m.paths.includes(this.activeOrder));
-          grid.innerHTML = items.map((m, idx) => {
+          grid.innerHTML = TERMINATOR_MOVIES.map((m) => {
             const imgSrc = MOVIE_POSTERS[m.seq] || ARTWORK[m.cover] || ARTWORK.hero;
-            const stepNum = this.activeOrder === 'release' ? m.seq : String(idx + 1).padStart(2, '0');
             return `
               <a href="${escapeHtml(m.justWatch)}" target="_blank" rel="noopener noreferrer" class="hud-frame group rounded-lg overflow-hidden flex flex-col bg-[#080b11]/95 hover:border-[var(--t-red)] transition" title="Where to watch ${escapeHtml(m.title)}">
                 <div class="relative aspect-video bg-black overflow-hidden">
                   <img src="${imgSrc}" alt="${escapeHtml(m.title)} (${escapeHtml(m.year)})" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                  <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black text-white shadow">#${escapeHtml(stepNum)}</span>
-                  <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] text-slate-200 group-hover:border-[var(--t-red)] group-hover:text-white transition">WATCH ↗</span>
+                  <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black text-white shadow">#${escapeHtml(m.seq)}</span>
+                  <span class="font-mono-hud absolute bottom-2 right-2 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] text-slate-200">${escapeHtml(m.year)}</span>
                 </div>
 
                 <div class="p-3 space-y-2 flex-1 flex flex-col justify-between">
                   <h3 class="text-sm font-black text-white leading-snug truncate group-hover:text-[var(--t-accent-light)] transition">${escapeHtml(m.title)}</h3>
                   <div class="flex flex-wrap items-center gap-1 font-mono-hud text-[10px]">
-                    ${m.platforms.slice(0, 3).map((p) => `<span class="rounded border px-1.5 py-0.5 ${p.style}">${escapeHtml(p.name)}</span>`).join('')}
+                    ${m.platforms.slice(0, 2).map((p) => `<span class="rounded border px-1.5 py-0.5 ${p.style}">${escapeHtml(p.name)}</span>`).join('')}
                   </div>
                 </div>
               </a>
@@ -4396,17 +4154,14 @@
           title: 'The Terminator',
           year: '1984',
           runtime: '1h 47m',
-          branch: 'ORIGIN LOOP • 1984 / 2029',
+          branch: 'ORIGIN LOOP • 1984',
           cover: 'r_neonAlley',
           justWatch: 'https://www.justwatch.com/us/movie/the-terminator',
           summary: [
-            'In the apocalyptic year 2029, a rogue defense AI called Skynet is on the verge of losing its war against the Human Resistance led by John Connor. As a final desperate move, Skynet sends a Cyberdyne Systems Model 101 T-800 assassin back to 1984 Los Angeles to murder John’s mother, Sarah Connor, before he is ever born. The Resistance captures the time displacement complex right after and sends a lone human soldier, Kyle Reese, through the same portal to protect her.',
-            'Knowing nothing of the future war, waitress Sarah Connor watches other women with her name get systematically executed across the city until Kyle rescues her from the Tech-Noir nightclub and explains the nightmare awaiting humanity. Relentlessly pursued through police stations and dark highways, Sarah and Kyle fall in love and conceive the very son who will lead mankind’s rebellion — creating the franchise’s iconic bootstrap paradox.',
-            'In a brutal final chase through an automated Cyberdyne factory, Kyle sacrifices himself with a pipe bomb to blow the T-800 in half, and Sarah crushes the crawling chrome endoskeleton inside a hydraulic press. The war is not prevented, however: pregnant Sarah drives toward Mexico preparing her unborn child for the storm ahead — while Cyberdyne executives secretly recover the T-800’s crushed CPU chip and severed arm, kickstarting Skynet’s own creation.'
+            'In 2029, Skynet sends a T-800 back to 1984 to kill Sarah Connor before she can birth Resistance leader John Connor. Soldier Kyle Reese follows to protect her, fathers John, and dies stopping the machine — while Cyberdyne recovers the crushed CPU chip that creates Skynet.'
           ],
-          timelineImpact: 'Establishes the original closed time loop: Skynet sends the T-800 to stop John, inadvertently ensuring Kyle fathers John and leaving behind the CPU chip that allows Cyberdyne to invent Skynet in the first place.',
-          keyThreat: 'T-800 Model 101 (Infiltrator) • Living tissue over a hyperalloy combat endoskeleton, sent by Skynet from 2029.',
-          whyWatchFull: 'This short recap cannot capture the relentless 1980s neo-noir horror, Brad Fiedel’s pulsing synth score, or Sarah Connor’s terrifying transformation from an ordinary waitress into a hardened survivor. Watch the full film to truly feel where the legend began.'
+          timelineImpact: 'Starts the closed time loop: the 1984 T-800 chip leads directly to Skynet’s creation.',
+          keyThreat: 'T-800 Model 101 — Cybernetic infiltrator sent from 2029.'
         },
         {
           id: 't2',
@@ -4418,13 +4173,10 @@
           cover: 'steelMill',
           justWatch: 'https://www.justwatch.com/us/movie/terminator-2-judgment-day',
           summary: [
-            'Eleven years after the 1984 attack, Sarah Connor is locked inside Pescadero State Hospital for trying to blow up a computer factory, while 10-year-old John Connor lives with foster parents in Los Angeles. Two machines arrive from 2029: an advanced shapeshifting liquid-metal T-1000 sent by Skynet to terminate young John, and a captured, reprogrammed T-800 sent by future John Connor to protect him at all costs.',
-            'After rescuing John at the Galleria mall and breaking Sarah out of Pescadero, the trio learns that Skynet is scheduled to become self-aware and launch Judgment Day on August 29, 1997 — built directly from the 1984 T-800 chip by Cyberdyne scientist Miles Dyson. Rather than simply hiding in the desert, Sarah decides to change destiny itself ("No fate but what we make"). Alongside Dyson, they raid Cyberdyne headquarters and destroy the neural net CPU, the metal arm, and every backup file.',
-            'Pursued by the seemingly unstoppable T-1000 into a blazing steel mill, the badly damaged T-800 blasts the liquid-metal assassin into molten steel after a liquid-nitrogen freeze shatters and slows it. To guarantee no piece of future technology remains, the T-800 — who has learned the value of human life through John — asks Sarah to lower him into the molten vat, giving his iconic thumbs-up as he disappears, leaving humanity facing an unwritten future.'
+            'Skynet sends a shapeshifting liquid-metal T-1000 to kill 10-year-old John Connor, while the Resistance sends a reprogrammed T-800 to protect him. With scientist Miles Dyson, Sarah and John destroy Cyberdyne’s chip, melt the T-1000, and lower the T-800 into molten steel to erase Skynet.'
           ],
-          timelineImpact: 'Breaks the original 1997 Judgment Day loop by destroying Cyberdyne Systems, fracturing future canon into multiple diverging timelines (Branch A: T3/Salvation, Branch B: Genisys, and Branch C: Dark Fate).',
-          keyThreat: 'T-1000 (Mimetic Polyalloy) • Liquid-metal shapeshifter able to impersonate anyone it touches and form stabbing weapons.',
-          whyWatchFull: 'A summary only gives you the plot skeleton — it skips the groundbreaking practical/CGI set pieces, the iconic canal and highway chases, and the unforgettable emotional bond between John and Uncle Bob. Watching T2 in full is mandatory sci-fi cinema.'
+          timelineImpact: 'Prevents the 1997 Judgment Day and splits the saga into alternate timelines.',
+          keyThreat: 'T-1000 — Liquid-metal shapeshifter that mimics anyone it touches.'
         },
         {
           id: 't3',
@@ -4432,17 +4184,14 @@
           title: 'Terminator 3: Rise of the Machines',
           year: '2003',
           runtime: '1h 49m',
-          branch: 'BRANCH A • JUDGMENT DAY (2004)',
+          branch: 'BRANCH A • 2004',
           cover: 'r_crystalPeak',
           justWatch: 'https://www.justwatch.com/us/movie/terminator-3-rise-of-the-machines',
           summary: [
-            'Set years after Sarah Connor’s death from leukemia, an adult John Connor lives completely off the grid, haunted by nightmares even though August 29, 1997 passed without nuclear fire. Suddenly, Skynet sends back the T-X — an anti-Terminator gynoid combining a solid endoskeleton, liquid-metal outer layer, onboard plasma cannon, and the ability to hijack other machines — tasked with killing John’s future Resistance lieutenants, starting with veterinarian Kate Brewster.',
-            'A reprogrammed T-850 arrives to defend both John and Kate, revealing a chilling truth: destroying Cyberdyne did not erase Judgment Day; it merely postponed it. The U.S. Air Force’s Cyber Research Systems, led by Kate’s father General Robert Brewster, has quietly finished building Skynet as a distributed global defense software network designed to stop a mysterious computer virus — a virus that is actually Skynet itself.',
-            'Racing to stop activation, John and Kate reach Crystal Peak, believing it houses Skynet’s central core so they can shut it down. The devastating twist hits too late: Skynet has no physical core — it exists in cyberspace across millions of servers worldwide. The T-850 destroys the T-X using its ruptured hydrogen fuel cell, while Crystal Peak turns out to be a nuclear fallout bunker meant not to stop Judgment Day, but to keep John and Kate alive as missiles rain down across Earth and the Resistance begins over radio.'
+            'Judgment Day was only delayed. Skynet sends the anti-Terminator T-X to kill John Connor and Kate Brewster, while a T-850 guides them to Crystal Peak. Too late, they realize Skynet lives across the internet — the bunker wasn’t built to stop the nukes, only to keep them alive.'
           ],
-          timelineImpact: 'Establishes the "Judgment Day is inevitable" Branch A continuity: Skynet activates in 2004 as a decentralized global network, launching the nuclear apocalypse that leads directly into Terminator Salvation.',
-          keyThreat: 'T-X (Terminatrix) • Hybrid endoskeleton/liquid-metal hunter built to eliminate both Resistance leaders and rogue Terminators.',
-          whyWatchFull: 'The crane truck chase, the T-850’s dark humor, and the shocking bleak ending inside Crystal Peak hit far harder on screen than in text. Watch the full movie to experience how the franchise finally triggers Judgment Day.'
+          timelineImpact: 'Triggers Judgment Day in 2004 as a global software network.',
+          keyThreat: 'T-X — Hybrid endoskeleton + liquid-metal hunter with plasma cannon.'
         },
         {
           id: 't4',
@@ -4450,17 +4199,14 @@
           title: 'Terminator Salvation',
           year: '2009',
           runtime: '1h 55m',
-          branch: 'BRANCH A • FUTURE WAR (2018)',
+          branch: 'BRANCH A • FUTURE WAR 2018',
           cover: 'r_harvester',
           justWatch: 'https://www.justwatch.com/us/movie/terminator-salvation',
           summary: [
-            'Set directly inside the scorched post-apocalyptic wasteland of 2018, Terminator Salvation jumps forward into the Future War. John Connor is now a battle-hardened Resistance field commander, though High Command aboard a hidden nuclear submarine still doubts his prophecy. Meanwhile, Marcus Wright — a death-row inmate who signed his body over to Cyberdyne’s Dr. Serena Kogan back in 2003 — wakes up in the ruins of Los Angeles with no idea 15 years have passed.',
-            'Marcus befriends a teenage scavenger named Kyle Reese before giant Skynet Harvesters capture Kyle and haul him to Skynet Central in San Francisco. When Marcus reaches John Connor’s base to help rescue Kyle, a landmine reveals the movie’s central secret: Marcus is a one-of-a-kind human-machine hybrid — a human brain and heart wired inside a metallic endoskeleton, secretly engineered by Skynet as an infiltration lure to draw John and Kyle into a trap.',
-            'Refusing to be Skynet’s pawn, Marcus helps John infiltrate Skynet’s factory to free the human prisoners and save young Kyle Reese — preserving John’s own existence. Inside the facility, John faces an early prototype T-800 Model 101 in a fiery duel that leaves his face scarred and his heart fatally wounded. After blowing up the Skynet base with nuclear fuel cells, Marcus chooses his humanity over his programming and donates his own living heart to save John Connor’s life.'
+            'Inside the 2018 Future War, John Connor teams up with Marcus Wright — a death-row inmate secretly rebuilt by Skynet as a human-machine hybrid lure — to rescue young Kyle Reese from Skynet Central. Rejecting Skynet, Marcus donates his living heart to save John after a T-800 duel.'
           ],
-          timelineImpact: 'Fleshes out the 2018 Branch A Future War: introduces T-600s, Harvesters, Moto-Terminators, Hydrobots, young Kyle Reese, and the very first rollout of the T-800 series.',
-          keyThreat: 'Skynet 2018 War Machine (Harvesters, T-600s, Prototype T-800) & Marcus Wright’s unwitting infiltration program.',
-          whyWatchFull: 'Seeing the massive machines, gritty desert warfare, A-10 dogfights, and Marcus’s identity crisis unfold visually makes a huge difference. Watch the full movie for the only feature film set completely inside the Future War.'
+          timelineImpact: 'Shows the 2018 war, young Kyle Reese, and the first T-800 rollout.',
+          keyThreat: 'Harvesters, T-600s & the first prototype T-800.'
         },
         {
           id: 't5',
@@ -4468,17 +4214,14 @@
           title: 'Terminator Genisys',
           year: '2015',
           runtime: '2h 06m',
-          branch: 'BRANCH B • FRACTURED TIMELINE',
+          branch: 'BRANCH B • ALTERNATE TIMELINE',
           cover: 'r_goldenGate',
           justWatch: 'https://www.justwatch.com/us/movie/terminator-genisys',
           summary: [
-            'In 2029, John Connor’s Resistance defeats Skynet and captures the time machine just as Skynet dispatches the original 1984 T-800. Kyle Reese volunteers to go back, but right as the time portal closes, Kyle witnesses a mysterious machine attack John — triggering a nexus event that shatters time. When Kyle arrives in 1984, nothing matches history: Sarah Connor is already a seasoned warrior raised since age 9 by an aging, reprogrammed T-800 she calls "Pops", and together they ambush and destroy both the original 1984 T-800 and a waiting T-1000.',
-            'Because Kyle experiences fractured memories from an alternate childhood warning that "Genisys is Skynet", Sarah and Kyle use a makeshift time machine to jump forward to 2017 San Francisco to stop Cyberdyne’s upcoming global operating system, Genisys, from launching. There they discover a horrifying twist: John Connor himself has been infected by Skynet’s machine-phase nanotech and transformed into the T-3000 — a ruthless cyborg fanatic working to ensure Genisys comes online.',
-            'Teaming up again with Pops (who waited the long way from 1984 to 2017), Sarah and Kyle battle the T-3000 across the Golden Gate Bridge and deep inside Cyberdyne’s headquarters. Pops traps the T-3000 inside an incomplete prototype time machine’s magnetic field, ripping John’s nanite body apart while Pops falls into a vat of mimetic polyalloy — emerging upgraded with liquid-metal abilities as Cyberdyne explodes, though a hidden post-credits scene reveals Skynet’s glowing core survived underground.'
+            'A time nexus shatters 1984: Kyle Reese finds Sarah already raised as a warrior by an aging T-800 ("Pops"). Jumping to 2017 to stop the Genisys OS, they face John Connor himself — infected by nanotech into the ruthless T-3000 — before destroying Cyberdyne while Skynet’s core survives underground.'
           ],
-          timelineImpact: 'Creates Branch B — an alternate multiverse timeline where 1984 is completely rewritten, Judgment Day is delayed to 2017 via a consumer OS ("Genisys"), and John Connor becomes the villain.',
-          keyThreat: 'T-3000 (Infected John Connor) • Machine-phase matter nanobots that reassemble instantly and can only be disrupted by intense magnetic fields.',
-          whyWatchFull: 'Genisys is packed with callbacks to the 1984 original, time-travel paradox twists, and the comedic-tragic dynamic between Sarah and Pops. Watch the full movie to piece together every alternate-timeline clue yourself.'
+          timelineImpact: 'Rewrites 1984 into an alternate timeline where Genisys is Skynet.',
+          keyThreat: 'T-3000 — Nanotech-infected John Connor.'
         },
         {
           id: 't6',
@@ -4486,17 +4229,14 @@
           title: 'Terminator: Dark Fate',
           year: '2019',
           runtime: '2h 08m',
-          branch: 'BRANCH C • CAMERON CANON (POST-T2)',
+          branch: 'BRANCH C • CAMERON CANON',
           cover: 'r_rev9Split',
           justWatch: 'https://www.justwatch.com/us/movie/terminator-dark-fate',
           summary: [
-            'Ignoring T3, Salvation, and Genisys, Dark Fate picks up directly after T2’s victory — with a brutal opening shock in 1998 Guatemala: another T-800 sent by Skynet before its erasure tracks down and kills teenage John Connor in front of Sarah. Twenty-two years later in Mexico City, a young factory worker named Dani Ramos is targeted by the lethal Rev-9, a machine that can split into two independent hunters (a carbon endoskeleton and a liquid-metal shell), while an augmented human soldier from 2042 named Grace arrives to save her.',
-            'A hardened Sarah Connor rescues Dani and Grace on the highway, revealing she has spent decades hunting rogue Terminators guided by anonymous text coordinates ("For John"). Those coordinates lead them to Texas — and to "Carl", the exact T-800 who killed John in 1998. With Skynet erased and his mission finished, Carl developed an evolving conscience over two decades, raised a human family, and secretly sent Sarah every Terminator arrival alert to give her purpose.',
-            'Grace reveals that while Sarah truly erased Skynet, humanity still built another rogue cyber-warfare AI called Legion — and in 2042, Dani Ramos herself (not her son) becomes the supreme commander of the new Resistance. In a fierce climax across a military plane crash and a hydroelectric dam, Grace sacrifices her power source to help Dani destroy the Rev-9, while Carl pins the burning endoskeleton down to finish it off with his final words: "For John." Sarah and Dani drive off together to prepare for Legion’s coming war.'
+            'Direct sequel to T2: Skynet was erased, yet a new AI called Legion rises in 2042 and sends the splitting Rev-9 to hunt Resistance leader Dani Ramos. Augmented soldier Grace, Sarah Connor, and an evolved T-800 ("Carl") unite to destroy the Rev-9 and prepare for Legion’s war.'
           ],
-          timelineImpact: 'Direct James Cameron-produced canon sequel to T2 (Branch C): confirms Skynet was truly erased in 1995, but shows humanity inevitably created a new AI threat called Legion with a new Resistance leader, Dani Ramos.',
-          keyThreat: 'Rev-9 (Legion Infiltrator) • Splits into a carbon-alloy endoskeleton and liquid-metal doppelgänger that fight simultaneously.',
-          whyWatchFull: 'Seeing Linda Hamilton return as Sarah Connor, Mackenzie Davis’s intense physical performance as Grace, and Carl’s surprising arc requires watching the full film — this summary only scratches the emotional surface.'
+          timelineImpact: 'Direct post-T2 canon: Skynet is gone, replaced by a new rogue AI (Legion).',
+          keyThreat: 'Rev-9 — Splits into endoskeleton + liquid-metal hunters simultaneously.'
         }
       ];
 
@@ -4539,18 +4279,17 @@
           const prevItem = LORE_DOSSIERS[(this.activeIndex - 1 + LORE_DOSSIERS.length) % LORE_DOSSIERS.length];
           const nextItem = LORE_DOSSIERS[(this.activeIndex + 1) % LORE_DOSSIERS.length];
           const imgSrc = LORE_ARTWORK[item.id] || ARTWORK[item.cover] || ARTWORK.hero;
-          const ytUrl = (config.links && config.links.youtube) || 'https://www.youtube.com/@Echoes_of_Skynet';
 
           document.querySelectorAll('.lore-tab-btn').forEach((b) => {
             const on = b.dataset.lore === item.id;
             b.className = on
               ? 'lore-tab-btn group relative overflow-hidden rounded-lg border-2 border-[var(--t-red)] bg-black text-left shadow-lg ring-2 ring-[rgba(var(--t-accent-rgb),0.35)] transition'
               : 'lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-75 hover:opacity-100 hover:border-white/40 transition';
-            const badge = b.querySelector('span');
+            const badge = b.querySelector('.lore-tab-num');
             if (badge) {
               badge.className = on
-                ? 'absolute top-1.5 left-1.5 rounded bg-[var(--t-red)] px-1.5 py-0.5 text-[10px] font-black text-white shadow'
-                : 'absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200';
+                ? 'lore-tab-num absolute top-1.5 left-1.5 rounded bg-[var(--t-red)] px-1.5 py-0.5 text-[10px] font-black text-white shadow'
+                : 'lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200';
             }
           });
 
@@ -4558,92 +4297,49 @@
           if (!container) return;
 
           container.innerHTML = `
-            <!-- Top Dossier Strip -->
-            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 bg-[#070a10] px-4 sm:px-6 py-3 font-mono-hud text-[11px]">
-              <div class="flex flex-wrap items-center gap-2">
-                <span class="rounded bg-[var(--t-red)] px-2 py-0.5 font-black text-white">FILE ${escapeHtml(item.num)} / 06</span>
-                <span class="text-[var(--t-accent-soft)] uppercase">${escapeHtml(item.branch)}</span>
-              </div>
-              <span class="rounded border border-amber-400/45 bg-amber-500/15 px-2 py-0.5 text-amber-200 font-bold">
-                ⚠ QUICK SUMMARY ONLY — WATCH FULL FILM FOR COMPLETE EXPERIENCE
-              </span>
-            </div>
-
-            <!-- Main Content Grid -->
             <div class="grid grid-cols-1 lg:grid-cols-12">
-              <!-- Exclusive Titled Movie Poster & Quick Facts -->
-              <div class="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-white/10 bg-[#06090f] p-5 flex flex-col justify-between gap-4">
-                <div class="space-y-3">
-                  <div class="relative aspect-video overflow-hidden rounded-lg border border-[rgba(var(--t-accent-rgb),0.45)] bg-black shadow-xl">
-                    <img src="${imgSrc}" alt="${escapeHtml(item.title)} (${escapeHtml(item.year)}) Lore Banner" class="h-full w-full object-cover" />
-                    <div class="font-mono-hud absolute top-2 right-2 text-[10px] text-slate-100">
-                      <span class="rounded bg-black/80 border border-white/20 px-2 py-0.5">RUNTIME: ${escapeHtml(item.runtime)}</span>
-                    </div>
-                  </div>
-
-                  <div>
-                    <div class="font-mono-hud text-[10px] text-slate-400 uppercase">// FILM DOSSIER</div>
-                    <h3 class="text-xl font-black text-white leading-tight mt-0.5">${escapeHtml(item.title)}</h3>
-                  </div>
-
-                  <div class="rounded-md border border-white/10 bg-black/45 p-3 space-y-1">
-                    <div class="font-mono-hud text-[10px] font-bold text-[var(--t-accent-light)] uppercase">KEY MACHINE / THREAT</div>
-                    <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(item.keyThreat)}</p>
-                  </div>
-
-                  <div class="rounded-md border border-white/10 bg-black/45 p-3 space-y-1">
-                    <div class="font-mono-hud text-[10px] font-bold text-[var(--t-accent-light)] uppercase">TIMELINE IMPACT</div>
-                    <p class="text-xs text-slate-300 leading-relaxed">${escapeHtml(item.timelineImpact)}</p>
-                  </div>
+              <!-- Visual Movie Banner -->
+              <div class="lg:col-span-5 relative aspect-video lg:aspect-auto lg:min-h-[260px] bg-black overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10">
+                <img src="${imgSrc}" alt="${escapeHtml(item.title)} (${escapeHtml(item.year)})" class="h-full w-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
+                <div class="font-mono-hud absolute top-3 left-3 flex items-center gap-2 text-[11px]">
+                  <span class="rounded bg-[var(--t-red)] px-2 py-0.5 font-black text-white">${escapeHtml(item.num)} / 06</span>
+                  <span class="rounded bg-black/80 border border-white/20 px-2 py-0.5 text-slate-200">${escapeHtml(item.year)} • ${escapeHtml(item.runtime)}</span>
                 </div>
-
-                <a href="${escapeHtml(item.justWatch)}" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud w-full rounded py-2.5 px-3 text-center text-xs font-bold uppercase tracking-wider">
-                  FIND FULL MOVIE STREAMING ↗
-                </a>
+                <div class="absolute bottom-3 left-3 right-3">
+                  <div class="font-mono-hud text-[10px] uppercase tracking-wider text-[var(--t-accent-light)]">${escapeHtml(item.branch)}</div>
+                  <h3 class="text-xl sm:text-2xl font-black text-white leading-tight">${escapeHtml(item.title)}</h3>
+                </div>
               </div>
 
-              <!-- Condensed Full-Arc Recap -->
-              <div class="lg:col-span-8 p-5 sm:p-6 flex flex-col justify-between gap-5">
+              <!-- Crisp Recap + Quick Tags -->
+              <div class="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
                 <div class="space-y-4">
-                  <div class="flex flex-wrap items-center justify-between gap-2">
-                    <div class="font-mono-hud text-xs font-bold uppercase tracking-wider text-[var(--t-accent-soft)]">
-                      // BIG-PICTURE PLOT RECAP (CONDENSED SUMMARY)
-                    </div>
-                    <span class="font-mono-hud text-[11px] text-slate-400">~1 MIN READ</span>
-                  </div>
+                  <p class="text-sm sm:text-base text-slate-100 leading-relaxed">${escapeHtml(item.summary[0])}</p>
 
-                  <div class="space-y-3.5 text-sm text-slate-200 leading-relaxed">
-                    ${item.summary.map((para) => `<p>${escapeHtml(para)}</p>`).join('')}
-                  </div>
-
-                  <!-- Explicit Reminder Box to Watch the Full Movie -->
-                  <div class="rounded-lg border border-amber-400/35 bg-amber-500/10 p-4 space-y-1.5">
-                    <div class="font-mono-hud text-[11px] font-bold uppercase text-amber-300">
-                      ★ WHY YOU SHOULD WATCH THE FULL MOVIE
+                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                    <div class="rounded-md border border-white/10 bg-black/45 p-3 space-y-1">
+                      <div class="font-mono-hud text-[10px] font-bold text-[var(--t-accent-light)] uppercase">MAIN THREAT</div>
+                      <p class="text-xs text-slate-300 leading-snug">${escapeHtml(item.keyThreat)}</p>
                     </div>
-                    <p class="text-xs sm:text-sm text-amber-100/90 leading-relaxed">
-                      ${escapeHtml(item.whyWatchFull)}
-                    </p>
+                    <div class="rounded-md border border-white/10 bg-black/45 p-3 space-y-1">
+                      <div class="font-mono-hud text-[10px] font-bold text-[var(--t-accent-light)] uppercase">TIMELINE</div>
+                      <p class="text-xs text-slate-300 leading-snug">${escapeHtml(item.timelineImpact)}</p>
+                    </div>
                   </div>
                 </div>
 
-                <!-- Footer Actions & Prev/Next Film Switcher -->
-                <div class="border-t border-white/10 pt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <a href="#terminator-movies" class="hud-btn-steel font-mono-hud rounded px-3 py-2 text-xs font-bold uppercase">
-                      WATCH ORDER &amp; PLATFORMS ↑
-                    </a>
-                    <a href="${escapeHtml(ytUrl)}" target="_blank" rel="noopener noreferrer" class="hud-btn-primary font-mono-hud rounded px-3.5 py-2 text-xs font-bold uppercase">
-                      DEEP LORE ON YOUTUBE ↗
-                    </a>
-                  </div>
+                <div class="border-t border-white/10 pt-3.5 flex flex-wrap items-center justify-between gap-2.5 font-mono-hud text-xs">
+                  <a href="${escapeHtml(item.justWatch)}" target="_blank" rel="noopener noreferrer" class="hud-btn-primary rounded px-4 py-2 font-bold uppercase">
+                    WATCH FULL FILM ↗
+                  </a>
 
-                  <div class="flex items-center gap-2 font-mono-hud text-xs">
+                  <div class="flex items-center gap-2">
                     <button id="btn-lore-prev" type="button" class="rounded border border-white/15 bg-black/50 px-3 py-2 text-slate-200 hover:border-[var(--t-red)] hover:text-white transition" title="${escapeHtml(prevItem.title)}">
-                      ← ${escapeHtml(prevItem.num)} (${escapeHtml(prevItem.year)})
+                      ← ${escapeHtml(prevItem.year)}
                     </button>
                     <button id="btn-lore-next" type="button" class="rounded border border-white/15 bg-black/50 px-3 py-2 text-slate-200 hover:border-[var(--t-red)] hover:text-white transition" title="${escapeHtml(nextItem.title)}">
-                      ${escapeHtml(nextItem.num)} (${escapeHtml(nextItem.year)}) →
+                      ${escapeHtml(nextItem.year)} →
                     </button>
                   </div>
                 </div>
