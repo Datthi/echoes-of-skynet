@@ -910,13 +910,6 @@
             <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OFFICIAL CHANNEL TRANSMISSIONS</p>
             <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">FEATURED VIDEO GALLERY</h2>
           </div>
-
-          <!-- Category Filters -->
-          <div id="video-filters" class="flex items-center gap-1.5 overflow-x-auto whitespace-nowrap pb-1 font-mono-hud text-xs">
-            <button type="button" data-cat="All" class="video-filter-btn rounded border border-[var(--t-red)] bg-[rgba(var(--t-accent-rgb),0.25)] px-3 py-1.5 text-white font-semibold">ALL</button>
-            <button type="button" data-cat="Coming Soon" class="video-filter-btn rounded border border-amber-400/40 bg-amber-500/10 px-3 py-1.5 text-amber-300 hover:border-amber-400">COMING SOON</button>
-            <button type="button" data-cat="Trailer & Behind the Scenes" class="video-filter-btn rounded border border-white/10 bg-black/50 px-3 py-1.5 text-slate-300 hover:border-white/25">TRAILER &amp; BTS</button>
-          </div>
         </div>
 
         <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
@@ -2354,7 +2347,6 @@
         leaderboard = JSON.parse(JSON.stringify(DEFAULT_LEADERBOARD));
       }
 
-      let activeVideoFilter = 'All';
       let selectedDifficulty = 1;
 
       const DIFFICULTY_PROFILES = {
@@ -2654,9 +2646,7 @@
 
       function renderVideos() {
         const grid = $('videos-grid');
-        const list = (config.videos || []).filter((v) =>
-          activeVideoFilter === 'All' ? true : v.category === activeVideoFilter
-        );
+        const list = config.videos || [];
 
         if (list.length === 0) {
           grid.innerHTML = `
@@ -3808,20 +3798,6 @@
       $('btn-power-5050').addEventListener('click', useFiftyFifty);
       $('btn-power-freeze').addEventListener('click', useFreezeTime);
       $('btn-power-hint').addEventListener('click', useHint);
-
-      document.querySelectorAll('.video-filter-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          SoundFX.click();
-          activeVideoFilter = btn.dataset.cat;
-          document.querySelectorAll('.video-filter-btn').forEach((b) => {
-            const on = b.dataset.cat === activeVideoFilter;
-            b.className = on
-              ? 'video-filter-btn rounded border border-[var(--t-red)] bg-[rgba(var(--t-accent-rgb),0.25)] px-3 py-1.5 text-white font-semibold'
-              : 'video-filter-btn rounded border border-white/10 bg-black/50 px-3 py-1.5 text-slate-300 hover:border-white/25';
-          });
-          renderVideos();
-        });
-      });
 
       $('btn-clear-scores').addEventListener('click', () => {
         SoundFX.click();
