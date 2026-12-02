@@ -381,15 +381,23 @@
       box-shadow: 0 0 14px rgba(var(--t-accent-rgb), 0.45);
     }
 
-    /* Individual Tab View Transition */
-    @keyframes tabPanelFade {
-      from { opacity: 0; transform: translateY(6px); }
+    /* Individual Tab View Transition (Direction-Aware) */
+    @keyframes tabPanelFadeDown {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes tabPanelFadeUp {
+      from { opacity: 0; transform: translateY(-14px); }
       to { opacity: 1; transform: translateY(0); }
     }
     .tab-panel-enter {
-      animation: tabPanelFade 0.22s ease-out both;
+      animation: tabPanelFadeDown 0.24s ease-out both;
     }
-    body.tv-remote-mode .tab-panel-enter {
+    .tab-panel-enter-up {
+      animation: tabPanelFadeUp 0.24s ease-out both;
+    }
+    body.tv-remote-mode .tab-panel-enter,
+    body.tv-remote-mode .tab-panel-enter-up {
       animation: none !important;
     }
 
@@ -4936,6 +4944,11 @@
           leaderboard: 'quiz'
         },
         currentId: 'home',
+        wheelLockUntil: 0,
+        wheelDelta: 0,
+        wheelResetTimer: null,
+        lastScrollChangeAt: 0,
+        lastScrollY: 0,
 
         getHeaderHeight() {
           const header = $('main-header');
@@ -4974,7 +4987,7 @@
           }
         },
 
-        switchTab(rawId, { updateHash = true, smoothSubScroll = true } = {}) {
+        switchTab(rawId, { updateHash = true, smoothSubScroll = true, direction = 'down' } = {}) {
           const resolved = this.resolveTarget(rawId);
           if (!resolved) return;
           const { tabId, subId } = resolved;
@@ -4984,13 +4997,14 @@
             VoiceReaderEngine.stop();
           }
 
+          const enterClass = direction === 'up' ? 'tab-panel-enter-up' : 'tab-panel-enter';
           document.querySelectorAll('[data-tab-panel]').forEach((panel) => {
             const show = panel.dataset.tabPanel === tabId;
             panel.classList.toggle('hidden', !show);
-            panel.classList.remove('tab-panel-enter');
+            panel.classList.remove('tab-panel-enter', 'tab-panel-enter-up');
             if (show) {
               void panel.offsetWidth;
-              panel.classList.add('tab-panel-enter');
+              panel.classList.add(enterClass);
             }
           });
 
@@ -5003,6 +5017,7 @@
           } else {
             window.scrollTo({ top: 0, behavior: 'auto' });
           }
+          this.lastScrollY = window.scrollY;
 
           if (updateHash) {
             try {
@@ -5015,6 +5030,59 @@
           this.switchTab(id, { updateHash: true, smoothSubScroll: smooth });
         },
 
+        handleWheel(e) {
+          if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX) || Math.abs(e.deltaY) < 4) return;
+          // Ignore horizontal nav strip wheel
+          if (e.target && e.target.closest && e.target.closest('#mobile-nav-strip')) return;
+
+          const now = Date.now();
+          if (now < this.wheelLockUntil) return;
+
+          const docEl = document.documentElement;
+          const maxScroll = Math.max(0, docEl.scrollHeight - window.innerHeight);
+          const atTop = window.scrollY <= 4;
+          const atBottom = maxScroll <= 4 || window.scrollY >= maxScroll - 4;
+          const goingDown = e.deltaY > 0;
+          const goingUp = e.deltaY < 0;
+
+          // If current tab still has room to scroll normally, let native scroll happen first
+          if ((goingDown && !atBottom) || (goingUp && !atTop)) {
+            this.wheelDelta = 0;
+            return;
+          }
+
+          // On tall tabs, pause briefly right after reaching edge so scroll momentum doesn't overshoot
+          if (maxScroll > 4 && now - this.lastScrollChangeAt < 220) {
+            this.wheelDelta = 0;
+            return;
+          }
+
+          // Reset accumulated delta if direction flipped
+          if ((goingDown && this.wheelDelta < 0) || (goingUp && this.wheelDelta > 0)) {
+            this.wheelDelta = 0;
+          }
+
+          this.wheelDelta += e.deltaY;
+          clearTimeout(this.wheelResetTimer);
+          this.wheelResetTimer = setTimeout(() => { this.wheelDelta = 0; }, 280);
+
+          const threshold = 55;
+          const idx = this.sectionIds.indexOf(this.currentId);
+          if (idx < 0) return;
+
+          if (this.wheelDelta >= threshold && idx < this.sectionIds.length - 1) {
+            this.wheelDelta = 0;
+            this.wheelLockUntil = now + 680;
+            SoundFX.click();
+            this.switchTab(this.sectionIds[idx + 1], { updateHash: true, direction: 'down' });
+          } else if (this.wheelDelta <= -threshold && idx > 0) {
+            this.wheelDelta = 0;
+            this.wheelLockUntil = now + 680;
+            SoundFX.click();
+            this.switchTab(this.sectionIds[idx - 1], { updateHash: true, direction: 'up' });
+          }
+        },
+
         init() {
           document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
             const hash = (anchor.getAttribute('href') || '').slice(1);
@@ -5025,6 +5093,15 @@
               this.switchTab(hash, { updateHash: true, smoothSubScroll: true });
             });
           });
+
+          window.addEventListener('scroll', () => {
+            if (Math.abs(window.scrollY - this.lastScrollY) > 1) {
+              this.lastScrollY = window.scrollY;
+              this.lastScrollChangeAt = Date.now();
+            }
+          }, { passive: true });
+
+          window.addEventListener('wheel', (e) => this.handleWheel(e), { passive: true });
 
           window.addEventListener('hashchange', () => {
             const hash = (window.location.hash || '').slice(1);
