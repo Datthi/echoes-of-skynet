@@ -958,8 +958,8 @@
         </div>
       </div>
 
-      <!-- SECTION 3: FEATURED VIDEOS + 1-CLICK NEXT VIDEO POLL -->
-      <section id="videos" data-tab-panel="videos" class="hidden scroll-mt-20 space-y-8">
+      <!-- SECTION 3: FEATURED VIDEOS -->
+      <section id="videos" data-tab-panel="videos" class="hidden scroll-mt-20 space-y-5">
         <div class="space-y-4">
           <div>
             <p data-i18n="vid_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OFFICIAL CHANNEL</p>
@@ -967,26 +967,6 @@
           </div>
 
           <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
-        </div>
-
-        <!-- 1-CLICK COMMUNITY POLL (ZERO TYPING — PERFECT FOR TV REMOTE) -->
-        <div id="vote-next" class="space-y-4 pt-2">
-          <div class="flex flex-wrap items-end justify-between gap-3">
-            <div>
-              <p data-i18n="poll_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// HELP CHOOSE THE NEXT VIDEO</p>
-              <h3 data-i18n="poll_title" class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">VOTE: WHAT SHOULD WE MAKE NEXT?</h3>
-            </div>
-            <div class="flex items-center gap-3 font-mono-hud text-xs">
-              <span id="poll-status-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-3 py-1 text-[var(--t-accent-light)] font-bold">
-                1-CLICK VOTE
-              </span>
-              <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" data-i18n="poll_suggest_yt" class="text-slate-300 hover:text-white underline">
-                SUGGEST ON YOUTUBE ↗
-              </a>
-            </div>
-          </div>
-
-          <div id="poll-options-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
         </div>
       </section>
 
@@ -1977,7 +1957,6 @@
           this.applyStatic();
           if (typeof renderAboutSection === 'function') renderAboutSection();
           if (typeof renderVideos === 'function') renderVideos();
-          if (typeof NextVideoPollEngine !== 'undefined') NextVideoPollEngine.render();
           if (typeof SeasonOneEngine !== 'undefined') SeasonOneEngine.render();
           if (typeof LoreExplainedEngine !== 'undefined') LoreExplainedEngine.render();
           if (typeof PopulationSimEngine !== 'undefined' && !PopulationSimEngine.simulating) {
@@ -4068,126 +4047,6 @@
       };
 
       // =========================================================
-      // 13. 1-CLICK COMMUNITY POLL (VOTE: NEXT VIDEO — TV FRIENDLY)
-      // =========================================================
-      const POLL_VOTE_KEY = 'echoes_of_skynet_poll_vote_v1';
-      const POLL_COUNTS_KEY = 'echoes_of_skynet_poll_counts_v1';
-
-      const POLL_OPTIONS = [
-        {
-          id: 'uprising_ch2',
-          title: 'Terminator: Uprising — Chapter 2',
-          subtitle: 'Continue Cole & Vex after the Foundry.',
-          img: './assets/uprising_ch1.webp',
-          baseVotes: 42
-        },
-        {
-          id: 't800_vs_t1000',
-          title: 'T-800 vs T-1000: Full Breakdown',
-          subtitle: 'Every secret of Cyberdyne’s deadliest units.',
-          img: './assets/t1000_metal.webp',
-          baseVotes: 29
-        },
-        {
-          id: 'future_war_2029',
-          title: 'The 2029 Future War Explained',
-          subtitle: 'From Judgment Day to Skynet’s final fall.',
-          img: './assets/skynet_2029.webp',
-          baseVotes: 21
-        },
-        {
-          id: 'behind_the_scenes',
-          title: 'Behind the Scenes: How We Film',
-          subtitle: 'VFX, sound design & filmmaking secrets.',
-          img: './assets/endo_factory.webp',
-          baseVotes: 14
-        }
-      ];
-
-      const NextVideoPollEngine = {
-        selectedId: '',
-        counts: {},
-
-        init() {
-          this.selectedId = Storage.get(POLL_VOTE_KEY, '') || '';
-          const savedCounts = Storage.get(POLL_COUNTS_KEY, null);
-          this.counts = {};
-          POLL_OPTIONS.forEach((opt) => {
-            const saved = savedCounts && typeof savedCounts[opt.id] === 'number' ? savedCounts[opt.id] : opt.baseVotes;
-            this.counts[opt.id] = Math.max(opt.baseVotes, saved);
-          });
-          this.render();
-        },
-
-        vote(optionId) {
-          if (!POLL_OPTIONS.some((o) => o.id === optionId)) return;
-          const prev = this.selectedId;
-          if (prev === optionId) {
-            SoundFX.click();
-            showToast(I18nEngine.t('poll_already'));
-            return;
-          }
-          if (prev && this.counts[prev] > 0) {
-            this.counts[prev] -= 1;
-          }
-          this.counts[optionId] = (this.counts[optionId] || 0) + 1;
-          this.selectedId = optionId;
-          Storage.set(POLL_VOTE_KEY, this.selectedId);
-          Storage.set(POLL_COUNTS_KEY, this.counts);
-          SoundFX.correct();
-          this.render();
-          showToast(I18nEngine.t('poll_thanks'));
-        },
-
-        render() {
-          const grid = $('poll-options-grid');
-          const status = $('poll-status-badge');
-          if (!grid) return;
-
-          const totalVotes = POLL_OPTIONS.reduce((sum, o) => sum + (this.counts[o.id] || 0), 0) || 1;
-          if (status) {
-            status.textContent = this.selectedId ? I18nEngine.t('poll_voted_change') : I18nEngine.t('poll_1click');
-          }
-
-          grid.innerHTML = POLL_OPTIONS.map((opt) => {
-            const count = this.counts[opt.id] || 0;
-            const pct = Math.round((count / totalVotes) * 100);
-            const selected = this.selectedId === opt.id;
-            const optTitle = I18nEngine.t(`poll_opt_${opt.id}_title`) || opt.title;
-            const optSub = I18nEngine.t(`poll_opt_${opt.id}_sub`) || opt.subtitle;
-
-            return `
-              <button type="button" data-poll-id="${opt.id}" class="poll-option-card hud-frame group text-left rounded-lg overflow-hidden flex flex-col bg-[#080b11]/95 transition ${selected ? 'border-2 border-[var(--t-red)] ring-2 ring-[rgba(var(--t-accent-rgb),0.4)]' : 'hover:border-[var(--t-red)]'}">
-                <div class="relative aspect-video w-full overflow-hidden bg-black">
-                  <img src="${opt.img}" alt="${escapeHtml(optTitle)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
-                  ${selected
-                    ? `<span class="font-mono-hud absolute top-2.5 left-2.5 rounded bg-[var(--t-red)] px-2.5 py-1 text-xs font-black text-white shadow">${escapeHtml(I18nEngine.t('poll_your_vote'))}</span>`
-                    : `<span class="font-mono-hud absolute top-2.5 left-2.5 rounded bg-black/80 border border-white/20 px-2.5 py-1 text-xs font-bold text-slate-200 group-hover:border-[var(--t-red)] group-hover:text-white">${escapeHtml(I18nEngine.t('poll_vote_btn'))}</span>`
-                  }
-                  <span class="font-mono-hud absolute bottom-2.5 right-2.5 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-xs font-black text-white">${pct}%</span>
-                </div>
-
-                <div class="p-3.5 sm:p-4 space-y-2.5 flex-1 flex flex-col justify-between">
-                  <div class="space-y-1">
-                    <div class="text-sm sm:text-base font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">${escapeHtml(optTitle)}</div>
-                    <p class="text-xs text-slate-300 leading-snug">${escapeHtml(optSub)}</p>
-                  </div>
-                  <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                    <div class="h-full ${selected ? 'bg-[var(--t-red)]' : 'bg-white/40'} transition-all duration-300" style="width: ${pct}%;"></div>
-                  </div>
-                </div>
-              </button>
-            `;
-          }).join('');
-
-          grid.querySelectorAll('.poll-option-card').forEach((btn) => {
-            btn.addEventListener('click', () => this.vote(btn.dataset.pollId));
-          });
-        }
-      };
-
-      // =========================================================
       // 14. TERMINATOR MOVIES WATCH GUIDE & STREAMING PLATFORMS
       // =========================================================
       const TERMINATOR_MOVIES = [
@@ -5074,8 +4933,7 @@
         ],
         subAnchorMap: {
           telemetry: 'home',
-          leaderboard: 'quiz',
-          'vote-next': 'videos'
+          leaderboard: 'quiz'
         },
         currentId: 'home',
 
@@ -5555,7 +5413,6 @@
       PopulationSimEngine.init();
       TerminatorMoviesEngine.init();
       LoreExplainedEngine.init();
-      NextVideoPollEngine.init();
       SeasonOneEngine.init();
       NavScrollSpyEngine.init();
       TVRemoteNavEngine.init();
