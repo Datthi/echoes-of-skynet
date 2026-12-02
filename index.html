@@ -327,6 +327,22 @@
       text-shadow: 0 0 8px rgba(var(--t-accent-rgb), 0.6);
     }
 
+    /* High-visibility 10-foot Smart TV / Keyboard D-Pad Focus Mode */
+    body.tv-remote-mode :focus {
+      outline: 3px solid var(--t-accent-light) !important;
+      outline-offset: 3px !important;
+      box-shadow: 0 0 0 6px rgba(var(--t-accent-rgb), 0.34), 0 0 24px rgba(var(--t-accent-rgb), 0.65) !important;
+      position: relative;
+      z-index: 6;
+    }
+    body.tv-remote-mode #main-header :focus {
+      outline-offset: 2px !important;
+      z-index: 45;
+    }
+    body.tv-remote-mode #tv-remote-hud {
+      display: flex !important;
+    }
+
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #07090d; }
@@ -1377,6 +1393,18 @@
 
   <!-- EMBEDDED BACKGROUND AUDIO ELEMENT -->
   <audio id="custom-bgm-audio" loop preload="auto" class="hidden"></audio>
+
+  <!-- TV REMOTE D-PAD HUD HINT (ONLY SHOWN IN TV / KEYBOARD NAVIGATION MODE) -->
+  <div id="tv-remote-hud" aria-hidden="true" class="fixed bottom-4 left-4 z-40 hidden items-center gap-2 rounded border border-[rgba(var(--t-accent-rgb),0.55)] bg-[#070a10]/92 px-3 py-1.5 font-mono-hud text-[11px] text-slate-200 shadow-2xl backdrop-blur-md pointer-events-none">
+    <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] rec-dot"></span>
+    <span><strong class="text-white">◀ ▶</strong> SECTIONS</span>
+    <span class="text-slate-500">•</span>
+    <span><strong class="text-white">▲ ▼</strong> NAVIGATE</span>
+    <span class="text-slate-500">•</span>
+    <span><strong class="text-white">OK</strong> SELECT</span>
+    <span class="text-slate-500">•</span>
+    <span><strong class="text-white">BACK</strong> MENU</span>
+  </div>
 
   <!-- TOAST NOTIFICATION -->
   <div id="hud-toast" class="fixed bottom-5 right-5 z-50 hidden max-w-sm rounded border border-[rgba(var(--t-accent-rgb),0.6)] bg-[#0d111a]/95 px-4 py-3 font-mono-hud text-xs text-white shadow-2xl"></div>
@@ -3069,6 +3097,11 @@
           grid.querySelectorAll('.answer-option').forEach((btn) => {
             btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.idx), false));
           });
+
+          if (typeof TVRemoteNavEngine !== 'undefined' && TVRemoteNavEngine.active) {
+            const firstOpt = grid.querySelector('.answer-option');
+            if (firstOpt) setTimeout(() => TVRemoteNavEngine.focusElement(firstOpt, true), 40);
+          }
         }
 
         updatePowerupButtons();
@@ -3151,6 +3184,9 @@
 
         const isLast = quizState.index >= quizState.questions.length - 1;
         $('btn-next-question').textContent = isLast ? 'VIEW FINAL DOSSIER →' : 'NEXT TARGET →';
+        if (typeof TVRemoteNavEngine !== 'undefined' && TVRemoteNavEngine.active) {
+          setTimeout(() => TVRemoteNavEngine.focusElement($('btn-next-question'), true), 40);
+        }
       }
 
       function nextStep() {
@@ -3228,6 +3264,9 @@
         leaderboard = leaderboard.slice(0, 12);
         Storage.set(SCORE_KEY, leaderboard);
         renderLeaderboard();
+        if (typeof TVRemoteNavEngine !== 'undefined' && TVRemoteNavEngine.active) {
+          setTimeout(() => TVRemoteNavEngine.focusElement($('btn-play-again'), true), 40);
+        }
       }
 
       function useFiftyFifty() {
@@ -4880,6 +4919,355 @@
         }
       };
 
+      // =========================================================
+      // 18. SMART TV REMOTE & KEYBOARD D-PAD NAVIGATION ENGINE
+      // =========================================================
+      const TVRemoteNavEngine = {
+        active: false,
+        announced: false,
+        FOCUSABLE_SELECTOR: 'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), textarea:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])',
+
+        enableTVMode() {
+          if (!this.active) {
+            this.active = true;
+            document.body.classList.add('tv-remote-mode');
+            if (!this.announced) {
+              this.announced = true;
+              showToast('TV REMOTE MODE • ◀ ▶ SECTIONS • ▲ ▼ NAVIGATE • OK SELECT');
+            }
+          }
+        },
+
+        disableTVMode() {
+          if (this.active) {
+            this.active = false;
+            document.body.classList.remove('tv-remote-mode');
+          }
+        },
+
+        isVisible(el) {
+          if (!el || el.disabled) return false;
+          if (el.offsetParent === null && getComputedStyle(el).position !== 'fixed') return false;
+          const rect = el.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 && getComputedStyle(el).visibility !== 'hidden';
+        },
+
+        getVisibleNavLink(sectionId) {
+          const links = Array.from(document.querySelectorAll(`.nav-section-link[data-nav-section="${sectionId}"]`));
+          return links.find((el) => this.isVisible(el)) || null;
+        },
+
+        getHeaderControls() {
+          const header = $('main-header');
+          if (!header) return [];
+          return Array.from(header.querySelectorAll(this.FOCUSABLE_SELECTOR)).filter((el) => this.isVisible(el));
+        },
+
+        getMainFocusables(rootEl = null) {
+          const scope = rootEl || document.querySelector('main') || document.body;
+          return Array.from(scope.querySelectorAll(this.FOCUSABLE_SELECTOR)).filter((el) => {
+            if (!this.isVisible(el)) return false;
+            if (el.closest('#main-header')) return false;
+            return true;
+          });
+        },
+
+        focusElement(el, scrollIntoView = true) {
+          if (!el) return false;
+          try {
+            el.focus({ preventScroll: true });
+          } catch {
+            el.focus();
+          }
+          if (scrollIntoView && !el.closest('#main-header')) {
+            const rect = el.getBoundingClientRect();
+            const headerH = NavScrollSpyEngine.getHeaderHeight();
+            const safeTop = headerH + 28;
+            const safeBottom = window.innerHeight - 56;
+            if (rect.top < safeTop) {
+              window.scrollTo({
+                top: Math.max(0, window.scrollY + rect.top - safeTop - 16),
+                behavior: 'smooth'
+              });
+            } else if (rect.bottom > safeBottom) {
+              window.scrollTo({
+                top: Math.max(0, window.scrollY + rect.bottom - safeBottom + 24),
+                behavior: 'smooth'
+              });
+            }
+          }
+          return true;
+        },
+
+        focusSectionNav(sectionId) {
+          const navLink = this.getVisibleNavLink(sectionId);
+          if (navLink) {
+            this.focusElement(navLink, false);
+            return true;
+          }
+          return false;
+        },
+
+        stepSection(delta) {
+          const ids = NavScrollSpyEngine.sectionIds;
+          const idx = Math.max(0, ids.indexOf(NavScrollSpyEngine.currentId));
+          const nextIdx = (idx + delta + ids.length) % ids.length;
+          const nextId = ids[nextIdx];
+          SoundFX.click();
+          NavScrollSpyEngine.scrollToSection(nextId, true);
+          this.focusSectionNav(nextId);
+        },
+
+        findSpatialCandidate(currentEl, dir, candidates) {
+          const curRect = currentEl.getBoundingClientRect();
+          const cx = curRect.left + curRect.width / 2;
+          const cy = curRect.top + curRect.height / 2;
+          let best = null;
+          let bestScore = Infinity;
+
+          for (const el of candidates) {
+            if (el === currentEl) continue;
+            const r = el.getBoundingClientRect();
+            const tx = r.left + r.width / 2;
+            const ty = r.top + r.height / 2;
+            const dx = tx - cx;
+            const dy = ty - cy;
+
+            if (dir === 'right') {
+              if (r.left < curRect.right - 8 && dx <= 10) continue;
+              if (dx <= 4) continue;
+              const overlapY = Math.min(curRect.bottom, r.bottom) - Math.max(curRect.top, r.top);
+              const crossDist = overlapY > 0 ? 0 : Math.min(Math.abs(r.top - curRect.bottom), Math.abs(curRect.top - r.bottom));
+              if (crossDist > 120) continue;
+              const primaryDist = Math.max(0, r.left - curRect.right) + Math.abs(dx) * 0.25;
+              const score = primaryDist + crossDist * 4.5;
+              if (score < bestScore) { bestScore = score; best = el; }
+            } else if (dir === 'left') {
+              if (r.right > curRect.left + 8 && dx >= -10) continue;
+              if (dx >= -4) continue;
+              const overlapY = Math.min(curRect.bottom, r.bottom) - Math.max(curRect.top, r.top);
+              const crossDist = overlapY > 0 ? 0 : Math.min(Math.abs(r.top - curRect.bottom), Math.abs(curRect.top - r.bottom));
+              if (crossDist > 120) continue;
+              const primaryDist = Math.max(0, curRect.left - r.right) + Math.abs(dx) * 0.25;
+              const score = primaryDist + crossDist * 4.5;
+              if (score < bestScore) { bestScore = score; best = el; }
+            } else if (dir === 'down') {
+              if (r.top < curRect.bottom - 8 && dy <= 10) continue;
+              if (dy <= 4) continue;
+              const primaryDist = Math.max(0, r.top - curRect.bottom);
+              if (primaryDist > 750) continue;
+              const overlapX = Math.min(curRect.right, r.right) - Math.max(curRect.left, r.left);
+              const crossDist = overlapX > 0 ? 0 : Math.min(Math.abs(r.left - curRect.right), Math.abs(curRect.left - r.right));
+              const score = primaryDist * 1.4 + crossDist * 2.2;
+              if (score < bestScore) { bestScore = score; best = el; }
+            } else if (dir === 'up') {
+              if (r.bottom > curRect.top + 8 && dy >= -10) continue;
+              if (dy >= -4) continue;
+              const primaryDist = Math.max(0, curRect.top - r.bottom);
+              if (primaryDist > 750) continue;
+              const overlapX = Math.min(curRect.right, r.right) - Math.max(curRect.left, r.left);
+              const crossDist = overlapX > 0 ? 0 : Math.min(Math.abs(r.left - curRect.right), Math.abs(curRect.left - r.right));
+              const score = primaryDist * 1.4 + crossDist * 2.2;
+              if (score < bestScore) { bestScore = score; best = el; }
+            }
+          }
+          return best;
+        },
+
+        enterCurrentSection() {
+          const sec = $(NavScrollSpyEngine.currentId);
+          const list = sec ? this.getMainFocusables(sec) : this.getMainFocusables();
+          if (list.length > 0) {
+            SoundFX.click();
+            this.focusElement(list[0], true);
+            return true;
+          }
+          window.scrollBy({ top: 320, behavior: 'smooth' });
+          return false;
+        },
+
+        handleKeyDown(e) {
+          const key = e.key;
+          const code = e.keyCode || e.which;
+
+          // Normalize Smart TV remote & keyboard keys
+          const isLeft = key === 'ArrowLeft' || code === 37;
+          const isRight = key === 'ArrowRight' || code === 39;
+          const isUp = key === 'ArrowUp' || code === 38;
+          const isDown = key === 'ArrowDown' || code === 40;
+          const isPageUp = key === 'PageUp' || key === 'ChannelUp' || code === 33 || code === 427;
+          const isPageDown = key === 'PageDown' || key === 'ChannelDown' || code === 34 || code === 428;
+          const isBack = key === 'Escape' || key === 'BrowserBack' || key === 'XF86Back' || code === 27 || code === 461 || code === 10009;
+
+          if (!isLeft && !isRight && !isUp && !isDown && !isPageUp && !isPageDown && !isBack) return;
+
+          const activeEl = document.activeElement;
+          const tag = (activeEl && activeEl.tagName) || '';
+          const isTextInput = tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT';
+
+          // Allow typing cursor movement inside text inputs, while letting Escape / Up / Down escape single-line inputs
+          if (isTextInput) {
+            if (isBack) {
+              e.preventDefault();
+              activeEl.blur();
+              this.enableTVMode();
+              this.focusSectionNav(NavScrollSpyEngine.currentId);
+              return;
+            }
+            if ((isLeft || isRight) || (tag === 'TEXTAREA' && (isUp || isDown)) || tag === 'SELECT') {
+              return;
+            }
+            // For single-line <input>, Up/Down escapes cleanly so TV users never get trapped
+            e.preventDefault();
+            this.enableTVMode();
+            const dir = isDown ? 'down' : 'up';
+            const next = this.findSpatialCandidate(activeEl, dir, this.getMainFocusables());
+            if (next) {
+              SoundFX.click();
+              this.focusElement(next, true);
+            } else {
+              activeEl.blur();
+              this.focusSectionNav(NavScrollSpyEngine.currentId);
+            }
+            return;
+          }
+
+          this.enableTVMode();
+
+          // Channel / Page keys always flip between sections
+          if (isPageDown) {
+            e.preventDefault();
+            this.stepSection(1);
+            return;
+          }
+          if (isPageUp) {
+            e.preventDefault();
+            this.stepSection(-1);
+            return;
+          }
+
+          // Back button returns focus cleanly to the active section pill in the top bar
+          if (isBack) {
+            e.preventDefault();
+            SoundFX.click();
+            this.focusSectionNav(NavScrollSpyEngine.currentId);
+            return;
+          }
+
+          const hasFocusedEl = activeEl && activeEl !== document.body && activeEl !== document.documentElement && this.isVisible(activeEl);
+          const inHeader = hasFocusedEl && Boolean(activeEl.closest('#main-header'));
+
+          // 1. No element focused yet OR focused on a top-bar section nav link:
+          //    Left/Right immediately switches page sections; Down enters the section!
+          if (!hasFocusedEl || (inHeader && activeEl.classList.contains('nav-section-link'))) {
+            if (isRight) {
+              e.preventDefault();
+              this.stepSection(1);
+              return;
+            }
+            if (isLeft) {
+              e.preventDefault();
+              this.stepSection(-1);
+              return;
+            }
+            if (isDown) {
+              e.preventDefault();
+              this.enterCurrentSection();
+              return;
+            }
+            if (isUp) {
+              e.preventDefault();
+              // Jump to utility controls in header (YouTube / Reel / SFX / Theme)
+              const utils = this.getHeaderControls().filter((el) => !el.classList.contains('nav-section-link') && el.id !== 'nav-brand-link');
+              if (utils.length) {
+                SoundFX.click();
+                this.focusElement(utils[0], false);
+              }
+              return;
+            }
+          }
+
+          // 2. Focused on a utility control in the top header (YouTube, REEL, SFX, Theme dots, Brand)
+          if (inHeader) {
+            e.preventDefault();
+            if (isDown) {
+              this.focusSectionNav(NavScrollSpyEngine.currentId);
+              return;
+            }
+            const headerEls = this.getHeaderControls();
+            const dir = isRight ? 'right' : isLeft ? 'left' : 'up';
+            const next = this.findSpatialCandidate(activeEl, dir, headerEls);
+            if (next) {
+              SoundFX.click();
+              this.focusElement(next, false);
+              if (next.classList.contains('nav-section-link') && next.dataset.navSection) {
+                NavScrollSpyEngine.scrollToSection(next.dataset.navSection, true);
+              }
+            } else if (isLeft) {
+              this.stepSection(-1);
+            } else if (isRight) {
+              this.stepSection(1);
+            }
+            return;
+          }
+
+          // 3. Inside main page content: full D-pad spatial navigation with smart Left/Right section switching!
+          e.preventDefault();
+          const dir = isRight ? 'right' : isLeft ? 'left' : isDown ? 'down' : 'up';
+          const currentSec = activeEl.closest('section');
+          const secFocusables = currentSec ? this.getMainFocusables(currentSec) : this.getMainFocusables();
+
+          if (isLeft || isRight) {
+            // Try horizontal neighbor in the same section first
+            const neighbor = this.findSpatialCandidate(activeEl, dir, secFocusables);
+            if (neighbor) {
+              SoundFX.click();
+              this.focusElement(neighbor, true);
+            } else {
+              // At left/right edge of section -> flip to previous/next section just like TV channels!
+              this.stepSection(isRight ? 1 : -1);
+            }
+            return;
+          }
+
+          // Up / Down spatial navigation across the page
+          const allFocusables = this.getMainFocusables();
+          const verticalNeighbor = this.findSpatialCandidate(activeEl, dir, allFocusables);
+          if (verticalNeighbor) {
+            SoundFX.click();
+            this.focusElement(verticalNeighbor, true);
+            return;
+          }
+
+          // Fallback smooth scroll when reading tall sections or reaching top/bottom
+          if (isDown) {
+            window.scrollBy({ top: 320, behavior: 'smooth' });
+          } else if (isUp) {
+            if (window.scrollY <= 120) {
+              SoundFX.click();
+              this.focusSectionNav(NavScrollSpyEngine.currentId);
+            } else {
+              window.scrollBy({ top: -320, behavior: 'smooth' });
+            }
+          }
+        },
+
+        init() {
+          document.addEventListener('keydown', (e) => this.handleKeyDown(e));
+
+          let lastMouseX = 0;
+          let lastMouseY = 0;
+          window.addEventListener('mousemove', (e) => {
+            if (Math.abs(e.clientX - lastMouseX) > 12 || Math.abs(e.clientY - lastMouseY) > 12) {
+              lastMouseX = e.clientX;
+              lastMouseY = e.clientY;
+              this.disableTVMode();
+            }
+          }, { passive: true });
+          window.addEventListener('mousedown', () => this.disableTVMode(), { passive: true });
+        }
+      };
+
       // Boot sequence
       ThemeEngine.init();
       applyChannelConfig();
@@ -4892,6 +5280,7 @@
       CreatorIdeasEngine.init();
       LiveChatEngine.init();
       NavScrollSpyEngine.init();
+      TVRemoteNavEngine.init();
       AmbientMusicEngine.armAutoStart();
     })();
   </script>
