@@ -313,6 +313,20 @@
       transform: scale(1.12);
     }
 
+    /* Active section highlight in fixed top navigation bar */
+    .nav-section-link {
+      position: relative;
+      transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-section-link.is-active {
+      color: #ffffff !important;
+      font-weight: 700;
+      background-color: rgba(var(--t-accent-rgb), 0.24) !important;
+      border-color: rgba(var(--t-accent-rgb), 0.78) !important;
+      box-shadow: 0 0 14px rgba(var(--t-accent-rgb), 0.35), inset 0 -2px 0 var(--t-red);
+      text-shadow: 0 0 8px rgba(var(--t-accent-rgb), 0.6);
+    }
+
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #07090d; }
@@ -337,7 +351,7 @@
   <div class="relative z-10">
 
     <!-- TOP TACTICAL NAVIGATION BAR (FIXED ON SCROLL) -->
-    <header class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#050609]/92 backdrop-blur-md shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
+    <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#050609]/92 backdrop-blur-md shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
       <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5">
         <!-- Top-Left: 1:1 Channel Avatar + Name -->
         <a href="#home" id="nav-brand-link" class="flex items-center gap-3 shrink-0 group">
@@ -357,16 +371,16 @@
 
         <!-- Desktop Navigation (Single Clean Line, No Wrapping) -->
         <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-0.5 font-mono-hud text-[11px] whitespace-nowrap">
-          <a href="#home" class="px-2 py-1.5 rounded text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
-          <a href="#telemetry" class="px-2 py-1.5 rounded text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">SKYNET SCAN</a>
-          <a href="#quiz" class="px-2 py-1.5 rounded text-[var(--t-accent-soft)] hover:text-white hover:bg-[rgba(var(--t-accent-rgb),0.15)] transition font-semibold whitespace-nowrap">T-800 QUIZ</a>
-          <a href="#videos" class="px-2 py-1.5 rounded text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">VIDEOS</a>
-          <a href="#terminator-movies" class="px-2 py-1.5 rounded text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">MOVIES</a>
-          <a href="#lore-explained" class="px-2 py-1.5 rounded text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LORE</a>
-          <a href="#about-creator" class="px-2 py-1.5 rounded text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">WHO I AM</a>
-          <a href="#help-creator" class="px-2 py-1.5 rounded text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">IDEAS</a>
-          <a href="#live-chat" class="px-2 py-1.5 rounded text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LIVE CHAT</a>
-          <a href="#leaderboard" class="px-2 py-1.5 rounded text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">RANKS</a>
+          <a href="#home" data-nav-section="home" aria-current="location" class="nav-section-link is-active px-2 py-1.5 rounded border border-transparent text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
+          <a href="#telemetry" data-nav-section="telemetry" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">SKYNET SCAN</a>
+          <a href="#quiz" data-nav-section="quiz" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">T-800 QUIZ</a>
+          <a href="#videos" data-nav-section="videos" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">VIDEOS</a>
+          <a href="#terminator-movies" data-nav-section="terminator-movies" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">MOVIES</a>
+          <a href="#lore-explained" data-nav-section="lore-explained" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LORE</a>
+          <a href="#about-creator" data-nav-section="about-creator" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">WHO I AM</a>
+          <a href="#help-creator" data-nav-section="help-creator" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">IDEAS</a>
+          <a href="#live-chat" data-nav-section="live-chat" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LIVE CHAT</a>
+          <a href="#leaderboard" data-nav-section="leaderboard" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-300 hover:text-white hover:bg-white/5 transition whitespace-nowrap">RANKS</a>
         </nav>
 
         <!-- Top-Right Utility Controls: Small YouTube Logo + REEL + SFX + 4 Dark Color Themes -->
@@ -406,17 +420,17 @@
       </div>
 
       <!-- Compact Tablet / Mobile Navigation Strip (Fixed Inside Header) -->
-      <nav aria-label="Mobile navigation" class="flex xl:hidden items-center gap-1 overflow-x-auto whitespace-nowrap border-t border-white/5 px-4 py-2 font-mono-hud text-xs">
-        <a href="#home" class="px-3 py-1 rounded bg-white/5 text-slate-200">HOME</a>
-        <a href="#telemetry" class="px-3 py-1 rounded bg-white/5 text-slate-200">SKYNET SCAN</a>
-        <a href="#quiz" class="px-3 py-1 rounded bg-[rgba(var(--t-accent-rgb),0.2)] text-[var(--t-accent-light)] font-semibold">T-800 QUIZ</a>
-        <a href="#videos" class="px-3 py-1 rounded bg-white/5 text-slate-200">VIDEOS</a>
-        <a href="#terminator-movies" class="px-3 py-1 rounded bg-white/5 text-slate-200">MOVIES</a>
-        <a href="#lore-explained" class="px-3 py-1 rounded bg-white/5 text-slate-200">LORE</a>
-        <a href="#about-creator" class="px-3 py-1 rounded bg-white/5 text-slate-200">WHO I AM</a>
-        <a href="#help-creator" class="px-3 py-1 rounded bg-white/5 text-slate-200">IDEAS</a>
-        <a href="#live-chat" class="px-3 py-1 rounded bg-white/5 text-slate-200">LIVE CHAT</a>
-        <a href="#leaderboard" class="px-3 py-1 rounded bg-white/5 text-slate-200">RANKS</a>
+      <nav id="mobile-nav-strip" aria-label="Mobile navigation" class="flex xl:hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/5 px-4 py-2 font-mono-hud text-xs">
+        <a href="#home" data-nav-section="home" aria-current="location" class="nav-section-link is-active px-3 py-1 rounded border border-transparent bg-white/5 text-slate-200 transition">HOME</a>
+        <a href="#telemetry" data-nav-section="telemetry" class="nav-section-link px-3 py-1 rounded border border-transparent bg-white/5 text-slate-200 transition">SKYNET SCAN</a>
+        <a href="#quiz" data-nav-section="quiz" class="nav-section-link px-3 py-1 rounded border border-transparent bg-white/5 text-slate-200 transition">T-800 QUIZ</a>
+        <a href="#videos" data-nav-section="videos" class="nav-section-link px-3 py-1 rounded border border-transparent bg-white/5 text-slate-200 transition">VIDEOS</a>
+        <a href="#terminator-movies" data-nav-section="terminator-movies" class="nav-section-link px-3 py-1 rounded border border-transparent bg-white/5 text-slate-200 transition">MOVIES</a>
+        <a href="#lore-explained" data-nav-section="lore-explained" class="nav-section-link px-3 py-1 rounded border border-transparent bg-white/5 text-slate-200 transition">LORE</a>
+        <a href="#about-creator" data-nav-section="about-creator" class="nav-section-link px-3 py-1 rounded border border-transparent bg-white/5 text-slate-200 transition">WHO I AM</a>
+        <a href="#help-creator" data-nav-section="help-creator" class="nav-section-link px-3 py-1 rounded border border-transparent bg-white/5 text-slate-200 transition">IDEAS</a>
+        <a href="#live-chat" data-nav-section="live-chat" class="nav-section-link px-3 py-1 rounded border border-transparent bg-white/5 text-slate-200 transition">LIVE CHAT</a>
+        <a href="#leaderboard" data-nav-section="leaderboard" class="nav-section-link px-3 py-1 rounded border border-transparent bg-white/5 text-slate-200 transition">RANKS</a>
       </nav>
     </header>
 
@@ -4757,6 +4771,139 @@
         }
       };
 
+      // =========================================================
+      // 17. FIXED TOP NAV SCROLL-SPY & ACTIVE SECTION HIGHLIGHT
+      // =========================================================
+      const NavScrollSpyEngine = {
+        sectionIds: [
+          'home',
+          'telemetry',
+          'quiz',
+          'videos',
+          'terminator-movies',
+          'lore-explained',
+          'about-creator',
+          'help-creator',
+          'live-chat',
+          'leaderboard'
+        ],
+        currentId: 'home',
+        lockUntil: 0,
+        rafPending: false,
+
+        getHeaderHeight() {
+          const header = $('main-header');
+          return header ? header.getBoundingClientRect().height : 80;
+        },
+
+        setActive(id, centerMobile = true) {
+          if (!id || !this.sectionIds.includes(id)) return;
+          this.currentId = id;
+          document.querySelectorAll('.nav-section-link').forEach((link) => {
+            const active = link.dataset.navSection === id;
+            link.classList.toggle('is-active', active);
+            if (active) {
+              link.setAttribute('aria-current', 'location');
+            } else {
+              link.removeAttribute('aria-current');
+            }
+          });
+
+          if (centerMobile) {
+            const mobileNav = $('mobile-nav-strip');
+            if (mobileNav && mobileNav.offsetParent !== null) {
+              const activeMobile = mobileNav.querySelector(`.nav-section-link[data-nav-section="${id}"]`);
+              if (activeMobile) {
+                const targetLeft = activeMobile.offsetLeft - (mobileNav.clientWidth / 2) + (activeMobile.clientWidth / 2);
+                mobileNav.scrollTo({ left: Math.max(0, targetLeft), behavior: 'smooth' });
+              }
+            }
+          }
+        },
+
+        scrollToSection(id, smooth = true) {
+          const target = $(id);
+          if (!target) return;
+          this.setActive(id, true);
+          this.lockUntil = Date.now() + 850;
+
+          const top = id === 'home'
+            ? 0
+            : Math.max(0, window.scrollY + target.getBoundingClientRect().top - this.getHeaderHeight() - 12);
+
+          window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
+
+          try {
+            history.replaceState(null, '', '#' + id);
+          } catch {}
+        },
+
+        updateFromScroll() {
+          this.rafPending = false;
+          if (Date.now() < this.lockUntil) return;
+
+          const docEl = document.documentElement;
+          let activeId = this.sectionIds[0];
+
+          if (window.scrollY <= 40) {
+            activeId = this.sectionIds[0];
+          } else if (window.innerHeight + window.scrollY >= docEl.scrollHeight - 24) {
+            activeId = this.sectionIds[this.sectionIds.length - 1];
+          } else {
+            const triggerY = this.getHeaderHeight() + Math.min(130, window.innerHeight * 0.24);
+            for (const id of this.sectionIds) {
+              const el = $(id);
+              if (!el) continue;
+              if (el.getBoundingClientRect().top <= triggerY) {
+                activeId = id;
+              }
+            }
+          }
+
+          if (activeId !== this.currentId) {
+            this.setActive(activeId, true);
+          }
+        },
+
+        scheduleUpdate() {
+          if (this.rafPending) return;
+          this.rafPending = true;
+          requestAnimationFrame(() => this.updateFromScroll());
+        },
+
+        init() {
+          const idSet = new Set(this.sectionIds);
+
+          document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+            const hash = (anchor.getAttribute('href') || '').slice(1);
+            if (!idSet.has(hash)) return;
+            anchor.addEventListener('click', (e) => {
+              e.preventDefault();
+              SoundFX.click();
+              this.scrollToSection(hash, true);
+            });
+          });
+
+          const releaseLock = () => {
+            if (this.lockUntil) {
+              this.lockUntil = 0;
+              this.scheduleUpdate();
+            }
+          };
+          window.addEventListener('wheel', releaseLock, { passive: true });
+          window.addEventListener('touchstart', releaseLock, { passive: true });
+          window.addEventListener('scroll', () => this.scheduleUpdate(), { passive: true });
+          window.addEventListener('resize', () => this.scheduleUpdate(), { passive: true });
+
+          const initialHash = (window.location.hash || '').slice(1);
+          if (idSet.has(initialHash) && initialHash !== 'home') {
+            setTimeout(() => this.scrollToSection(initialHash, false), 60);
+          } else {
+            this.updateFromScroll();
+          }
+        }
+      };
+
       // Boot sequence
       ThemeEngine.init();
       applyChannelConfig();
@@ -4768,6 +4915,7 @@
       LoreExplainedEngine.init();
       CreatorIdeasEngine.init();
       LiveChatEngine.init();
+      NavScrollSpyEngine.init();
       AmbientMusicEngine.armAutoStart();
     })();
   </script>
