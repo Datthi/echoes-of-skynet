@@ -381,6 +381,18 @@
       box-shadow: 0 0 14px rgba(var(--t-accent-rgb), 0.45);
     }
 
+    /* Individual Tab View Transition */
+    @keyframes tabPanelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-panel-enter {
+      animation: tabPanelFade 0.22s ease-out both;
+    }
+    body.tv-remote-mode .tab-panel-enter {
+      animation: none !important;
+    }
+
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #07090d; }
@@ -402,7 +414,7 @@
   </div>
 
   <!-- FOREGROUND CONTENT LAYER -->
-  <div class="relative z-10">
+  <div class="relative z-10 min-h-screen flex flex-col">
 
     <!-- TOP TACTICAL NAVIGATION BAR (FIXED ON SCROLL) -->
     <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#050609]/92 backdrop-blur-md shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
@@ -487,10 +499,10 @@
       </nav>
     </header>
 
-    <main class="mx-auto max-w-6xl px-4 pt-[118px] xl:pt-[84px] pb-8 space-y-12">
+    <main class="flex-1 w-full mx-auto max-w-6xl px-4 pt-[118px] xl:pt-[84px] pb-8 space-y-10">
 
       <!-- SECTION 1: HERO WITH LIVE 10-SCENE MOTION REEL -->
-      <section id="home" class="space-y-4">
+      <section id="home" data-tab-panel="home" class="space-y-4">
         <div id="hero-reel-card" class="hud-frame relative overflow-hidden rounded-lg">
           <!-- Synchronized Double-Buffered Motion Reel (Simulated Video Loop) -->
           <div id="hero-reel-stage" class="absolute inset-0 overflow-hidden bg-black">
@@ -569,7 +581,7 @@
       </section>
 
       <!-- SECTION 1.5: GLOBAL HUMANITY SCAN -->
-      <section id="telemetry" class="scroll-mt-20 space-y-3">
+      <section id="telemetry" data-tab-panel="home" class="scroll-mt-20 space-y-3">
         <div class="flex items-center gap-2.5">
           <span class="rec-dot inline-block h-2 w-2 rounded-full bg-[var(--t-red)]"></span>
           <p class="font-mono-hud text-xs uppercase tracking-[0.16em] text-slate-300">
@@ -645,7 +657,7 @@
       </section>
 
       <!-- SECTION 2: INTERACTIVE T-800 QUIZ WEB APP -->
-      <section id="quiz" class="scroll-mt-20 space-y-4">
+      <section id="quiz" data-tab-panel="quiz" class="hidden scroll-mt-20 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p data-i18n="quiz_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// 260 QUESTIONS • 4 LEVELS</p>
@@ -887,7 +899,7 @@
       </section>
 
       <!-- COMPACT TOP QUIZ SCORES (RIGHT UNDER QUIZ) -->
-      <div id="leaderboard" class="scroll-mt-24 space-y-3">
+      <div id="leaderboard" data-tab-panel="quiz" class="hidden scroll-mt-24 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <h3 data-i18n="lb_title" class="font-mono-hud text-sm sm:text-base font-bold uppercase tracking-wider text-slate-200">
             🏆 TOP QUIZ SCORES
@@ -917,7 +929,7 @@
       </div>
 
       <!-- SECTION 3: FEATURED VIDEOS + 1-CLICK NEXT VIDEO POLL -->
-      <section id="videos" class="scroll-mt-20 space-y-8">
+      <section id="videos" data-tab-panel="videos" class="hidden scroll-mt-20 space-y-8">
         <div class="space-y-4">
           <div>
             <p data-i18n="vid_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OFFICIAL CHANNEL</p>
@@ -949,7 +961,7 @@
       </section>
 
       <!-- SECTION 4: TERMINATOR MOVIES (VISUAL WATCH SEQUENCE) -->
-      <section id="terminator-movies" class="scroll-mt-20 space-y-4">
+      <section id="terminator-movies" data-tab-panel="terminator-movies" class="hidden scroll-mt-20 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p data-i18n="movies_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// WATCH ORDER &amp; STREAMING</p>
@@ -964,7 +976,7 @@
       </section>
 
       <!-- SECTION 5: LORE EXPLAINED (VISUAL QUICK RECAPS) -->
-      <section id="lore-explained" class="scroll-mt-20 space-y-4">
+      <section id="lore-explained" data-tab-panel="lore-explained" class="hidden scroll-mt-20 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p data-i18n="lore_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// TIMELINE ARCHIVE</p>
@@ -1032,7 +1044,7 @@
       </section>
 
       <!-- SECTION 6: WHO I AM + TV-TO-PHONE QR CODES & SUPPORT -->
-      <section id="about-creator" class="scroll-mt-20 space-y-5">
+      <section id="about-creator" data-tab-panel="about-creator" class="hidden scroll-mt-20 space-y-5">
         <div>
           <p data-i18n="about_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// BEHIND THE CHANNEL</p>
           <h2 data-i18n="about_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">WHO I AM</h2>
@@ -4625,7 +4637,7 @@
       };
 
       // =========================================================
-      // 17. FIXED TOP NAV SCROLL-SPY & ACTIVE SECTION HIGHLIGHT
+      // 17. INDIVIDUAL TAB VIEW NAVIGATION (1 SECTION PER PAGE)
       // =========================================================
       const NavScrollSpyEngine = {
         sectionIds: [
@@ -4636,13 +4648,23 @@
           'lore-explained',
           'about-creator'
         ],
+        subAnchorMap: {
+          telemetry: 'home',
+          leaderboard: 'quiz',
+          'vote-next': 'videos'
+        },
         currentId: 'home',
-        lockUntil: 0,
-        rafPending: false,
 
         getHeaderHeight() {
           const header = $('main-header');
           return header ? header.getBoundingClientRect().height : 80;
+        },
+
+        resolveTarget(rawId) {
+          if (!rawId) return { tabId: 'home', subId: null };
+          if (this.sectionIds.includes(rawId)) return { tabId: rawId, subId: null };
+          if (this.subAnchorMap[rawId]) return { tabId: this.subAnchorMap[rawId], subId: rawId };
+          return null;
         },
 
         setActive(id, centerMobile = true) {
@@ -4670,86 +4692,68 @@
           }
         },
 
-        scrollToSection(id, smooth = true) {
-          const target = $(id);
-          if (!target) return;
-          this.setActive(id, true);
-          this.lockUntil = Date.now() + 850;
+        switchTab(rawId, { updateHash = true, smoothSubScroll = true } = {}) {
+          const resolved = this.resolveTarget(rawId);
+          if (!resolved) return;
+          const { tabId, subId } = resolved;
+          const tabChanged = tabId !== this.currentId;
 
-          const top = id === 'home'
-            ? 0
-            : Math.max(0, window.scrollY + target.getBoundingClientRect().top - this.getHeaderHeight() - 12);
+          if (tabChanged && typeof VoiceReaderEngine !== 'undefined') {
+            VoiceReaderEngine.stop();
+          }
 
-          window.scrollTo({ top, behavior: smooth ? 'smooth' : 'auto' });
-
-          try {
-            history.replaceState(null, '', '#' + id);
-          } catch {}
-        },
-
-        updateFromScroll() {
-          this.rafPending = false;
-          if (Date.now() < this.lockUntil) return;
-
-          const docEl = document.documentElement;
-          let activeId = this.sectionIds[0];
-
-          if (window.scrollY <= 40) {
-            activeId = this.sectionIds[0];
-          } else if (window.innerHeight + window.scrollY >= docEl.scrollHeight - 24) {
-            activeId = this.sectionIds[this.sectionIds.length - 1];
-          } else {
-            const triggerY = this.getHeaderHeight() + Math.min(130, window.innerHeight * 0.24);
-            for (const id of this.sectionIds) {
-              const el = $(id);
-              if (!el) continue;
-              if (el.getBoundingClientRect().top <= triggerY) {
-                activeId = id;
-              }
+          document.querySelectorAll('[data-tab-panel]').forEach((panel) => {
+            const show = panel.dataset.tabPanel === tabId;
+            panel.classList.toggle('hidden', !show);
+            panel.classList.remove('tab-panel-enter');
+            if (show) {
+              void panel.offsetWidth;
+              panel.classList.add('tab-panel-enter');
             }
+          });
+
+          this.setActive(tabId, true);
+
+          if (subId && $(subId)) {
+            const subEl = $(subId);
+            const top = Math.max(0, window.scrollY + subEl.getBoundingClientRect().top - this.getHeaderHeight() - 16);
+            window.scrollTo({ top, behavior: smoothSubScroll ? 'smooth' : 'auto' });
+          } else {
+            window.scrollTo({ top: 0, behavior: 'auto' });
           }
 
-          if (activeId !== this.currentId) {
-            this.setActive(activeId, true);
+          if (updateHash) {
+            try {
+              history.replaceState(null, '', '#' + (subId || tabId));
+            } catch {}
           }
         },
 
-        scheduleUpdate() {
-          if (this.rafPending) return;
-          this.rafPending = true;
-          requestAnimationFrame(() => this.updateFromScroll());
+        scrollToSection(id, smooth = true) {
+          this.switchTab(id, { updateHash: true, smoothSubScroll: smooth });
         },
 
         init() {
-          const idSet = new Set(this.sectionIds);
-
           document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
             const hash = (anchor.getAttribute('href') || '').slice(1);
-            if (!idSet.has(hash)) return;
+            if (!this.resolveTarget(hash)) return;
             anchor.addEventListener('click', (e) => {
               e.preventDefault();
               SoundFX.click();
-              this.scrollToSection(hash, true);
+              this.switchTab(hash, { updateHash: true, smoothSubScroll: true });
             });
           });
 
-          const releaseLock = () => {
-            if (this.lockUntil) {
-              this.lockUntil = 0;
-              this.scheduleUpdate();
+          window.addEventListener('hashchange', () => {
+            const hash = (window.location.hash || '').slice(1);
+            if (this.resolveTarget(hash)) {
+              this.switchTab(hash, { updateHash: false, smoothSubScroll: false });
             }
-          };
-          window.addEventListener('wheel', releaseLock, { passive: true });
-          window.addEventListener('touchstart', releaseLock, { passive: true });
-          window.addEventListener('scroll', () => this.scheduleUpdate(), { passive: true });
-          window.addEventListener('resize', () => this.scheduleUpdate(), { passive: true });
+          });
 
           const initialHash = (window.location.hash || '').slice(1);
-          if (idSet.has(initialHash) && initialHash !== 'home') {
-            setTimeout(() => this.scrollToSection(initialHash, false), 60);
-          } else {
-            this.updateFromScroll();
-          }
+          const initialTarget = this.resolveTarget(initialHash) ? initialHash : 'home';
+          this.switchTab(initialTarget, { updateHash: false, smoothSubScroll: false });
         }
       };
 
@@ -4909,8 +4913,7 @@
         },
 
         enterCurrentSection() {
-          const sec = $(NavScrollSpyEngine.currentId);
-          const list = sec ? this.getMainFocusables(sec) : this.getMainFocusables();
+          const list = this.getMainFocusables();
           if (list.length > 0) {
             SoundFX.click();
             this.focusElement(list[0], true);
@@ -4968,7 +4971,7 @@
 
           this.enableTVMode();
 
-          // Channel / Page keys always flip between sections
+          // Channel / Page keys always flip between tabs
           if (isPageDown) {
             e.preventDefault();
             this.stepSection(1);
@@ -4980,7 +4983,7 @@
             return;
           }
 
-          // Back button returns focus cleanly to the active section pill in the top bar
+          // Back button returns focus cleanly to the active tab pill in the top bar
           if (isBack) {
             e.preventDefault();
             SoundFX.click();
@@ -4992,7 +4995,7 @@
           const inHeader = hasFocusedEl && Boolean(activeEl.closest('#main-header'));
 
           // 1. No element focused yet OR focused on a top-bar section nav link:
-          //    Left/Right immediately switches page sections; Down enters the section!
+          //    Left/Right immediately switches tabs; Down enters the active tab!
           if (!hasFocusedEl || (inHeader && activeEl.classList.contains('nav-section-link'))) {
             if (isRight) {
               e.preventDefault();
@@ -5011,7 +5014,7 @@
             }
             if (isUp) {
               e.preventDefault();
-              // Jump to utility controls in header (YouTube / Reel / SFX / Theme)
+              // Jump to utility controls in header (YouTube / Lang / Motion / Music / Theme)
               const utils = this.getHeaderControls().filter((el) => !el.classList.contains('nav-section-link') && el.id !== 'nav-brand-link');
               if (utils.length) {
                 SoundFX.click();
@@ -5021,7 +5024,7 @@
             }
           }
 
-          // 2. Focused on a utility control in the top header (YouTube, REEL, SFX, Theme dots, Brand)
+          // 2. Focused on a utility control in the top header (YouTube, Lang, Motion, Music, Theme dots, Brand)
           if (inHeader) {
             e.preventDefault();
             if (isDown) {
@@ -5045,26 +5048,26 @@
             return;
           }
 
-          // 3. Inside main page content: full D-pad spatial navigation with smart Left/Right section switching!
+          // 3. Inside active tab content: full D-pad spatial navigation with smart Left/Right tab switching!
           e.preventDefault();
           const dir = isRight ? 'right' : isLeft ? 'left' : isDown ? 'down' : 'up';
-          const currentSec = activeEl.closest('section');
+          const currentSec = activeEl.closest('[data-tab-panel]') || activeEl.closest('section');
           const secFocusables = currentSec ? this.getMainFocusables(currentSec) : this.getMainFocusables();
 
           if (isLeft || isRight) {
-            // Try horizontal neighbor in the same section first
+            // Try horizontal neighbor in the same panel first
             const neighbor = this.findSpatialCandidate(activeEl, dir, secFocusables);
             if (neighbor) {
               SoundFX.click();
               this.focusElement(neighbor, true);
             } else {
-              // At left/right edge of section -> flip to previous/next section just like TV channels!
+              // At left/right edge of tab -> flip to previous/next tab just like TV channels!
               this.stepSection(isRight ? 1 : -1);
             }
             return;
           }
 
-          // Up / Down spatial navigation across the page
+          // Up / Down spatial navigation strictly inside the active tab
           const allFocusables = this.getMainFocusables();
           const verticalNeighbor = this.findSpatialCandidate(activeEl, dir, allFocusables);
           if (verticalNeighbor) {
@@ -5073,7 +5076,7 @@
             return;
           }
 
-          // Fallback smooth scroll when reading tall sections or reaching top/bottom
+          // Fallback smooth scroll inside tall tabs or return to top tab bar
           if (isDown) {
             window.scrollBy({ top: 320, behavior: 'smooth' });
           } else if (isUp) {
