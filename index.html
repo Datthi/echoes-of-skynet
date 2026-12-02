@@ -363,6 +363,24 @@
       }
     }
 
+    /* Language Switcher & Voice Narration Button */
+    .lang-btn {
+      color: #cbd5e1;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .lang-btn:hover { color: #ffffff; }
+    .lang-btn.is-active {
+      background: var(--t-red);
+      color: #ffffff;
+      box-shadow: 0 0 10px rgba(var(--t-accent-rgb), 0.55);
+    }
+    .voice-btn.is-speaking {
+      border-color: var(--t-red) !important;
+      background: rgba(var(--t-accent-rgb), 0.22) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 14px rgba(var(--t-accent-rgb), 0.45);
+    }
+
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #07090d; }
@@ -388,17 +406,17 @@
 
     <!-- TOP TACTICAL NAVIGATION BAR (FIXED ON SCROLL) -->
     <header id="main-header" class="fixed top-0 left-0 right-0 z-40 border-b border-white/10 bg-[#050609]/92 backdrop-blur-md shadow-[0_6px_28px_rgba(0,0,0,0.65)]">
-      <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-2.5">
+      <div class="mx-auto flex max-w-7xl items-center justify-between gap-2 sm:gap-3 px-3 sm:px-4 py-2.5">
         <!-- Top-Left: 1:1 Channel Avatar + Name -->
-        <a href="#home" id="nav-brand-link" class="flex items-center gap-3 shrink-0 group">
-          <div class="relative h-10 w-10 aspect-square shrink-0 overflow-hidden rounded-full border-2 border-[rgba(var(--t-accent-rgb),0.8)] bg-[#070a10] shadow-md">
+        <a href="#home" id="nav-brand-link" class="flex items-center gap-2.5 sm:gap-3 shrink-0 group">
+          <div class="relative h-9 w-9 sm:h-10 sm:w-10 aspect-square shrink-0 overflow-hidden rounded-full border-2 border-[rgba(var(--t-accent-rgb),0.8)] bg-[#070a10] shadow-md">
             <img id="channel-avatar-img" src="./assets/avatar.webp" alt="Echoes of Skynet official channel logo" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
           </div>
           <div class="shrink-0">
-            <div id="brand-name-display" class="whitespace-nowrap text-sm font-bold uppercase tracking-wider text-slate-100 group-hover:text-white">
+            <div id="brand-name-display" class="whitespace-nowrap text-xs sm:text-sm font-bold uppercase tracking-wider text-slate-100 group-hover:text-white">
               ECHOES OF SKYNET
             </div>
-            <div class="font-mono-hud flex items-center gap-1.5 text-xs text-slate-400 whitespace-nowrap">
+            <div class="font-mono-hud hidden sm:flex items-center gap-1.5 text-xs text-slate-400 whitespace-nowrap">
               <span class="inline-block h-1.5 w-1.5 rounded-full bg-[var(--t-red)]"></span>
               <span>@Echoes_of_Skynet</span>
             </div>
@@ -407,29 +425,36 @@
 
         <!-- Desktop Navigation (6 Big, Clear Sections for TV & Desktop) -->
         <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-1 font-mono-hud text-xs sm:text-[13px] whitespace-nowrap">
-          <a href="#home" data-nav-section="home" aria-current="location" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
-          <a href="#quiz" data-nav-section="quiz" class="nav-section-link px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">QUIZ</a>
-          <a href="#videos" data-nav-section="videos" class="nav-section-link px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">VIDEOS</a>
-          <a href="#terminator-movies" data-nav-section="terminator-movies" class="nav-section-link px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">MOVIES</a>
-          <a href="#lore-explained" data-nav-section="lore-explained" class="nav-section-link px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LORE</a>
-          <a href="#about-creator" data-nav-section="about-creator" class="nav-section-link px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">WHO I AM</a>
+          <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
+          <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">QUIZ</a>
+          <a href="#videos" data-nav-section="videos" data-i18n="nav_videos" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">VIDEOS</a>
+          <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">MOVIES</a>
+          <a href="#lore-explained" data-nav-section="lore-explained" data-i18n="nav_lore" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LORE</a>
+          <a href="#about-creator" data-nav-section="about-creator" data-i18n="nav_about" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">WHO I AM</a>
         </nav>
 
-        <!-- Top-Right Utility Controls: YouTube + MOTION + MUSIC (Opt-In) + 4 Color Themes -->
-        <div class="flex items-center gap-2 shrink-0">
+        <!-- Top-Right Utility Controls: YouTube + Language (EN/PT/ES) + MOTION + MUSIC (Opt-In) + 4 Color Themes -->
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <!-- Official YouTube Logo Link -->
-          <a id="nav-yt-logo" href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hud-btn-steel flex h-8 w-8 items-center justify-center rounded border-[#ff0033]/40 hover:border-[#ff0033] hover:bg-[#ff0033]/15" title="Echoes of Skynet on YouTube" aria-label="Echoes of Skynet on YouTube">
+          <a id="nav-yt-logo" href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hud-btn-steel hidden sm:flex h-8 w-8 items-center justify-center rounded border-[#ff0033]/40 hover:border-[#ff0033] hover:bg-[#ff0033]/15" title="Echoes of Skynet on YouTube" aria-label="Echoes of Skynet on YouTube">
             <svg class="h-4 w-4 text-[#ff0033]" viewBox="0 0 24 24" fill="currentColor">
               <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
             </svg>
           </a>
 
-          <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs whitespace-nowrap" title="Turn background animation on or off">
+          <!-- Quick Language Switcher (EN | PT | ES) -->
+          <div id="lang-switcher" class="flex items-center gap-0.5 rounded border border-white/15 bg-black/55 p-0.5 font-mono-hud text-[11px] font-bold" role="group" aria-label="Choose language">
+            <button type="button" data-lang-pick="en" class="lang-btn is-active rounded px-1.5 sm:px-2 py-1" title="English" aria-label="English">EN</button>
+            <button type="button" data-lang-pick="pt" class="lang-btn rounded px-1.5 sm:px-2 py-1" title="Português" aria-label="Português">PT</button>
+            <button type="button" data-lang-pick="es" class="lang-btn rounded px-1.5 sm:px-2 py-1" title="Español" aria-label="Español">ES</button>
+          </div>
+
+          <button id="btn-reel-toggle" type="button" class="hud-btn-steel font-mono-hud flex items-center gap-1.5 rounded px-2 sm:px-2.5 py-1.5 text-xs whitespace-nowrap" title="Turn background animation on or off">
             <span id="nav-reel-dot" class="rec-dot inline-block h-2 w-2 rounded-full bg-[var(--t-red)]"></span>
-            <span id="label-reel" class="hidden sm:inline">MOTION: ON</span>
+            <span id="label-reel" class="hidden md:inline">MOTION: ON</span>
           </button>
 
-          <button id="btn-sound-toggle" type="button" class="hud-btn-steel font-mono-hud flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs whitespace-nowrap" title="Turn background music and sound effects on or off">
+          <button id="btn-sound-toggle" type="button" class="hud-btn-steel font-mono-hud flex items-center gap-1.5 rounded px-2 sm:px-2.5 py-1.5 text-xs whitespace-nowrap" title="Turn background music and sound effects on or off">
             <svg id="icon-sound-on" class="hidden h-4 w-4 text-[var(--t-accent-soft)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M11 5L6 9H2v6h4l5 4V5z" />
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
@@ -438,11 +463,11 @@
               <path d="M11 5L6 9H2v6h4l5 4V5z" />
               <path d="M23 9l-6 6M17 9l6 6" stroke-linecap="round" />
             </svg>
-            <span id="label-sound" class="hidden sm:inline">MUSIC: OFF</span>
+            <span id="label-sound" class="hidden md:inline">MUSIC: OFF</span>
           </button>
 
           <!-- 4 Dark Color Theme Options -->
-          <div id="theme-switcher" class="flex items-center gap-2 rounded border border-white/15 bg-black/55 px-2.5 py-1.5" role="group" aria-label="Choose color theme">
+          <div id="theme-switcher" class="flex items-center gap-1.5 sm:gap-2 rounded border border-white/15 bg-black/55 px-2 sm:px-2.5 py-1.5" role="group" aria-label="Choose color theme">
             <button type="button" data-theme-pick="red" class="theme-dot is-active h-4 w-4 rounded-full bg-[#ef233c]" title="Red Theme" aria-label="Red Theme"></button>
             <button type="button" data-theme-pick="blue" class="theme-dot h-4 w-4 rounded-full bg-[#38bdf8]" title="Blue Theme" aria-label="Blue Theme"></button>
             <button type="button" data-theme-pick="purple" class="theme-dot h-4 w-4 rounded-full bg-[#a855f7]" title="Purple Theme" aria-label="Purple Theme"></button>
@@ -453,12 +478,12 @@
 
       <!-- Compact Tablet / Mobile Navigation Strip (6 Clear Sections) -->
       <nav id="mobile-nav-strip" aria-label="Mobile navigation" class="flex xl:hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/5 px-4 py-2 font-mono-hud text-xs">
-        <a href="#home" data-nav-section="home" aria-current="location" class="nav-section-link is-active px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">HOME</a>
-        <a href="#quiz" data-nav-section="quiz" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">QUIZ</a>
-        <a href="#videos" data-nav-section="videos" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">VIDEOS</a>
-        <a href="#terminator-movies" data-nav-section="terminator-movies" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">MOVIES</a>
-        <a href="#lore-explained" data-nav-section="lore-explained" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">LORE</a>
-        <a href="#about-creator" data-nav-section="about-creator" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">WHO I AM</a>
+        <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">HOME</a>
+        <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">QUIZ</a>
+        <a href="#videos" data-nav-section="videos" data-i18n="nav_videos" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">VIDEOS</a>
+        <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">MOVIES</a>
+        <a href="#lore-explained" data-nav-section="lore-explained" data-i18n="nav_lore" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">LORE</a>
+        <a href="#about-creator" data-nav-section="about-creator" data-i18n="nav_about" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">WHO I AM</a>
       </nav>
     </header>
 
@@ -489,10 +514,10 @@
 
           <!-- Hero Main Copy -->
           <div class="relative z-10 px-5 py-12 sm:px-9 sm:py-16 max-w-2xl space-y-5">
-            <h1 id="hero-title-display" class="text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.06] text-white">
+            <h1 id="hero-title-display" data-i18n="hero_title" class="text-3xl sm:text-5xl font-black uppercase tracking-tight leading-[1.06] text-white">
               CAN YOU SURVIVE SKYNET?
             </h1>
-            <p id="hero-subtitle-display" class="text-sm sm:text-lg leading-relaxed text-slate-200 max-w-xl">
+            <p id="hero-subtitle-display" data-i18n="hero_subtitle" class="text-sm sm:text-lg leading-relaxed text-slate-200 max-w-xl">
               Terminator films, Future War lore &amp; the interactive T-800 Quiz.
             </p>
 
@@ -502,13 +527,13 @@
                   <circle cx="12" cy="12" r="9" />
                   <polygon points="10 8 16 12 10 16 10 8" fill="currentColor" stroke="none" />
                 </svg>
-                PLAY T-800 QUIZ
+                <span data-i18n="hero_cta_quiz">PLAY T-800 QUIZ</span>
               </a>
               <a href="https://youtu.be/wpGskznbjMk" id="cta-watch-trailer" target="_blank" rel="noopener noreferrer" class="hud-btn-steel font-mono-hud inline-flex items-center gap-2 rounded px-4 py-3 text-xs sm:text-sm font-semibold uppercase tracking-wider border-[rgba(var(--t-accent-rgb),0.55)]">
                 <svg class="h-4 w-4 text-[var(--t-red)]" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
                 </svg>
-                WATCH TRAILER ↗
+                <span data-i18n="hero_cta_trailer">WATCH TRAILER ↗</span>
               </a>
             </div>
           </div>
@@ -548,7 +573,7 @@
         <div class="flex items-center gap-2.5">
           <span class="rec-dot inline-block h-2 w-2 rounded-full bg-[var(--t-red)]"></span>
           <p class="font-mono-hud text-xs uppercase tracking-[0.16em] text-slate-300">
-            // <span class="text-white font-bold">SKYNET HUMANITY SCAN</span>
+            // <span data-i18n="scan_title" class="text-white font-bold">SKYNET HUMANITY SCAN</span>
           </p>
         </div>
 
@@ -558,9 +583,9 @@
             <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
               <span class="inline-flex items-center gap-1.5 text-emerald-300 font-bold uppercase tracking-wider">
                 <span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                EARTH POPULATION
+                <span data-i18n="scan_earth">EARTH POPULATION</span>
               </span>
-              <span id="stat-pop-current-delta" class="rounded border border-emerald-500/35 bg-emerald-500/12 px-2 py-0.5 text-[11px] text-emerald-300 font-semibold">
+              <span id="stat-pop-current-delta" data-i18n="scan_earth_delta" class="rounded border border-emerald-500/35 bg-emerald-500/12 px-2 py-0.5 text-[11px] text-emerald-300 font-semibold">
                 +2.3 / SEC LIVE
               </span>
             </div>
@@ -574,7 +599,7 @@
                 <div class="h-full w-full bg-gradient-to-r from-emerald-500 to-teal-300"></div>
               </div>
               <div class="font-mono-hud flex items-center justify-between text-[11px] text-slate-400">
-                <span>PRE-SKYNET</span>
+                <span data-i18n="scan_pre">PRE-SKYNET</span>
                 <span class="text-emerald-300 font-semibold">100.0%</span>
               </div>
             </div>
@@ -585,13 +610,13 @@
             <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
               <span class="inline-flex items-center gap-1.5 text-[var(--t-accent-light)] font-bold uppercase tracking-wider">
                 <span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-[var(--t-red)]"></span>
-                AFTER SKYNET
+                <span data-i18n="scan_after">AFTER SKYNET</span>
               </span>
               <div class="flex items-center gap-1.5">
                 <span id="stat-pop-skynet-delta" class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2 py-0.5 text-[11px] text-[var(--t-accent-light)] font-semibold">
                   -14 / SEC
                 </span>
-                <button id="btn-sim-judgment" type="button" class="hud-btn-primary rounded px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider" title="Simulate Judgment Day">
+                <button id="btn-sim-judgment" type="button" data-i18n="scan_sim_btn" class="hud-btn-primary rounded px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider" title="Simulate Judgment Day">
                   ☢ SIMULATE
                 </button>
               </div>
@@ -623,8 +648,8 @@
       <section id="quiz" class="scroll-mt-20 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// 260 QUESTIONS • 4 LEVELS</p>
-            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">T-800 QUIZ</h2>
+            <p data-i18n="quiz_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// 260 QUESTIONS • 4 LEVELS</p>
+            <h2 data-i18n="quiz_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">T-800 QUIZ</h2>
           </div>
         </div>
 
@@ -634,7 +659,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
               <div class="lg:col-span-8 space-y-4">
                 <div class="flex flex-col sm:flex-row sm:items-center gap-3">
-                  <label for="input-player-name" class="font-mono-hud shrink-0 text-xs sm:text-sm uppercase tracking-wider text-slate-300">
+                  <label for="input-player-name" data-i18n="quiz_name_label" class="font-mono-hud shrink-0 text-xs sm:text-sm uppercase tracking-wider text-slate-300">
                     YOUR NAME
                   </label>
                   <input
@@ -642,6 +667,7 @@
                     type="text"
                     maxlength="20"
                     placeholder="Optional — enter your name..."
+                    data-i18n-placeholder="quiz_name_placeholder"
                     class="font-mono-hud w-full sm:max-w-xs rounded border border-white/15 bg-[#07090e]/90 px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-[var(--t-red)] focus:outline-none"
                   />
                 </div>
@@ -650,38 +676,38 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="difficulty-selector">
                   <button type="button" data-diff="1" class="diff-card text-left rounded-md border border-emerald-500/80 bg-emerald-500/14 p-4 transition">
                     <div class="font-mono-hud flex items-center justify-between text-xs text-emerald-300 font-bold mb-1">
-                      <span>LEVEL 1</span>
-                      <span>30 SEC</span>
+                      <span data-i18n="diff_1_tag">LEVEL 1</span>
+                      <span data-i18n="diff_1_sec">30 SEC</span>
                     </div>
-                    <div class="text-lg font-black text-white">Easy</div>
-                    <div class="font-mono-hud text-xs text-emerald-300/90 mt-1">3 choices per question</div>
+                    <div data-i18n="diff_1_name" class="text-lg font-black text-white">Easy</div>
+                    <div data-i18n="diff_1_desc" class="font-mono-hud text-xs text-emerald-300/90 mt-1">3 choices per question</div>
                   </button>
 
                   <button type="button" data-diff="2" class="diff-card text-left rounded-md border border-white/10 bg-[#0d111a]/85 p-4 hover:border-amber-400/60 transition">
                     <div class="font-mono-hud flex items-center justify-between text-xs text-amber-300 font-bold mb-1">
-                      <span>LEVEL 2</span>
-                      <span>20 SEC</span>
+                      <span data-i18n="diff_2_tag">LEVEL 2</span>
+                      <span data-i18n="diff_2_sec">20 SEC</span>
                     </div>
-                    <div class="text-lg font-black text-white">Medium</div>
-                    <div class="font-mono-hud text-xs text-amber-300/90 mt-1">5 choices per question</div>
+                    <div data-i18n="diff_2_name" class="text-lg font-black text-white">Medium</div>
+                    <div data-i18n="diff_2_desc" class="font-mono-hud text-xs text-amber-300/90 mt-1">5 choices per question</div>
                   </button>
 
                   <button type="button" data-diff="3" class="diff-card text-left rounded-md border border-white/10 bg-[#0d111a]/85 p-4 hover:border-[rgba(var(--t-accent-rgb),0.7)] transition">
                     <div class="font-mono-hud flex items-center justify-between text-xs text-[var(--t-accent-soft)] font-bold mb-1">
-                      <span>LEVEL 3</span>
-                      <span>12 SEC</span>
+                      <span data-i18n="diff_3_tag">LEVEL 3</span>
+                      <span data-i18n="diff_3_sec">12 SEC</span>
                     </div>
-                    <div class="text-lg font-black text-white">Hard</div>
-                    <div class="font-mono-hud text-xs text-[var(--t-accent-light)] mt-1">7 choices per question</div>
+                    <div data-i18n="diff_3_name" class="text-lg font-black text-white">Hard</div>
+                    <div data-i18n="diff_3_desc" class="font-mono-hud text-xs text-[var(--t-accent-light)] mt-1">7 choices per question</div>
                   </button>
 
                   <button type="button" data-diff="4" class="diff-card text-left rounded-md border border-white/10 bg-[#0d111a]/85 p-4 hover:border-fuchsia-400/80 transition">
                     <div class="font-mono-hud flex items-center justify-between text-xs text-fuchsia-300 font-bold mb-1">
-                      <span>LEVEL 4</span>
-                      <span>20 SEC</span>
+                      <span data-i18n="diff_4_tag">LEVEL 4</span>
+                      <span data-i18n="diff_4_sec">20 SEC</span>
                     </div>
-                    <div class="text-lg font-black text-white">Expert (Type)</div>
-                    <div class="font-mono-hud text-xs text-fuchsia-300 mt-1">Type the answer yourself</div>
+                    <div data-i18n="diff_4_name" class="text-lg font-black text-white">Expert (Type)</div>
+                    <div data-i18n="diff_4_desc" class="font-mono-hud text-xs text-fuchsia-300 mt-1">Type the answer yourself</div>
                   </button>
                 </div>
               </div>
@@ -689,24 +715,24 @@
               <!-- Compact Help Tools + Start Button -->
               <div class="lg:col-span-4 rounded-md border border-white/10 bg-[#070a10]/90 p-4 flex flex-col justify-between gap-4">
                 <div class="space-y-2.5">
-                  <div class="font-mono-hud text-xs text-[var(--t-red)] font-bold uppercase">HELP TOOLS (1x EACH)</div>
+                  <div data-i18n="help_title" class="font-mono-hud text-xs text-[var(--t-red)] font-bold uppercase">HELP TOOLS (1x EACH)</div>
                   <div class="space-y-2 font-mono-hud text-xs">
                     <div class="flex items-center justify-between rounded bg-black/50 border border-white/10 px-3 py-2.5">
                       <span class="text-[var(--t-accent-soft)] font-bold">50/50</span>
-                      <span class="text-slate-200">Remove wrong answers</span>
+                      <span data-i18n="help_5050_desc" class="text-slate-200">Remove wrong answers</span>
                     </div>
                     <div class="flex items-center justify-between rounded bg-black/50 border border-white/10 px-3 py-2.5">
-                      <span class="text-sky-300 font-bold">PAUSE</span>
-                      <span class="text-slate-200">Stop the timer</span>
+                      <span data-i18n="help_pause_label" class="text-sky-300 font-bold">PAUSE</span>
+                      <span data-i18n="help_pause_desc" class="text-slate-200">Stop the timer</span>
                     </div>
                     <div class="flex items-center justify-between rounded bg-black/50 border border-white/10 px-3 py-2.5">
-                      <span class="text-amber-300 font-bold">HINT</span>
-                      <span class="text-slate-200">Show a clue</span>
+                      <span data-i18n="help_hint_label" class="text-amber-300 font-bold">HINT</span>
+                      <span data-i18n="help_hint_desc" class="text-slate-200">Show a clue</span>
                     </div>
                   </div>
                 </div>
 
-                <button id="btn-launch-quiz" type="button" class="hud-btn-primary font-mono-hud w-full rounded py-4 text-sm sm:text-base font-bold uppercase tracking-wider">
+                <button id="btn-launch-quiz" type="button" data-i18n="quiz_start_btn" class="hud-btn-primary font-mono-hud w-full rounded py-4 text-sm sm:text-base font-bold uppercase tracking-wider">
                   START QUIZ →
                 </button>
               </div>
@@ -719,16 +745,16 @@
               <div class="flex flex-wrap items-center justify-between gap-3 font-mono-hud text-xs sm:text-sm">
                 <div class="flex items-center gap-2.5">
                   <span id="hud-level-tag" class="rounded border border-emerald-500/40 bg-emerald-500/15 px-2 py-0.5 text-emerald-300 font-bold uppercase">EASY</span>
-                  <span class="text-slate-300">QUESTION <strong id="hud-progress-text" class="text-white">01/10</strong></span>
+                  <span class="text-slate-300"><span data-i18n="quiz_q_label">QUESTION</span> <strong id="hud-progress-text" class="text-white">01/10</strong></span>
                   <span id="hud-streak-badge" class="hidden rounded bg-amber-500/20 px-2 py-0.5 text-amber-300 font-bold">STREAK x2</span>
                 </div>
 
                 <div class="flex items-center gap-4">
-                  <div class="text-slate-300">SCORE: <strong id="hud-score" class="text-white">0</strong></div>
+                  <div class="text-slate-300"><span data-i18n="quiz_score_label">SCORE:</span> <strong id="hud-score" class="text-white">0</strong></div>
                   <div id="hud-timer-wrap" class="flex items-center gap-1.5 rounded border border-white/15 bg-black/50 px-2.5 py-1">
                     <strong id="hud-timer-val" class="text-white">30s</strong>
                   </div>
-                  <button id="btn-abort-quiz" type="button" class="text-slate-300 hover:text-[var(--t-accent-soft)] transition" title="Exit quiz">
+                  <button id="btn-abort-quiz" type="button" data-i18n="quiz_exit_btn" class="text-slate-300 hover:text-[var(--t-accent-soft)] transition" title="Exit quiz">
                     EXIT
                   </button>
                 </div>
@@ -747,15 +773,19 @@
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 font-mono-hud text-xs">
+                  <button id="btn-quiz-listen" type="button" class="voice-btn hud-btn-steel rounded px-3 py-2 flex items-center gap-1.5 border-emerald-400/50 hover:border-emerald-400" title="Read question aloud">
+                    <span data-voice-icon aria-hidden="true">🔊</span>
+                    <span data-voice-label class="text-emerald-300 font-bold uppercase">LISTEN</span>
+                  </button>
                   <button id="btn-power-5050" type="button" class="hud-btn-steel rounded px-3 py-2 flex items-center gap-1.5 disabled:opacity-35 disabled:cursor-not-allowed">
                     <span class="text-[var(--t-accent-soft)] font-bold">50/50</span>
-                    <span id="btn-power-5050-label" class="hidden sm:inline">CUT</span>
+                    <span id="btn-power-5050-label" data-i18n="quiz_cut_label" class="hidden sm:inline">CUT</span>
                   </button>
                   <button id="btn-power-freeze" type="button" class="hud-btn-steel rounded px-3 py-2 flex items-center gap-1.5 disabled:opacity-35 disabled:cursor-not-allowed">
-                    <span class="text-sky-300 font-bold">PAUSE TIME</span>
+                    <span data-i18n="quiz_pause_btn" class="text-sky-300 font-bold">PAUSE TIME</span>
                   </button>
                   <button id="btn-power-hint" type="button" class="hud-btn-steel rounded px-3 py-2 flex items-center gap-1.5 disabled:opacity-35 disabled:cursor-not-allowed">
-                    <span class="text-amber-300 font-bold">HINT</span>
+                    <span data-i18n="quiz_hint_btn" class="text-amber-300 font-bold">HINT</span>
                   </button>
                 </div>
               </div>
@@ -776,7 +806,7 @@
                   </h3>
 
                   <div id="q-hint-box" class="hidden rounded border border-amber-500/40 bg-amber-500/12 px-4 py-3 text-sm text-amber-100">
-                    <span class="font-mono-hud font-bold text-amber-300 mr-2">HINT:</span>
+                    <span data-i18n="quiz_hint_prefix" class="font-mono-hud font-bold text-amber-300 mr-2">HINT:</span>
                     <span id="q-hint-text"></span>
                   </div>
                 </div>
@@ -791,7 +821,7 @@
                 </div>
                 <p id="q-feedback-fact" class="text-sm leading-relaxed text-slate-200"></p>
                 <div class="pt-1 flex justify-end">
-                  <button id="btn-next-question" type="button" class="hud-btn-primary font-mono-hud rounded px-6 py-3 text-sm font-bold uppercase tracking-wider">
+                  <button id="btn-next-question" type="button" data-i18n="quiz_next_btn" class="hud-btn-primary font-mono-hud rounded px-6 py-3 text-sm font-bold uppercase tracking-wider">
                     NEXT QUESTION →
                   </button>
                 </div>
@@ -810,47 +840,47 @@
                   </svg>
                 </div>
                 <div>
-                  <div class="font-mono-hud text-xs uppercase tracking-widest text-[var(--t-accent-soft)]">QUIZ COMPLETE</div>
+                  <div data-i18n="res_complete" class="font-mono-hud text-xs uppercase tracking-widest text-[var(--t-accent-soft)]">QUIZ COMPLETE</div>
                   <h3 id="result-rank-title" class="text-xl sm:text-2xl font-black uppercase text-white mt-0.5">T-800 INFILTRATOR UNIT</h3>
                   <p id="result-rank-desc" class="text-sm text-slate-300 mt-1"></p>
                 </div>
               </div>
 
               <div class="text-left md:text-right">
-                <div class="font-mono-hud text-xs text-slate-300">FINAL SCORE</div>
+                <div data-i18n="res_final_score" class="font-mono-hud text-xs text-slate-300">FINAL SCORE</div>
                 <div id="result-total-score" class="font-mono-hud text-3xl sm:text-4xl font-black text-white">0</div>
               </div>
             </div>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
               <div class="rounded border border-white/10 bg-[#080b11]/90 p-3.5">
-                <div class="font-mono-hud text-xs text-slate-300">ACCURACY</div>
+                <div data-i18n="res_accuracy" class="font-mono-hud text-xs text-slate-300">ACCURACY</div>
                 <div id="result-accuracy" class="font-mono-hud text-xl font-bold text-white mt-1">0%</div>
               </div>
               <div class="rounded border border-white/10 bg-[#080b11]/90 p-3.5">
-                <div class="font-mono-hud text-xs text-slate-300">CORRECT</div>
+                <div data-i18n="res_correct" class="font-mono-hud text-xs text-slate-300">CORRECT</div>
                 <div id="result-correct-count" class="font-mono-hud text-xl font-bold text-emerald-400 mt-1">0/10</div>
               </div>
               <div class="rounded border border-white/10 bg-[#080b11]/90 p-3.5">
-                <div class="font-mono-hud text-xs text-slate-300">BEST STREAK</div>
+                <div data-i18n="res_streak" class="font-mono-hud text-xs text-slate-300">BEST STREAK</div>
                 <div id="result-best-streak" class="font-mono-hud text-xl font-bold text-amber-400 mt-1">x1</div>
               </div>
               <div class="rounded border border-white/10 bg-[#080b11]/90 p-3.5">
-                <div class="font-mono-hud text-xs text-slate-300">PLAYER</div>
+                <div data-i18n="res_player" class="font-mono-hud text-xs text-slate-300">PLAYER</div>
                 <div id="result-player-name" class="font-mono-hud text-sm font-bold text-slate-200 mt-2 truncate">PLAYER</div>
               </div>
             </div>
 
             <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
               <div class="flex flex-wrap items-center gap-2.5">
-                <button id="btn-play-again" type="button" class="hud-btn-primary font-mono-hud rounded px-5 py-3 text-sm font-bold uppercase tracking-wider">
+                <button id="btn-play-again" type="button" data-i18n="res_play_again" class="hud-btn-primary font-mono-hud rounded px-5 py-3 text-sm font-bold uppercase tracking-wider">
                   PLAY AGAIN
                 </button>
-                <button id="btn-copy-result" type="button" class="hud-btn-steel font-mono-hud rounded px-4 py-3 text-sm font-semibold uppercase tracking-wider">
+                <button id="btn-copy-result" type="button" data-i18n="res_copy" class="hud-btn-steel font-mono-hud rounded px-4 py-3 text-sm font-semibold uppercase tracking-wider">
                   COPY MY SCORE
                 </button>
               </div>
-              <a href="#leaderboard" class="font-mono-hud text-xs sm:text-sm text-[var(--t-accent-soft)] hover:underline uppercase">VIEW TOP SCORES ↓</a>
+              <a href="#leaderboard" data-i18n="res_view_scores" class="font-mono-hud text-xs sm:text-sm text-[var(--t-accent-soft)] hover:underline uppercase">VIEW TOP SCORES ↓</a>
             </div>
           </div>
         </div>
@@ -859,10 +889,10 @@
       <!-- COMPACT TOP QUIZ SCORES (RIGHT UNDER QUIZ) -->
       <div id="leaderboard" class="scroll-mt-24 space-y-3">
         <div class="flex flex-wrap items-center justify-between gap-3">
-          <h3 class="font-mono-hud text-sm sm:text-base font-bold uppercase tracking-wider text-slate-200">
+          <h3 data-i18n="lb_title" class="font-mono-hud text-sm sm:text-base font-bold uppercase tracking-wider text-slate-200">
             🏆 TOP QUIZ SCORES
           </h3>
-          <button id="btn-clear-scores" type="button" class="font-mono-hud text-xs text-slate-400 hover:text-[var(--t-accent-soft)] transition">
+          <button id="btn-clear-scores" type="button" data-i18n="lb_reset" class="font-mono-hud text-xs text-slate-400 hover:text-[var(--t-accent-soft)] transition">
             RESET SCORES
           </button>
         </div>
@@ -873,11 +903,11 @@
               <thead>
                 <tr class="border-b border-white/10 bg-[#080b11]/90 font-mono-hud text-xs uppercase text-slate-300">
                   <th class="px-4 py-3">#</th>
-                  <th class="px-4 py-3">PLAYER</th>
-                  <th class="px-4 py-3">RANK</th>
-                  <th class="px-4 py-3">LEVEL</th>
-                  <th class="px-4 py-3 text-right">ACCURACY</th>
-                  <th class="px-4 py-3 text-right">SCORE</th>
+                  <th data-i18n="lb_col_player" class="px-4 py-3">PLAYER</th>
+                  <th data-i18n="lb_col_rank" class="px-4 py-3">RANK</th>
+                  <th data-i18n="lb_col_level" class="px-4 py-3">LEVEL</th>
+                  <th data-i18n="lb_col_accuracy" class="px-4 py-3 text-right">ACCURACY</th>
+                  <th data-i18n="lb_col_score" class="px-4 py-3 text-right">SCORE</th>
                 </tr>
               </thead>
               <tbody id="leaderboard-body" class="divide-y divide-white/5 text-sm"></tbody>
@@ -890,8 +920,8 @@
       <section id="videos" class="scroll-mt-20 space-y-8">
         <div class="space-y-4">
           <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OFFICIAL CHANNEL</p>
-            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">FEATURED VIDEOS</h2>
+            <p data-i18n="vid_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OFFICIAL CHANNEL</p>
+            <h2 data-i18n="vid_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">FEATURED VIDEOS</h2>
           </div>
 
           <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
@@ -901,14 +931,14 @@
         <div id="vote-next" class="space-y-4 pt-2">
           <div class="flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// HELP CHOOSE THE NEXT VIDEO</p>
-              <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">VOTE: WHAT SHOULD WE MAKE NEXT?</h3>
+              <p data-i18n="poll_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// HELP CHOOSE THE NEXT VIDEO</p>
+              <h3 data-i18n="poll_title" class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">VOTE: WHAT SHOULD WE MAKE NEXT?</h3>
             </div>
             <div class="flex items-center gap-3 font-mono-hud text-xs">
               <span id="poll-status-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-3 py-1 text-[var(--t-accent-light)] font-bold">
                 1-CLICK VOTE
               </span>
-              <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white underline">
+              <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" data-i18n="poll_suggest_yt" class="text-slate-300 hover:text-white underline">
                 SUGGEST ON YOUTUBE ↗
               </a>
             </div>
@@ -922,10 +952,10 @@
       <section id="terminator-movies" class="scroll-mt-20 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// WATCH ORDER &amp; STREAMING</p>
-            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">TERMINATOR MOVIES</h2>
+            <p data-i18n="movies_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// WATCH ORDER &amp; STREAMING</p>
+            <h2 data-i18n="movies_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">TERMINATOR MOVIES</h2>
           </div>
-          <a href="https://www.justwatch.com/us/search?q=terminator" target="_blank" rel="noopener noreferrer" class="font-mono-hud text-xs text-[var(--t-accent-soft)] hover:text-white font-semibold uppercase">
+          <a href="https://www.justwatch.com/us/search?q=terminator" target="_blank" rel="noopener noreferrer" data-i18n="movies_streaming_link" class="font-mono-hud text-xs text-[var(--t-accent-soft)] hover:text-white font-semibold uppercase">
             STREAMING BY COUNTRY ↗
           </a>
         </div>
@@ -937,10 +967,10 @@
       <section id="lore-explained" class="scroll-mt-20 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// TIMELINE ARCHIVE</p>
-            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">LORE EXPLAINED</h2>
+            <p data-i18n="lore_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// TIMELINE ARCHIVE</p>
+            <h2 data-i18n="lore_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">LORE EXPLAINED</h2>
           </div>
-          <span class="font-mono-hud rounded border border-amber-400/40 bg-amber-500/12 px-2.5 py-1 text-xs font-bold text-amber-200 uppercase">
+          <span data-i18n="lore_spoilers_badge" class="font-mono-hud rounded border border-amber-400/40 bg-amber-500/12 px-2.5 py-1 text-xs font-bold text-amber-200 uppercase">
             ⚠ SPOILERS • QUICK RECAP
           </span>
         </div>
@@ -1004,8 +1034,8 @@
       <!-- SECTION 6: WHO I AM + TV-TO-PHONE QR CODES & SUPPORT -->
       <section id="about-creator" class="scroll-mt-20 space-y-5">
         <div>
-          <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// BEHIND THE CHANNEL</p>
-          <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">WHO I AM</h2>
+          <p data-i18n="about_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// BEHIND THE CHANNEL</p>
+          <h2 data-i18n="about_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">WHO I AM</h2>
         </div>
 
         <div class="hud-frame rounded-lg overflow-hidden grid grid-cols-1 md:grid-cols-12 items-center">
@@ -1038,11 +1068,11 @@
                 <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
                   <path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/>
                 </svg>
-                SUBSCRIBE ON YOUTUBE ↗
+                <span data-i18n="about_subscribe_btn">SUBSCRIBE ON YOUTUBE ↗</span>
               </a>
               <a id="about-buy-coffee" href="#buy-me-a-coffee" class="bmac-link font-mono-hud inline-flex items-center gap-2 rounded border border-amber-400/70 bg-amber-400/18 px-5 py-3 text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-200 hover:bg-amber-400 hover:text-black transition">
                 <span>☕</span>
-                <span>BUY ME A COFFEE</span>
+                <span data-i18n="bmac_btn">BUY ME A COFFEE</span>
               </a>
             </div>
           </div>
@@ -1052,13 +1082,13 @@
         <div class="hud-frame rounded-lg p-5 sm:p-6 bg-[#080b11]/95">
           <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
             <div class="space-y-1.5 max-w-md">
-              <div class="font-mono-hud text-xs font-bold uppercase tracking-wider text-[var(--t-accent-soft)]">
+              <div data-i18n="qr_eyebrow" class="font-mono-hud text-xs font-bold uppercase tracking-wider text-[var(--t-accent-soft)]">
                 📺 WATCHING ON TV?
               </div>
-              <h3 class="text-lg sm:text-xl font-black text-white">
+              <h3 data-i18n="qr_title" class="text-lg sm:text-xl font-black text-white">
                 SCAN WITH YOUR PHONE CAMERA
               </h3>
-              <p class="text-sm text-slate-300 leading-relaxed">
+              <p data-i18n="qr_desc" class="text-sm text-slate-300 leading-relaxed">
                 Point your phone camera at the TV screen to subscribe on YouTube or open this portal on your phone in 1 second.
               </p>
             </div>
@@ -1068,7 +1098,7 @@
                 <div class="bg-white p-2 rounded-md shadow-lg">
                   <img src="./assets/qr_youtube.svg" alt="QR Code for Echoes of Skynet YouTube channel" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
                 </div>
-                <div class="font-mono-hud text-xs font-bold text-white uppercase">YOUTUBE CHANNEL</div>
+                <div data-i18n="qr_yt_title" class="font-mono-hud text-xs font-bold text-white uppercase">YOUTUBE CHANNEL</div>
                 <div class="font-mono-hud text-[11px] text-slate-400">@Echoes_of_Skynet</div>
               </div>
 
@@ -1076,8 +1106,8 @@
                 <div class="bg-white p-2 rounded-md shadow-lg">
                   <img id="qr-secondary-img" src="./assets/qr_site.svg" alt="QR Code to open Echoes of Skynet on your phone" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
                 </div>
-                <div id="qr-secondary-title" class="font-mono-hud text-xs font-bold text-amber-200 uppercase">OPEN ON PHONE</div>
-                <div id="qr-secondary-sub" class="font-mono-hud text-[11px] text-slate-400">Quiz &amp; Support</div>
+                <div id="qr-secondary-title" data-i18n="qr_phone_title" class="font-mono-hud text-xs font-bold text-amber-200 uppercase">OPEN ON PHONE</div>
+                <div id="qr-secondary-sub" data-i18n="qr_phone_sub" class="font-mono-hud text-[11px] text-slate-400">Quiz &amp; Support</div>
               </div>
             </div>
           </div>
@@ -1090,12 +1120,12 @@
     <footer class="mt-14 border-t border-white/10 bg-[#050608]/90 backdrop-blur-md">
       <div class="mx-auto max-w-6xl px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-hud text-xs text-slate-300">
         <div>
-          <span id="footer-brand-name" class="text-white font-semibold">ECHOES OF SKYNET</span> • "NO FATE BUT WHAT WE MAKE"
+          <span id="footer-brand-name" class="text-white font-semibold">ECHOES OF SKYNET</span> • <span data-i18n="footer_quote">"NO FATE BUT WHAT WE MAKE"</span>
         </div>
         <div class="flex items-center gap-3">
           <a href="#buy-me-a-coffee" class="bmac-link inline-flex items-center gap-2 rounded-md border border-amber-400/60 bg-amber-400/15 px-3.5 py-2 text-xs font-bold text-amber-200 hover:bg-amber-400 hover:text-black transition">
             <span>☕</span>
-            <span>BUY ME A COFFEE</span>
+            <span data-i18n="bmac_btn">BUY ME A COFFEE</span>
           </a>
         </div>
       </div>
@@ -1108,13 +1138,13 @@
   <!-- TV REMOTE D-PAD HUD HINT (ONLY SHOWN IN TV / KEYBOARD NAVIGATION MODE) -->
   <div id="tv-remote-hud" aria-hidden="true" class="fixed bottom-4 left-4 z-40 hidden items-center gap-2 rounded border border-[rgba(var(--t-accent-rgb),0.55)] bg-[#070a10]/92 px-3 py-1.5 font-mono-hud text-[11px] text-slate-200 shadow-2xl backdrop-blur-md pointer-events-none">
     <span class="inline-block h-2 w-2 rounded-full bg-[var(--t-red)] rec-dot"></span>
-    <span><strong class="text-white">◀ ▶</strong> SECTIONS</span>
+    <span><strong class="text-white">◀ ▶</strong> <span data-i18n="hud_sections">SECTIONS</span></span>
     <span class="text-slate-500">•</span>
-    <span><strong class="text-white">▲ ▼</strong> NAVIGATE</span>
+    <span><strong class="text-white">▲ ▼</strong> <span data-i18n="hud_navigate">NAVIGATE</span></span>
     <span class="text-slate-500">•</span>
-    <span><strong class="text-white">OK</strong> SELECT</span>
+    <span><strong class="text-white">OK</strong> <span data-i18n="hud_select">SELECT</span></span>
     <span class="text-slate-500">•</span>
-    <span><strong class="text-white">BACK</strong> MENU</span>
+    <span><strong class="text-white">BACK</strong> <span data-i18n="hud_menu">MENU</span></span>
   </div>
 
   <!-- TOAST NOTIFICATION -->
@@ -1257,6 +1287,742 @@
         set(key, val) {
           memoryStore[key] = val;
           try { window.localStorage.setItem(key, JSON.stringify(val)); } catch {}
+        }
+      };
+
+      // =========================================================
+      // 2B. QUICK LANGUAGE SWITCHER (EN | PT | ES)
+      // =========================================================
+      const LANG_STORAGE_KEY = 'echoes_of_skynet_lang_v1';
+
+      const I18N_DICT = {
+        en: {
+          html_lang: 'en',
+          speech_lang: 'en-US',
+          nav_home: 'HOME',
+          nav_quiz: 'QUIZ',
+          nav_videos: 'VIDEOS',
+          nav_movies: 'MOVIES',
+          nav_lore: 'LORE',
+          nav_about: 'WHO I AM',
+          motion_on: 'MOTION: ON',
+          motion_off: 'MOTION: OFF',
+          music_on: 'MUSIC: ON',
+          music_off: 'MUSIC: OFF',
+          reel_pause: 'PAUSE',
+          reel_play: 'PLAY',
+          toast_music_on: '♪ SOUNDTRACK & AUDIO ON',
+          toast_music_off: 'SOUNDTRACK MUTED',
+          toast_bmac_soon: '☕ BUY ME A COFFEE LINK COMING SOON — THANK YOU FOR YOUR SUPPORT!',
+          toast_lang_changed: '🌐 LANGUAGE: ENGLISH',
+          hero_title: 'CAN YOU SURVIVE SKYNET?',
+          hero_subtitle: 'Terminator films, Future War lore & the interactive T-800 Quiz.',
+          hero_cta_quiz: 'PLAY T-800 QUIZ',
+          hero_cta_trailer: 'WATCH TRAILER ↗',
+          scan_title: 'SKYNET HUMANITY SCAN',
+          scan_earth: 'EARTH POPULATION',
+          scan_earth_delta: '+2.3 / SEC LIVE',
+          scan_pre: 'PRE-SKYNET',
+          scan_after: 'AFTER SKYNET',
+          scan_sim_btn: '☢ SIMULATE',
+          scan_replay_btn: '☢ REPLAY JUDGMENT DAY',
+          scan_impact_btn: '☢ IMPACT IN PROGRESS...',
+          scan_survivors: 'SURVIVORS',
+          scan_wiped_out: 'WIPED OUT',
+          scan_future_war: 'POST-JUDGMENT DAY • FUTURE WAR',
+          quiz_eyebrow: '// 260 QUESTIONS • 4 LEVELS',
+          quiz_title: 'T-800 QUIZ',
+          quiz_name_label: 'YOUR NAME',
+          quiz_name_placeholder: 'Optional — enter your name...',
+          diff_1_tag: 'LEVEL 1',
+          diff_1_sec: '30 SEC',
+          diff_1_name: 'Easy',
+          diff_1_desc: '3 choices per question',
+          diff_2_tag: 'LEVEL 2',
+          diff_2_sec: '20 SEC',
+          diff_2_name: 'Medium',
+          diff_2_desc: '5 choices per question',
+          diff_3_tag: 'LEVEL 3',
+          diff_3_sec: '12 SEC',
+          diff_3_name: 'Hard',
+          diff_3_desc: '7 choices per question',
+          diff_4_tag: 'LEVEL 4',
+          diff_4_sec: '20 SEC',
+          diff_4_name: 'Expert (Type)',
+          diff_4_desc: 'Type the answer yourself',
+          help_title: 'HELP TOOLS (1x EACH)',
+          help_5050_desc: 'Remove wrong answers',
+          help_pause_label: 'PAUSE',
+          help_pause_desc: 'Stop the timer',
+          help_hint_label: 'HINT',
+          help_hint_desc: 'Show a clue',
+          quiz_start_btn: 'START QUIZ →',
+          quiz_q_label: 'QUESTION',
+          quiz_score_label: 'SCORE:',
+          quiz_exit_btn: 'EXIT',
+          quiz_cut_label: 'CUT',
+          quiz_pause_btn: 'PAUSE TIME',
+          quiz_hint_btn: 'HINT',
+          quiz_hint_prefix: 'HINT:',
+          quiz_next_btn: 'NEXT QUESTION →',
+          res_complete: 'QUIZ COMPLETE',
+          res_final_score: 'FINAL SCORE',
+          res_accuracy: 'ACCURACY',
+          res_correct: 'CORRECT',
+          res_streak: 'BEST STREAK',
+          res_player: 'PLAYER',
+          res_play_again: 'PLAY AGAIN',
+          res_copy: 'COPY MY SCORE',
+          res_view_scores: 'VIEW TOP SCORES ↓',
+          lb_title: '🏆 TOP QUIZ SCORES',
+          lb_reset: 'RESET SCORES',
+          lb_col_player: 'PLAYER',
+          lb_col_rank: 'RANK',
+          lb_col_level: 'LEVEL',
+          lb_col_accuracy: 'ACCURACY',
+          lb_col_score: 'SCORE',
+          vid_eyebrow: '// OFFICIAL CHANNEL',
+          vid_title: 'FEATURED VIDEOS',
+          vid_coming_soon: 'COMING SOON',
+          vid_official_trailer: '★ OFFICIAL TRAILER',
+          vid_notify_yt: 'NOTIFY ME ON YOUTUBE ↗',
+          vid_watch_yt: 'WATCH ON YOUTUBE ↗',
+          vid_desc_uprising: 'Years after Judgment Day, something deeper woke up beneath the ruins. Skynet didn\'t die — it evolved.',
+          vid_desc_trailer: 'Official channel trailer, creator intro, and a look inside our Future War universe.',
+          poll_eyebrow: '// HELP CHOOSE THE NEXT VIDEO',
+          poll_title: 'VOTE: WHAT SHOULD WE MAKE NEXT?',
+          poll_suggest_yt: 'SUGGEST ON YOUTUBE ↗',
+          poll_1click: '1-CLICK VOTE',
+          poll_voted_change: '✓ VOTED • CLICK TO CHANGE',
+          poll_your_vote: '✓ YOUR VOTE',
+          poll_vote_btn: 'VOTE',
+          poll_already: 'VOTE ALREADY COUNTED!',
+          poll_thanks: '✓ VOTE REGISTERED! THANK YOU!',
+          poll_opt_uprising_ch2_title: 'Terminator: Uprising — Chapter 2',
+          poll_opt_uprising_ch2_sub: 'Continue Cole & Vex after the Foundry.',
+          poll_opt_t800_vs_t1000_title: 'T-800 vs T-1000: Full Breakdown',
+          poll_opt_t800_vs_t1000_sub: 'Every secret of Cyberdyne’s deadliest units.',
+          poll_opt_future_war_2029_title: 'The 2029 Future War Explained',
+          poll_opt_future_war_2029_sub: 'From Judgment Day to Skynet’s final fall.',
+          poll_opt_behind_the_scenes_title: 'Behind the Scenes: How We Film',
+          poll_opt_behind_the_scenes_sub: 'VFX, sound design & filmmaking secrets.',
+          movies_eyebrow: '// WATCH ORDER & STREAMING',
+          movies_title: 'TERMINATOR MOVIES',
+          movies_streaming_link: 'STREAMING BY COUNTRY ↗',
+          lore_eyebrow: '// TIMELINE ARCHIVE',
+          lore_title: 'LORE EXPLAINED',
+          lore_spoilers_badge: '⚠ SPOILERS • QUICK RECAP',
+          lore_main_threat: 'MAIN THREAT',
+          lore_timeline: 'TIMELINE',
+          lore_watch_film: 'WATCH FULL FILM ↗',
+          about_eyebrow: '// BEHIND THE CHANNEL',
+          about_title: 'WHO I AM',
+          about_role: 'Independent Brazilian Filmmaker • Writer, Editor & Sound Designer',
+          about_bio: 'Independent Brazilian filmmaker crafting connected Terminator sci-fi films, Future War stories, and deep lore — starting with our full-length premiere, Terminator: Uprising (Chapter 1).',
+          about_tags: ['Filmmaker', 'Terminator: Uprising', 'Future War 2029'],
+          about_subscribe_btn: 'SUBSCRIBE ON YOUTUBE ↗',
+          bmac_btn: 'BUY ME A COFFEE',
+          qr_eyebrow: '📺 WATCHING ON TV?',
+          qr_title: 'SCAN WITH YOUR PHONE CAMERA',
+          qr_desc: 'Point your phone camera at the TV screen to subscribe on YouTube or open this portal on your phone in 1 second.',
+          qr_yt_title: 'YOUTUBE CHANNEL',
+          qr_phone_title: 'OPEN ON PHONE',
+          qr_phone_sub: 'Quiz & Support',
+          footer_quote: '"NO FATE BUT WHAT WE MAKE"',
+          hud_sections: 'SECTIONS',
+          hud_navigate: 'NAVIGATE',
+          hud_select: 'SELECT',
+          hud_menu: 'MENU',
+          voice_listen: 'LISTEN',
+          voice_stop: 'STOP',
+          voice_unsupported: 'VOICE NARRATION IS NOT SUPPORTED ON THIS BROWSER.',
+          lore_dossiers: {
+            t1: {
+              branch: 'ORIGIN LOOP • 1984',
+              summary: 'In 2029, Skynet sends a T-800 back to 1984 to kill Sarah Connor before she can birth Resistance leader John Connor. Soldier Kyle Reese follows to protect her, fathers John, and dies stopping the machine — while Cyberdyne recovers the crushed CPU chip that creates Skynet.',
+              keyThreat: 'T-800 Model 101 — Cybernetic infiltrator sent from 2029.',
+              timelineImpact: 'Starts the closed time loop: the 1984 T-800 chip leads directly to Skynet’s creation.'
+            },
+            t2: {
+              branch: 'ORIGINAL TIMELINE • 1995',
+              summary: 'Skynet sends a shapeshifting liquid-metal T-1000 to kill 10-year-old John Connor, while the Resistance sends a reprogrammed T-800 to protect him. With scientist Miles Dyson, Sarah and John destroy Cyberdyne’s chip, melt the T-1000, and lower the T-800 into molten steel to erase Skynet.',
+              keyThreat: 'T-1000 — Liquid-metal shapeshifter that mimics anyone it touches.',
+              timelineImpact: 'Prevents the 1997 Judgment Day and splits the saga into alternate timelines.'
+            },
+            t3: {
+              branch: 'BRANCH A • 2004',
+              summary: 'Judgment Day was only delayed. Skynet sends the anti-Terminator T-X to kill John Connor and Kate Brewster, while a T-850 guides them to Crystal Peak. Too late, they realize Skynet lives across the internet — the bunker wasn’t built to stop the nukes, only to keep them alive.',
+              keyThreat: 'T-X — Hybrid endoskeleton + liquid-metal hunter with plasma cannon.',
+              timelineImpact: 'Triggers Judgment Day in 2004 as a global software network.'
+            },
+            t4: {
+              branch: 'BRANCH A • FUTURE WAR 2018',
+              summary: 'Inside the 2018 Future War, John Connor teams up with Marcus Wright — a death-row inmate secretly rebuilt by Skynet as a human-machine hybrid lure — to rescue young Kyle Reese from Skynet Central. Rejecting Skynet, Marcus donates his living heart to save John after a T-800 duel.',
+              keyThreat: 'Harvesters, T-600s & the first prototype T-800.',
+              timelineImpact: 'Shows the 2018 war, young Kyle Reese, and the first T-800 rollout.'
+            },
+            t5: {
+              branch: 'BRANCH B • ALTERNATE TIMELINE',
+              summary: 'A time nexus shatters 1984: Kyle Reese finds Sarah already raised as a warrior by an aging T-800 ("Pops"). Jumping to 2017 to stop the Genisys OS, they face John Connor himself — infected by nanotech into the ruthless T-3000 — before destroying Cyberdyne while Skynet’s core survives underground.',
+              keyThreat: 'T-3000 — Nanotech-infected John Connor.',
+              timelineImpact: 'Rewrites 1984 into an alternate timeline where Genisys is Skynet.'
+            },
+            t6: {
+              branch: 'BRANCH C • CAMERON CANON',
+              summary: 'Direct sequel to T2: Skynet was erased, yet a new AI called Legion rises in 2042 and sends the splitting Rev-9 to hunt Resistance leader Dani Ramos. Augmented soldier Grace, Sarah Connor, and an evolved T-800 ("Carl") unite to destroy the Rev-9 and prepare for Legion’s war.',
+              keyThreat: 'Rev-9 — Splits into endoskeleton + liquid-metal hunters simultaneously.',
+              timelineImpact: 'Direct post-T2 canon: Skynet is gone, replaced by a new rogue AI (Legion).'
+            }
+          }
+        },
+        pt: {
+          html_lang: 'pt-BR',
+          speech_lang: 'pt-BR',
+          nav_home: 'INÍCIO',
+          nav_quiz: 'QUIZ',
+          nav_videos: 'VÍDEOS',
+          nav_movies: 'FILMES',
+          nav_lore: 'HISTÓRIA',
+          nav_about: 'QUEM SOU',
+          motion_on: 'FUNDO: ON',
+          motion_off: 'FUNDO: OFF',
+          music_on: 'MÚSICA: ON',
+          music_off: 'MÚSICA: OFF',
+          reel_pause: 'PAUSAR',
+          reel_play: 'TOCAR',
+          toast_music_on: '♪ TRILHA SONORA E ÁUDIO LIGADOS',
+          toast_music_off: 'TRILHA SONORA SILENCIADA',
+          toast_bmac_soon: '☕ LINK DO BUY ME A COFFEE EM BREVE — OBRIGADO PELO APOIO!',
+          toast_lang_changed: '🌐 IDIOMA: PORTUGUÊS',
+          hero_title: 'VOCÊ SOBREVIVERIA À SKYNET?',
+          hero_subtitle: 'Filmes de O Exterminador do Futuro, história da Guerra do Futuro e o Quiz interativo do T-800.',
+          hero_cta_quiz: 'JOGAR QUIZ T-800',
+          hero_cta_trailer: 'VER TRAILER ↗',
+          scan_title: 'RADAR DA HUMANIDADE SKYNET',
+          scan_earth: 'POPULAÇÃO DA TERRA',
+          scan_earth_delta: '+2,3 / SEG AO VIVO',
+          scan_pre: 'PRÉ-SKYNET',
+          scan_after: 'APÓS A SKYNET',
+          scan_sim_btn: '☢ SIMULAR',
+          scan_replay_btn: '☢ REPETIR DIA DO JULGAMENTO',
+          scan_impact_btn: '☢ IMPACTO EM ANDAMENTO...',
+          scan_survivors: 'SOBREVIVENTES',
+          scan_wiped_out: 'ELIMINADOS',
+          scan_future_war: 'PÓS-DIA DO JULGAMENTO • GUERRA DO FUTURO',
+          quiz_eyebrow: '// 260 PERGUNTAS • 4 NÍVEIS',
+          quiz_title: 'QUIZ T-800',
+          quiz_name_label: 'SEU NOME',
+          quiz_name_placeholder: 'Opcional — digite seu nome...',
+          diff_1_tag: 'NÍVEL 1',
+          diff_1_sec: '30 SEG',
+          diff_1_name: 'Fácil',
+          diff_1_desc: '3 opções por pergunta',
+          diff_2_tag: 'NÍVEL 2',
+          diff_2_sec: '20 SEG',
+          diff_2_name: 'Médio',
+          diff_2_desc: '5 opções por pergunta',
+          diff_3_tag: 'NÍVEL 3',
+          diff_3_sec: '12 SEG',
+          diff_3_name: 'Difícil',
+          diff_3_desc: '7 opções por pergunta',
+          diff_4_tag: 'NÍVEL 4',
+          diff_4_sec: '20 SEG',
+          diff_4_name: 'Especialista (Digitar)',
+          diff_4_desc: 'Digite a resposta você mesmo',
+          help_title: 'AJUDAS (1x CADA)',
+          help_5050_desc: 'Remove respostas erradas',
+          help_pause_label: 'PAUSAR',
+          help_pause_desc: 'Para o relógio',
+          help_hint_label: 'DICA',
+          help_hint_desc: 'Mostra uma pista',
+          quiz_start_btn: 'COMEÇAR QUIZ →',
+          quiz_q_label: 'PERGUNTA',
+          quiz_score_label: 'PONTOS:',
+          quiz_exit_btn: 'SAIR',
+          quiz_cut_label: 'CORTAR',
+          quiz_pause_btn: 'PAUSAR TEMPO',
+          quiz_hint_btn: 'DICA',
+          quiz_hint_prefix: 'DICA:',
+          quiz_next_btn: 'PRÓXIMA PERGUNTA →',
+          res_complete: 'QUIZ CONCLUÍDO',
+          res_final_score: 'PONTUAÇÃO FINAL',
+          res_accuracy: 'PRECISÃO',
+          res_correct: 'ACERTOS',
+          res_streak: 'MELHOR SEQUÊNCIA',
+          res_player: 'JOGADOR',
+          res_play_again: 'JOGAR DE NOVO',
+          res_copy: 'COPIAR PONTUAÇÃO',
+          res_view_scores: 'VER MELHORES PONTUAÇÕES ↓',
+          lb_title: '🏆 MELHORES PONTUAÇÕES',
+          lb_reset: 'LIMPAR PLACAR',
+          lb_col_player: 'JOGADOR',
+          lb_col_rank: 'PATENTE',
+          lb_col_level: 'NÍVEL',
+          lb_col_accuracy: 'PRECISÃO',
+          lb_col_score: 'PONTOS',
+          vid_eyebrow: '// CANAL OFICIAL',
+          vid_title: 'VÍDEOS EM DESTAQUE',
+          vid_coming_soon: 'EM BREVE',
+          vid_official_trailer: '★ TRAILER OFICIAL',
+          vid_notify_yt: 'ATIVAR LEMBRETE NO YOUTUBE ↗',
+          vid_watch_yt: 'ASSISTIR NO YOUTUBE ↗',
+          vid_desc_uprising: 'Anos após o Dia do Julgamento, algo mais profundo despertou sob as ruínas. A Skynet não morreu — ela evoluiu.',
+          vid_desc_trailer: 'Trailer oficial do canal, apresentação do criador e um olhar por dentro do nosso universo da Guerra do Futuro.',
+          poll_eyebrow: '// AJUDE A ESCOLHER O PRÓXIMO VÍDEO',
+          poll_title: 'VOTE: QUAL DEVE SER O PRÓXIMO VÍDEO?',
+          poll_suggest_yt: 'SUGERIR NO YOUTUBE ↗',
+          poll_1click: 'VOTO EM 1 CLIQUE',
+          poll_voted_change: '✓ VOTADO • CLIQUE PARA MUDAR',
+          poll_your_vote: '✓ SEU VOTO',
+          poll_vote_btn: 'VOTAR',
+          poll_already: 'SEU VOTO JÁ FOI CONTABILIZADO!',
+          poll_thanks: '✓ VOTO REGISTRADO! OBRIGADO!',
+          poll_opt_uprising_ch2_title: 'Terminator: Uprising — Capítulo 2',
+          poll_opt_uprising_ch2_sub: 'A continuação de Cole e Vex após a Fundição.',
+          poll_opt_t800_vs_t1000_title: 'T-800 vs T-1000: Análise Completa',
+          poll_opt_t800_vs_t1000_sub: 'Todos os segredos das unidades mais letais da Cyberdyne.',
+          poll_opt_future_war_2029_title: 'A Guerra do Futuro 2029 Explicada',
+          poll_opt_future_war_2029_sub: 'Do Dia do Julgamento até a queda final da Skynet.',
+          poll_opt_behind_the_scenes_title: 'Bastidores: Como Produzimos',
+          poll_opt_behind_the_scenes_sub: 'Efeitos visuais, som e segredos da produção.',
+          movies_eyebrow: '// ORDEM E ONDE ASSISTIR',
+          movies_title: 'FILMES DO EXTERMINADOR',
+          movies_streaming_link: 'STREAMING POR PAÍS ↗',
+          lore_eyebrow: '// ARQUIVO DA LINHA DO TEMPO',
+          lore_title: 'HISTÓRIA EXPLICADA',
+          lore_spoilers_badge: '⚠ SPOILERS • RESUMO RÁPIDO',
+          lore_main_threat: 'AMEAÇA PRINCIPAL',
+          lore_timeline: 'LINHA DO TEMPO',
+          lore_watch_film: 'ONDE ASSISTIR ↗',
+          about_eyebrow: '// POR TRÁS DO CANAL',
+          about_title: 'QUEM SOU EU',
+          about_role: 'Cineasta Brasileiro Independente • Roteirista, Editor e Sound Designer',
+          about_bio: 'Cineasta brasileiro independente criando filmes conectados de ficção científica no universo Exterminador do Futuro, histórias da Guerra do Futuro e análises profundas — começando pela nossa estreia de longa duração, Terminator: Uprising (Capítulo 1).',
+          about_tags: ['Cineasta', 'Terminator: Uprising', 'Guerra do Futuro 2029'],
+          about_subscribe_btn: 'INSCREVER-SE NO YOUTUBE ↗',
+          bmac_btn: 'PAGUE UM CAFÉ',
+          qr_eyebrow: '📺 ASSISTINDO NA TV?',
+          qr_title: 'APONTE A CÂMERA DO CELULAR',
+          qr_desc: 'Aponte a câmera do celular para a tela da TV para se inscrever no YouTube ou abrir este site no celular em 1 segundo.',
+          qr_yt_title: 'CANAL NO YOUTUBE',
+          qr_phone_title: 'ABRIR NO CELULAR',
+          qr_phone_sub: 'Quiz e Apoio',
+          footer_quote: '"NÃO HÁ DESTINO SENÃO AQUELE QUE FAZEMOS"',
+          hud_sections: 'SEÇÕES',
+          hud_navigate: 'NAVEGAR',
+          hud_select: 'ESCOLHER',
+          hud_menu: 'MENU',
+          voice_listen: 'OUVIR',
+          voice_stop: 'PARAR',
+          voice_unsupported: 'NARRAÇÃO POR VOZ NÃO É SUPORTADA NESTE NAVEGADOR.',
+          lore_dossiers: {
+            t1: {
+              branch: 'LOOP ORIGINAL • 1984',
+              summary: 'Em 2029, a Skynet envia um T-800 de volta a 1984 para matar Sarah Connor antes do nascimento de John Connor, futuro líder da Resistência. O soldado Kyle Reese viaja para protegê-la, torna-se pai de John e morre destruindo a máquina — enquanto a Cyberdyne encontra o chip esmagado que dará origem à própria Skynet.',
+              keyThreat: 'T-800 Modelo 101 — Infiltrador cibernético enviado de 2029.',
+              timelineImpact: 'Inicia o ciclo fechado no tempo: o chip do T-800 de 1984 cria a própria Skynet.'
+            },
+            t2: {
+              branch: 'LINHA ORIGINAL • 1995',
+              summary: 'A Skynet envia o T-1000 de metal líquido para matar John Connor aos 10 anos, enquanto a Resistência envia um T-800 reprogramado para protegê-lo. Com o cientista Miles Dyson, Sarah e John destroem o chip da Cyberdyne, derretem o T-1000 e baixam o T-800 no aço derretido para apagar a Skynet.',
+              keyThreat: 'T-1000 — Robô de metal líquido que imita qualquer pessoa que toca.',
+              timelineImpact: 'Impede o Dia do Julgamento de 1997 e abre linhas do tempo alternativas.'
+            },
+            t3: {
+              branch: 'RAMO A • 2004',
+              summary: 'O Dia do Julgamento foi apenas adiado. A Skynet envia a T-X para matar John Connor e Kate Brewster, enquanto um T-850 os leva até o abrigo de Crystal Peak. Tarde demais, eles descobrem que a Skynet já vive na internet — o bunker não era para impedir as bombas, mas para mantê-los vivos.',
+              keyThreat: 'T-X — Endoesqueleto com metal líquido e canhão de plasma.',
+              timelineImpact: 'Deflagra o Dia do Julgamento em 2004 através da rede mundial.'
+            },
+            t4: {
+              branch: 'RAMO A • GUERRA DO FUTURO 2018',
+              summary: 'Em plena Guerra do Futuro de 2018, John Connor se une a Marcus Wright — um condenado secretamente reconstruído pela Skynet como híbrido humano-máquina — para resgatar o jovem Kyle Reese na base da Skynet. Rejeitando a Skynet, Marcus doa seu coração vivo para salvar John após um duelo com o T-800.',
+              keyThreat: 'Harvesters, T-600s e o primeiro protótipo do T-800.',
+              timelineImpact: 'Mostra a guerra de 2018, o jovem Kyle Reese e o nascimento do T-800.'
+            },
+            t5: {
+              branch: 'RAMO B • LINHA ALTERNATIVA',
+              summary: 'Uma ruptura no tempo muda 1984: Kyle Reese encontra Sarah já treinada como guerreira por um T-800 envelhecido ("Pops"). Saltando para 2017 para deter o sistema Genisys, eles enfrentam o próprio John Connor — transformado por nanotecnologia no implacável T-3000 — antes de explodir a Cyberdyne.',
+              keyThreat: 'T-3000 — John Connor infectado por nanotecnologia.',
+              timelineImpact: 'Reescreve 1984 em uma linha alternativa onde o sistema Genisys é a Skynet.'
+            },
+            t6: {
+              branch: 'RAMO C • CÂNONE DE CAMERON',
+              summary: 'Continuação direta de T2: a Skynet foi apagada, mas uma nova IA chamada Legião surge em 2042 e envia o Rev-9 para caçar a futura líder Dani Ramos. A soldada aumentada Grace, Sarah Connor e um T-800 evoluído ("Carl") se unem para destruir o Rev-9 e preparar Dani para a guerra contra a Legião.',
+              keyThreat: 'Rev-9 — Divide-se em endoesqueleto e metal líquido ao mesmo tempo.',
+              timelineImpact: 'Cânone direto pós-T2: a Skynet deixou de existir e deu lugar à IA Legião.'
+            }
+          }
+        },
+        es: {
+          html_lang: 'es',
+          speech_lang: 'es-ES',
+          nav_home: 'INICIO',
+          nav_quiz: 'QUIZ',
+          nav_videos: 'VIDEOS',
+          nav_movies: 'PELÍCULAS',
+          nav_lore: 'HISTORIA',
+          nav_about: 'QUIÉN SOY',
+          motion_on: 'FONDO: ON',
+          motion_off: 'FONDO: OFF',
+          music_on: 'MÚSICA: ON',
+          music_off: 'MÚSICA: OFF',
+          reel_pause: 'PAUSAR',
+          reel_play: 'PLAY',
+          toast_music_on: '♪ BANDA SONORA Y AUDIO ACTIVADOS',
+          toast_music_off: 'BANDA SONORA SILENCIADA',
+          toast_bmac_soon: '☕ ENLACE DE BUY ME A COFFEE PRONTO — ¡GRACIAS POR TU APOYO!',
+          toast_lang_changed: '🌐 IDIOMA: ESPAÑOL',
+          hero_title: '¿SOBREVIVIRÍAS A SKYNET?',
+          hero_subtitle: 'Películas de Terminator, historia de la Guerra del Futuro y el Quiz interactivo T-800.',
+          hero_cta_quiz: 'JUGAR QUIZ T-800',
+          hero_cta_trailer: 'VER TRÁILER ↗',
+          scan_title: 'ESCÁNER DE HUMANIDAD SKYNET',
+          scan_earth: 'POBLACIÓN DE LA TIERRA',
+          scan_earth_delta: '+2,3 / SEG EN VIVO',
+          scan_pre: 'PRE-SKYNET',
+          scan_after: 'TRAS SKYNET',
+          scan_sim_btn: '☢ SIMULAR',
+          scan_replay_btn: '☢ REPETIR DÍA DEL JUICIO',
+          scan_impact_btn: '☢ IMPACTO EN CURSO...',
+          scan_survivors: 'SUPERVIVIENTES',
+          scan_wiped_out: 'ELIMINADOS',
+          scan_future_war: 'POS-DÍA DEL JUICIO • GUERRA DEL FUTURO',
+          quiz_eyebrow: '// 260 PREGUNTAS • 4 NIVELES',
+          quiz_title: 'QUIZ T-800',
+          quiz_name_label: 'TU NOMBRE',
+          quiz_name_placeholder: 'Opcional — escribe tu nombre...',
+          diff_1_tag: 'NIVEL 1',
+          diff_1_sec: '30 SEG',
+          diff_1_name: 'Fácil',
+          diff_1_desc: '3 opciones por pregunta',
+          diff_2_tag: 'NIVEL 2',
+          diff_2_sec: '20 SEG',
+          diff_2_name: 'Medio',
+          diff_2_desc: '5 opciones por pregunta',
+          diff_3_tag: 'NIVEL 3',
+          diff_3_sec: '12 SEG',
+          diff_3_name: 'Difícil',
+          diff_3_desc: '7 opciones por pregunta',
+          diff_4_tag: 'NIVEL 4',
+          diff_4_sec: '20 SEG',
+          diff_4_name: 'Experto (Escribir)',
+          diff_4_desc: 'Escribe la respuesta tú mismo',
+          help_title: 'AYUDAS (1x CADA UNA)',
+          help_5050_desc: 'Quita respuestas incorrectas',
+          help_pause_label: 'PAUSA',
+          help_pause_desc: 'Detiene el reloj',
+          help_hint_label: 'PISTA',
+          help_hint_desc: 'Muestra una ayuda',
+          quiz_start_btn: 'EMPEZAR QUIZ →',
+          quiz_q_label: 'PREGUNTA',
+          quiz_score_label: 'PUNTOS:',
+          quiz_exit_btn: 'SALIR',
+          quiz_cut_label: 'CORTAR',
+          quiz_pause_btn: 'PAUSAR RELOJ',
+          quiz_hint_btn: 'PISTA',
+          quiz_hint_prefix: 'PISTA:',
+          quiz_next_btn: 'SIGUIENTE PREGUNTA →',
+          res_complete: 'QUIZ COMPLETADO',
+          res_final_score: 'PUNTUACIÓN FINAL',
+          res_accuracy: 'PRECISIÓN',
+          res_correct: 'ACIERTOS',
+          res_streak: 'MEJOR RACHA',
+          res_player: 'JUGADOR',
+          res_play_again: 'JUGAR DE NUEVO',
+          res_copy: 'COPIAR PUNTUACIÓN',
+          res_view_scores: 'VER MEJORES PUNTUACIONES ↓',
+          lb_title: '🏆 MEJORES PUNTUACIONES',
+          lb_reset: 'REINICIAR TABLA',
+          lb_col_player: 'JUGADOR',
+          lb_col_rank: 'RANGO',
+          lb_col_level: 'NIVEL',
+          lb_col_accuracy: 'PRECISIÓN',
+          lb_col_score: 'PUNTOS',
+          vid_eyebrow: '// CANAL OFICIAL',
+          vid_title: 'VIDEOS DESTACADOS',
+          vid_coming_soon: 'MUY PRONTO',
+          vid_official_trailer: '★ TRÁILER OFICIAL',
+          vid_notify_yt: 'NOTIFICARME EN YOUTUBE ↗',
+          vid_watch_yt: 'VER EN YOUTUBE ↗',
+          vid_desc_uprising: 'Años después del Día del Juicio, algo más profundo despertó bajo las ruinas. Skynet no murió — evolucionó.',
+          vid_desc_trailer: 'Tráiler oficial del canal, presentación del creador y un vistazo a nuestro universo de la Guerra del Futuro.',
+          poll_eyebrow: '// AYUDA A ELEGIR EL PRÓXIMO VIDEO',
+          poll_title: 'VOTA: ¿QUÉ HACEMOS DESPUÉS?',
+          poll_suggest_yt: 'SUGERIR EN YOUTUBE ↗',
+          poll_1click: 'VOTO EN 1 CLIC',
+          poll_voted_change: '✓ VOTADO • CLIC PARA CAMBIAR',
+          poll_your_vote: '✓ TU VOTO',
+          poll_vote_btn: 'VOTAR',
+          poll_already: '¡TU VOTO YA ESTÁ REGISTRADO!',
+          poll_thanks: '✓ ¡VOTO REGISTRADO! ¡GRACIAS!',
+          poll_opt_uprising_ch2_title: 'Terminator: Uprising — Capítulo 2',
+          poll_opt_uprising_ch2_sub: 'Continúa la historia de Cole y Vex tras la Fundición.',
+          poll_opt_t800_vs_t1000_title: 'T-800 vs T-1000: Análisis Completo',
+          poll_opt_t800_vs_t1000_sub: 'Todos los secretos de las unidades más letales de Cyberdyne.',
+          poll_opt_future_war_2029_title: 'La Guerra del Futuro 2029 Explicada',
+          poll_opt_future_war_2029_sub: 'Desde el Día del Juicio hasta la caída final de Skynet.',
+          poll_opt_behind_the_scenes_title: 'Detrás de Cámaras: Cómo Filmamos',
+          poll_opt_behind_the_scenes_sub: 'Efectos visuales, sonido y secretos de producción.',
+          movies_eyebrow: '// ORDEN Y DÓNDE VER',
+          movies_title: 'PELÍCULAS DE TERMINATOR',
+          movies_streaming_link: 'STREAMING POR PAÍS ↗',
+          lore_eyebrow: '// ARCHIVO DE LÍNEA TEMPORAL',
+          lore_title: 'HISTORIA EXPLICADA',
+          lore_spoilers_badge: '⚠ SPOILERS • RESUMEN RÁPIDO',
+          lore_main_threat: 'AMENAZA PRINCIPAL',
+          lore_timeline: 'LÍNEA TEMPORAL',
+          lore_watch_film: 'DÓNDE VER ↗',
+          about_eyebrow: '// DETRÁS DEL CANAL',
+          about_title: 'QUIÉN SOY',
+          about_role: 'Cineasta Brasileño Independiente • Guionista, Editor y Diseñador de Sonido',
+          about_bio: 'Cineasta brasileño independiente creando películas conectadas de ciencia ficción de Terminator, historias de la Guerra del Futuro y análisis profundos — comenzando con nuestro estreno completo, Terminator: Uprising (Capítulo 1).',
+          about_tags: ['Cineasta', 'Terminator: Uprising', 'Guerra del Futuro 2029'],
+          about_subscribe_btn: 'SUSCRIBIRSE EN YOUTUBE ↗',
+          bmac_btn: 'INVÍTAME UN CAFÉ',
+          qr_eyebrow: '📺 ¿VIENDO EN TV?',
+          qr_title: 'ESCANEA CON LA CÁMARA DE TU MÓVIL',
+          qr_desc: 'Apunta la cámara de tu teléfono a la pantalla de la TV para suscribirte en YouTube o abrir este sitio en tu móvil en 1 segundo.',
+          qr_yt_title: 'CANAL DE YOUTUBE',
+          qr_phone_title: 'ABRIR EN MÓVIL',
+          qr_phone_sub: 'Quiz y Apoyo',
+          footer_quote: '"NO HAY DESTINO SINO EL QUE HACEMOS"',
+          hud_sections: 'SECCIONES',
+          hud_navigate: 'NAVEGAR',
+          hud_select: 'ELEGIR',
+          hud_menu: 'MENÚ',
+          voice_listen: 'ESCUCHAR',
+          voice_stop: 'PARAR',
+          voice_unsupported: 'LA NARRACIÓN POR VOZ NO ES COMPATIBLE CON ESTE NAVEGADOR.',
+          lore_dossiers: {
+            t1: {
+              branch: 'BUCLE ORIGINAL • 1984',
+              summary: 'En 2029, Skynet envía un T-800 a 1984 para matar a Sarah Connor antes de que nazca John Connor, futuro líder de la Resistencia. El soldado Kyle Reese viaja para protegerla, es padre de John y muere deteniendo a la máquina — mientras Cyberdyne recupera el chip aplastado que dará origen a Skynet.',
+              keyThreat: 'T-800 Modelo 101 — Infiltrador cibernético enviado desde 2029.',
+              timelineImpact: 'Inicia el bucle cerrado: el chip del T-800 de 1984 conduce directamente a la creación de Skynet.'
+            },
+            t2: {
+              branch: 'LÍNEA ORIGINAL • 1995',
+              summary: 'Skynet envía al T-1000 de metal líquido para matar a John Connor de 10 años, mientras la Resistencia envía un T-800 reprogramado para protegerlo. Junto al científico Miles Dyson, Sarah y John destruyen el chip de Cyberdyne, funden al T-1000 y bajan al T-800 al acero fundido para borrar a Skynet.',
+              keyThreat: 'T-1000 — Cambiaformas de metal líquido que imita a cualquiera que toca.',
+              timelineImpact: 'Evita el Día del Juicio de 1997 y divide la saga en líneas temporales alternativas.'
+            },
+            t3: {
+              branch: 'RAMA A • 2004',
+              summary: 'El Día del Juicio solo se retrasó. Skynet envía a la T-X para matar a John Connor y Kate Brewster, mientras un T-850 los guía hasta Crystal Peak. Demasiado tarde descubren que Skynet vive en internet: el búnker no detendría las bombas, solo los mantendría con vida.',
+              keyThreat: 'T-X — Endoesqueleto híbrido con metal líquido y cañón de plasma.',
+              timelineImpact: 'Desata el Día del Juicio en 2004 como una red mundial de software.'
+            },
+            t4: {
+              branch: 'RAMA A • GUERRA DEL FUTURO 2018',
+              summary: 'En la Guerra del Futuro de 2018, John Connor se une a Marcus Wright — un condenado reconstruido en secreto por Skynet como híbrido humano-máquina — para rescatar al joven Kyle Reese de Skynet Central. Rechazando a Skynet, Marcus dona su corazón vivo para salvar a John tras un duelo con un T-800.',
+              keyThreat: 'Harvesters, T-600 y el primer prototipo del T-800.',
+              timelineImpact: 'Muestra la guerra de 2018, al joven Kyle Reese y el debut del primer T-800.'
+            },
+            t5: {
+              branch: 'RAMA B • LÍNEA ALTERNATIVA',
+              summary: 'Una fractura temporal cambia 1984: Kyle Reese encuentra a Sarah ya criada como guerrera por un T-800 envejecido ("Pops"). Al saltar a 2017 para detener el sistema Genisys, enfrentan al propio John Connor — infectado con nanotecnología como el T-3000 — antes de destruir Cyberdyne.',
+              keyThreat: 'T-3000 — John Connor infectado por nanotecnología.',
+              timelineImpact: 'Reescribe 1984 en una línea alternativa donde Genisys es Skynet.'
+            },
+            t6: {
+              branch: 'RAMA C • CANON DE CAMERON',
+              summary: 'Secuela directa de T2: Skynet fue borrada, pero una nueva IA llamada Legión surge en 2042 y envía al Rev-9 para cazar a la futura líder Dani Ramos. La soldado mejorada Grace, Sarah Connor y un T-800 evolucionado ("Carl") se unen para destruir al Rev-9 y prepararse para la guerra contra Legión.',
+              keyThreat: 'Rev-9 — Se divide en endoesqueleto y metal líquido al mismo tiempo.',
+              timelineImpact: 'Canon directo tras T2: Skynet desapareció y fue reemplazada por la IA Legión.'
+            }
+          }
+        }
+      };
+
+      const I18nEngine = {
+        lang: 'en',
+
+        t(key) {
+          const dict = I18N_DICT[this.lang] || I18N_DICT.en;
+          return dict[key] !== undefined ? dict[key] : (I18N_DICT.en[key] !== undefined ? I18N_DICT.en[key] : key);
+        },
+
+        getLore(id) {
+          const dict = I18N_DICT[this.lang] || I18N_DICT.en;
+          return (dict.lore_dossiers && dict.lore_dossiers[id]) || (I18N_DICT.en.lore_dossiers && I18N_DICT.en.lore_dossiers[id]) || null;
+        },
+
+        getSpeechLang() {
+          return this.t('speech_lang') || 'en-US';
+        },
+
+        applyStatic() {
+          document.documentElement.lang = this.t('html_lang') || 'en';
+          document.querySelectorAll('[data-i18n]').forEach((el) => {
+            const key = el.getAttribute('data-i18n');
+            const val = this.t(key);
+            if (typeof val === 'string') el.textContent = val;
+          });
+          document.querySelectorAll('[data-i18n-placeholder]').forEach((el) => {
+            const key = el.getAttribute('data-i18n-placeholder');
+            const val = this.t(key);
+            if (typeof val === 'string') el.setAttribute('placeholder', val);
+          });
+          document.querySelectorAll('#lang-switcher [data-lang-pick]').forEach((btn) => {
+            btn.classList.toggle('is-active', btn.dataset.langPick === this.lang);
+          });
+
+          // Sync dynamic toggle button labels
+          const soundLabel = $('label-sound');
+          if (soundLabel) soundLabel.textContent = SoundFX.enabled ? this.t('music_on') : this.t('music_off');
+          if (typeof ReelEngine !== 'undefined' && typeof ReelEngine.syncLabels === 'function') {
+            ReelEngine.syncLabels();
+          }
+          if (typeof VoiceReaderEngine !== 'undefined') {
+            VoiceReaderEngine.syncButtonLabels();
+          }
+        },
+
+        setLang(code, announce = false) {
+          if (!I18N_DICT[code]) code = 'en';
+          this.lang = code;
+          Storage.set(LANG_STORAGE_KEY, code);
+          if (typeof VoiceReaderEngine !== 'undefined') VoiceReaderEngine.stop();
+          this.applyStatic();
+          if (typeof renderAboutSection === 'function') renderAboutSection();
+          if (typeof renderVideos === 'function') renderVideos();
+          if (typeof NextVideoPollEngine !== 'undefined') NextVideoPollEngine.render();
+          if (typeof LoreExplainedEngine !== 'undefined') LoreExplainedEngine.render();
+          if (typeof PopulationSimEngine !== 'undefined' && !PopulationSimEngine.simulating) {
+            const cur = PopulationSimEngine.getCurrentPop();
+            PopulationSimEngine.render(cur, PopulationSimEngine.getPostSkynetPop(cur), this.t('scan_future_war'), '-14 / SEC');
+          }
+          if (announce && typeof showToast === 'function') {
+            showToast(this.t('toast_lang_changed'));
+          }
+        },
+
+        init() {
+          const saved = Storage.get(LANG_STORAGE_KEY, 'en');
+          this.lang = I18N_DICT[saved] ? saved : 'en';
+          document.querySelectorAll('#lang-switcher [data-lang-pick]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              SoundFX.click();
+              this.setLang(btn.dataset.langPick, true);
+            });
+          });
+          this.applyStatic();
+        }
+      };
+
+      // =========================================================
+      // 2C. VOICE NARRATION ENGINE (WEB SPEECH API — TV & 55+ FRIENDLY)
+      // =========================================================
+      const VoiceReaderEngine = {
+        activeKey: '',
+        activeBtn: null,
+        speakTimer: null,
+
+        isSupported() {
+          return typeof window !== 'undefined' && 'speechSynthesis' in window && typeof window.SpeechSynthesisUtterance !== 'undefined';
+        },
+
+        pickVoice(langCode) {
+          if (!this.isSupported()) return null;
+          const voices = window.speechSynthesis.getVoices() || [];
+          if (!voices.length) return null;
+          const target = String(langCode || 'en-US').toLowerCase();
+          const prefix = target.split('-')[0];
+          const exact = voices.filter((v) => String(v.lang || '').toLowerCase() === target);
+          const sameLang = voices.filter((v) => String(v.lang || '').toLowerCase().startsWith(prefix));
+          const pool = exact.length ? exact : sameLang;
+          if (!pool.length) return null;
+          const preferred = pool.find((v) => /google|microsoft|natural|samantha|luciana|monica|daniel/i.test(v.name));
+          return preferred || pool[0];
+        },
+
+        setBtnState(btn, speaking) {
+          if (!btn) return;
+          btn.classList.toggle('is-speaking', speaking);
+          const icon = btn.querySelector('[data-voice-icon]');
+          const label = btn.querySelector('[data-voice-label]');
+          if (icon) icon.textContent = speaking ? '⏹' : '🔊';
+          if (label) label.textContent = speaking ? I18nEngine.t('voice_stop') : I18nEngine.t('voice_listen');
+        },
+
+        syncButtonLabels() {
+          document.querySelectorAll('.voice-btn').forEach((btn) => {
+            const isSpeaking = btn === this.activeBtn && Boolean(this.activeKey);
+            this.setBtnState(btn, isSpeaking);
+          });
+        },
+
+        stop() {
+          clearTimeout(this.speakTimer);
+          if (this.isSupported()) {
+            try { window.speechSynthesis.cancel(); } catch {}
+          }
+          if (this.activeBtn) {
+            this.setBtnState(this.activeBtn, false);
+          }
+          this.activeKey = '';
+          this.activeBtn = null;
+        },
+
+        toggle(key, text, langCode, btn) {
+          if (!this.isSupported()) {
+            showToast(I18nEngine.t('voice_unsupported'));
+            return;
+          }
+          if (this.activeKey === key && this.activeBtn === btn) {
+            this.stop();
+            return;
+          }
+          this.stop();
+          const cleanText = String(text || '').replace(/\s+/g, ' ').trim();
+          if (!cleanText) return;
+
+          this.activeKey = key;
+          this.activeBtn = btn;
+          this.setBtnState(btn, true);
+
+          // Short delay after cancel() avoids Chrome/WebKit swallowing speech
+          this.speakTimer = setTimeout(() => {
+            if (this.activeKey !== key) return;
+            try {
+              const utter = new SpeechSynthesisUtterance(cleanText);
+              utter.lang = langCode || I18nEngine.getSpeechLang();
+              utter.rate = 0.94;
+              utter.pitch = 1.0;
+              utter.volume = 1.0;
+              const voice = this.pickVoice(utter.lang);
+              if (voice) utter.voice = voice;
+
+              utter.onend = () => {
+                if (this.activeKey === key) {
+                  this.setBtnState(this.activeBtn, false);
+                  this.activeKey = '';
+                  this.activeBtn = null;
+                }
+              };
+              utter.onerror = () => {
+                if (this.activeKey === key) {
+                  this.setBtnState(this.activeBtn, false);
+                  this.activeKey = '';
+                  this.activeBtn = null;
+                }
+              };
+              window.speechSynthesis.speak(utter);
+            } catch {
+              this.stop();
+              showToast(I18nEngine.t('voice_unsupported'));
+            }
+          }, 45);
+        },
+
+        init() {
+          if (this.isSupported() && window.speechSynthesis.onvoiceschanged !== undefined) {
+            window.speechSynthesis.onvoiceschanged = () => {};
+            window.speechSynthesis.getVoices();
+          }
+          window.addEventListener('beforeunload', () => this.stop());
+          this.syncButtonLabels();
         }
       };
 
@@ -2250,12 +3016,20 @@
           this.progressRaf = requestAnimationFrame(tickProgress);
         },
 
-        togglePlay() {
-          this.playing = !this.playing;
+        syncLabels() {
+          if ($('btn-reel-playpause')) {
+            $('btn-reel-playpause').textContent = this.playing ? I18nEngine.t('reel_pause') : I18nEngine.t('reel_play');
+          }
+          if ($('label-reel')) {
+            $('label-reel').textContent = this.playing ? I18nEngine.t('motion_on') : I18nEngine.t('motion_off');
+          }
+        },
+
+        setPlaying(flag) {
+          this.playing = Boolean(flag);
           $('bg-cinema-wrap').classList.toggle('reel-paused', !this.playing);
           $('hero-reel-stage').classList.toggle('reel-paused', !this.playing);
-          $('btn-reel-playpause').textContent = this.playing ? 'PAUSE' : 'PLAY';
-          $('label-reel').textContent = this.playing ? 'MOTION: ON' : 'MOTION: OFF';
+          this.syncLabels();
           $('nav-reel-dot').classList.toggle('rec-dot', this.playing);
           $('nav-reel-dot').classList.toggle('bg-slate-500', !this.playing);
           $('nav-reel-dot').classList.toggle('bg-[var(--t-red)]', this.playing);
@@ -2267,6 +3041,18 @@
           } else {
             clearTimeout(this.timerId);
           }
+        },
+
+        pause() {
+          if (this.playing) this.setPlaying(false);
+        },
+
+        play() {
+          if (!this.playing) this.setPlaying(true);
+        },
+
+        togglePlay() {
+          this.setPlaying(!this.playing);
         },
 
         syncCustomVideo() {
@@ -2335,8 +3121,8 @@
         $('brand-name-display').textContent = config.channelName || 'ECHOES OF SKYNET';
         $('footer-brand-name').textContent = config.channelName || 'ECHOES OF SKYNET';
         if ($('hero-handle-display')) $('hero-handle-display').textContent = config.channelHandle || '@Echoes_of_Skynet';
-        $('hero-title-display').textContent = config.heroTitle || DEFAULT_CONFIG.heroTitle;
-        $('hero-subtitle-display').textContent = config.heroSubtitle || DEFAULT_CONFIG.heroSubtitle;
+        $('hero-title-display').textContent = I18nEngine.t('hero_title');
+        $('hero-subtitle-display').textContent = I18nEngine.t('hero_subtitle');
 
         const ytHref = config.links.youtube || 'https://www.youtube.com/@Echoes_of_Skynet';
         if ($('social-link-youtube')) $('social-link-youtube').href = ytHref;
@@ -2357,7 +3143,7 @@
             link.onclick = (e) => {
               e.preventDefault();
               SoundFX.click();
-              showToast('☕ BUY ME A COFFEE LINK COMING SOON — THANK YOU FOR YOUR SUPPORT!');
+              showToast(I18nEngine.t('toast_bmac_soon'));
             };
           }
         });
@@ -2370,12 +3156,12 @@
       function renderAboutSection() {
         const a = config.about || DEFAULT_CONFIG.about;
         $('about-name-display').textContent = a.name || DEFAULT_CONFIG.about.name;
-        $('about-role-display').textContent = a.role || DEFAULT_CONFIG.about.role;
+        $('about-role-display').textContent = I18nEngine.t('about_role') || a.role || DEFAULT_CONFIG.about.role;
 
         const photoSrc = (a.photo && a.photo.trim()) ? a.photo.trim() : DEFAULT_CREATOR_PHOTO;
         $('about-photo-img').src = photoSrc;
 
-        const bioText = (a.bio || DEFAULT_CONFIG.about.bio).trim();
+        const bioText = String(I18nEngine.t('about_bio') || a.bio || DEFAULT_CONFIG.about.bio).trim();
         const paragraphs = bioText.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
         $('about-bio-display').innerHTML = paragraphs
           .map((p) => `<p>${escapeHtml(p).replace(/\n/g, '<br />')}</p>`)
@@ -2388,7 +3174,8 @@
           quoteEl.classList.toggle('hidden', !q);
         }
 
-        const tags = Array.isArray(a.tags) ? a.tags.filter(Boolean) : [];
+        const localizedTags = I18nEngine.t('about_tags');
+        const tags = Array.isArray(localizedTags) ? localizedTags : (Array.isArray(a.tags) ? a.tags.filter(Boolean) : []);
         $('about-tags-wrap').innerHTML = tags
           .map((t) => `<span class="rounded border border-[rgba(var(--t-accent-rgb),0.35)] bg-[rgba(var(--t-accent-rgb),0.1)] px-2.5 py-1 text-[var(--t-accent-light)] uppercase">${escapeHtml(t)}</span>`)
           .join('');
@@ -2413,6 +3200,9 @@
           const thumb = ARTWORK[v.cover] || ARTWORK.skynet;
           const targetUrl = (v.youtubeUrl && v.youtubeUrl.trim()) ? v.youtubeUrl.trim() : channelUrl;
           const isSoon = Boolean(v.comingSoon || v.category === 'Coming Soon');
+          const descText = v.id === 'v_uprising_1'
+            ? I18nEngine.t('vid_desc_uprising')
+            : (v.id === 'v0' ? I18nEngine.t('vid_desc_trailer') : v.desc);
 
           return `
             <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="video-yt-link hud-frame group rounded-lg overflow-hidden flex flex-col ${isSoon ? 'border-amber-400/55 hover:border-amber-400' : 'border-[rgba(var(--t-accent-rgb),0.55)] hover:border-[var(--t-red)]'} transition">
@@ -2422,8 +3212,8 @@
 
                 <div class="absolute top-3 left-3 flex items-center gap-2">
                   ${isSoon
-                    ? '<span class="font-mono-hud inline-flex items-center gap-1.5 rounded bg-amber-400 px-2.5 py-0.5 text-xs font-black text-black uppercase shadow-lg"><span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-black"></span>COMING SOON</span>'
-                    : '<span class="font-mono-hud rounded bg-[var(--t-red)] px-2.5 py-0.5 text-xs font-bold text-white uppercase">★ OFFICIAL TRAILER</span>'
+                    ? `<span class="font-mono-hud inline-flex items-center gap-1.5 rounded bg-amber-400 px-2.5 py-0.5 text-xs font-black text-black uppercase shadow-lg"><span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-black"></span>${escapeHtml(I18nEngine.t('vid_coming_soon'))}</span>`
+                    : `<span class="font-mono-hud rounded bg-[var(--t-red)] px-2.5 py-0.5 text-xs font-bold text-white uppercase">${escapeHtml(I18nEngine.t('vid_official_trailer'))}</span>`
                   }
                 </div>
 
@@ -2445,12 +3235,12 @@
                   <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
                     ${escapeHtml(v.title)}
                   </h3>
-                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">${escapeHtml(v.desc)}</p>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed line-clamp-2">${escapeHtml(descText)}</p>
                 </div>
 
                 <div class="pt-1 flex items-center justify-between font-mono-hud text-xs">
                   <span class="${isSoon ? 'text-amber-300' : 'text-[var(--t-accent-light)]'} font-bold uppercase tracking-wider">
-                    ${isSoon ? 'NOTIFY ME ON YOUTUBE ↗' : 'WATCH ON YOUTUBE ↗'}
+                    ${escapeHtml(isSoon ? I18nEngine.t('vid_notify_yt') : I18nEngine.t('vid_watch_yt'))}
                   </span>
                 </div>
               </div>
@@ -2547,6 +3337,7 @@
       const QUESTIONS_PER_MATCH = 10;
 
       function startQuiz() {
+        VoiceReaderEngine.stop();
         SoundFX.powerup();
         const rawName = $('input-player-name').value.trim();
         const playerName = (rawName || 'OPERATIVE_84').toUpperCase().slice(0, 20);
@@ -2616,7 +3407,7 @@
         const lvlTag = $('hud-level-tag');
         lvlTag.textContent = diffProfile.label;
         lvlTag.className = `rounded border px-2 py-0.5 font-bold uppercase ${diffProfile.badgeClass}`;
-        $('btn-power-5050-label').textContent = diffProfile.typeMode ? 'DECRYPT' : 'SCANNER';
+        $('btn-power-5050-label').textContent = diffProfile.typeMode ? 'DECRYPT' : I18nEngine.t('quiz_cut_label');
 
         renderQuestion();
       }
@@ -2660,6 +3451,7 @@
       }
 
       function renderQuestion() {
+        VoiceReaderEngine.stop();
         const q = quizState.questions[quizState.index];
         quizState.answered = false;
 
@@ -2848,6 +3640,7 @@
 
       function nextStep() {
         if (!quizState.answered) return;
+        VoiceReaderEngine.stop();
         SoundFX.click();
         if (quizState.index >= quizState.questions.length - 1) {
           finishQuiz();
@@ -2889,6 +3682,7 @@
       }
 
       function finishQuiz() {
+        VoiceReaderEngine.stop();
         quizState.active = false;
         clearInterval(quizState.timer);
         SoundFX.victory();
@@ -3019,14 +3813,14 @@
         SoundFX.enabled = !SoundFX.enabled;
         $('icon-sound-on').classList.toggle('hidden', !SoundFX.enabled);
         $('icon-sound-off').classList.toggle('hidden', SoundFX.enabled);
-        $('label-sound').textContent = SoundFX.enabled ? 'MUSIC: ON' : 'MUSIC: OFF';
+        $('label-sound').textContent = SoundFX.enabled ? I18nEngine.t('music_on') : I18nEngine.t('music_off');
         if (SoundFX.enabled) {
           SoundFX.click();
           AmbientMusicEngine.start();
-          showToast('♪ SOUNDTRACK & AUDIO ON');
+          showToast(I18nEngine.t('toast_music_on'));
         } else {
           AmbientMusicEngine.pause(true);
-          showToast('SOUNDTRACK MUTED');
+          showToast(I18nEngine.t('toast_music_off'));
         }
       });
 
@@ -3040,12 +3834,31 @@
       $('btn-launch-quiz').addEventListener('click', startQuiz);
       $('btn-next-question').addEventListener('click', nextStep);
       $('btn-abort-quiz').addEventListener('click', () => {
+        VoiceReaderEngine.stop();
         SoundFX.click();
         quizState.active = false;
         clearInterval(quizState.timer);
         $('quiz-screen-play').classList.add('hidden');
         $('quiz-screen-start').classList.remove('hidden');
       });
+
+      if ($('btn-quiz-listen')) {
+        $('btn-quiz-listen').addEventListener('click', () => {
+          const q = quizState.questions && quizState.questions[quizState.index];
+          if (!q) return;
+          const parts = [q.question];
+          if (!q.typeMode && Array.isArray(q.options)) {
+            const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+            const btns = Array.from($('q-options-grid').querySelectorAll('.answer-option'));
+            q.options.forEach((opt, idx) => {
+              const b = btns.find((el) => Number(el.dataset.idx) === idx);
+              if (b && b.classList.contains('is-eliminated')) return;
+              parts.push(`Option ${letters[idx] || idx + 1}: ${opt}`);
+            });
+          }
+          VoiceReaderEngine.toggle('quiz', parts.join('. '), 'en-US', $('btn-quiz-listen'));
+        });
+      }
 
       $('btn-play-again').addEventListener('click', () => {
         SoundFX.click();
@@ -3191,7 +4004,7 @@
           const prev = this.selectedId;
           if (prev === optionId) {
             SoundFX.click();
-            showToast('VOTE ALREADY COUNTED!');
+            showToast(I18nEngine.t('poll_already'));
             return;
           }
           if (prev && this.counts[prev] > 0) {
@@ -3203,7 +4016,7 @@
           Storage.set(POLL_COUNTS_KEY, this.counts);
           SoundFX.correct();
           this.render();
-          showToast('✓ VOTE REGISTERED! THANK YOU!');
+          showToast(I18nEngine.t('poll_thanks'));
         },
 
         render() {
@@ -3213,30 +4026,32 @@
 
           const totalVotes = POLL_OPTIONS.reduce((sum, o) => sum + (this.counts[o.id] || 0), 0) || 1;
           if (status) {
-            status.textContent = this.selectedId ? '✓ VOTED • CLICK TO CHANGE' : '1-CLICK VOTE';
+            status.textContent = this.selectedId ? I18nEngine.t('poll_voted_change') : I18nEngine.t('poll_1click');
           }
 
           grid.innerHTML = POLL_OPTIONS.map((opt) => {
             const count = this.counts[opt.id] || 0;
             const pct = Math.round((count / totalVotes) * 100);
             const selected = this.selectedId === opt.id;
+            const optTitle = I18nEngine.t(`poll_opt_${opt.id}_title`) || opt.title;
+            const optSub = I18nEngine.t(`poll_opt_${opt.id}_sub`) || opt.subtitle;
 
             return `
               <button type="button" data-poll-id="${opt.id}" class="poll-option-card hud-frame group text-left rounded-lg overflow-hidden flex flex-col bg-[#080b11]/95 transition ${selected ? 'border-2 border-[var(--t-red)] ring-2 ring-[rgba(var(--t-accent-rgb),0.4)]' : 'hover:border-[var(--t-red)]'}">
                 <div class="relative aspect-video w-full overflow-hidden bg-black">
-                  <img src="${opt.img}" alt="${escapeHtml(opt.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                  <img src="${opt.img}" alt="${escapeHtml(optTitle)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
                   <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
                   ${selected
-                    ? '<span class="font-mono-hud absolute top-2.5 left-2.5 rounded bg-[var(--t-red)] px-2.5 py-1 text-xs font-black text-white shadow">✓ YOUR VOTE</span>'
-                    : '<span class="font-mono-hud absolute top-2.5 left-2.5 rounded bg-black/80 border border-white/20 px-2.5 py-1 text-xs font-bold text-slate-200 group-hover:border-[var(--t-red)] group-hover:text-white">VOTE</span>'
+                    ? `<span class="font-mono-hud absolute top-2.5 left-2.5 rounded bg-[var(--t-red)] px-2.5 py-1 text-xs font-black text-white shadow">${escapeHtml(I18nEngine.t('poll_your_vote'))}</span>`
+                    : `<span class="font-mono-hud absolute top-2.5 left-2.5 rounded bg-black/80 border border-white/20 px-2.5 py-1 text-xs font-bold text-slate-200 group-hover:border-[var(--t-red)] group-hover:text-white">${escapeHtml(I18nEngine.t('poll_vote_btn'))}</span>`
                   }
                   <span class="font-mono-hud absolute bottom-2.5 right-2.5 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-xs font-black text-white">${pct}%</span>
                 </div>
 
                 <div class="p-3.5 sm:p-4 space-y-2.5 flex-1 flex flex-col justify-between">
                   <div class="space-y-1">
-                    <div class="text-sm sm:text-base font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">${escapeHtml(opt.title)}</div>
-                    <p class="text-xs text-slate-300 leading-snug">${escapeHtml(opt.subtitle)}</p>
+                    <div class="text-sm sm:text-base font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">${escapeHtml(optTitle)}</div>
+                    <p class="text-xs text-slate-300 leading-snug">${escapeHtml(optSub)}</p>
                   </div>
                   <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
                     <div class="h-full ${selected ? 'bg-[var(--t-red)]' : 'bg-white/40'} transition-all duration-300" style="width: ${pct}%;"></div>
@@ -3559,6 +4374,7 @@
         init() {
           document.querySelectorAll('.lore-tab-btn').forEach((btn) => {
             btn.addEventListener('click', () => {
+              VoiceReaderEngine.stop();
               SoundFX.click();
               const id = btn.dataset.lore;
               const idx = LORE_DOSSIERS.findIndex((d) => d.id === id);
@@ -3572,6 +4388,7 @@
         },
 
         goTo(index) {
+          VoiceReaderEngine.stop();
           SoundFX.click();
           const total = LORE_DOSSIERS.length;
           this.activeIndex = (index + total) % total;
@@ -3583,6 +4400,13 @@
           const prevItem = LORE_DOSSIERS[(this.activeIndex - 1 + LORE_DOSSIERS.length) % LORE_DOSSIERS.length];
           const nextItem = LORE_DOSSIERS[(this.activeIndex + 1) % LORE_DOSSIERS.length];
           const imgSrc = LORE_ARTWORK[item.id] || ARTWORK[item.cover] || ARTWORK.hero;
+          const loc = I18nEngine.getLore(item.id) || {};
+          const branchText = loc.branch || item.branch;
+          const summaryText = loc.summary || item.summary[0];
+          const threatText = loc.keyThreat || item.keyThreat;
+          const timelineText = loc.timelineImpact || item.timelineImpact;
+          const mainThreatLabel = I18nEngine.t('lore_main_threat');
+          const timelineLabel = I18nEngine.t('lore_timeline');
 
           document.querySelectorAll('.lore-tab-btn').forEach((b) => {
             const on = b.dataset.lore === item.id;
@@ -3611,7 +4435,7 @@
                   <span class="rounded bg-black/80 border border-white/20 px-2 py-0.5 text-slate-200">${escapeHtml(item.year)} • ${escapeHtml(item.runtime)}</span>
                 </div>
                 <div class="absolute bottom-3 left-3 right-3">
-                  <div class="font-mono-hud text-[10px] uppercase tracking-wider text-[var(--t-accent-light)]">${escapeHtml(item.branch)}</div>
+                  <div class="font-mono-hud text-[10px] uppercase tracking-wider text-[var(--t-accent-light)]">${escapeHtml(branchText)}</div>
                   <h3 class="text-xl sm:text-2xl font-black text-white leading-tight">${escapeHtml(item.title)}</h3>
                 </div>
               </div>
@@ -3619,24 +4443,30 @@
               <!-- Crisp Recap + Quick Tags -->
               <div class="lg:col-span-7 p-5 sm:p-6 flex flex-col justify-between gap-4">
                 <div class="space-y-4">
-                  <p class="text-sm sm:text-base text-slate-100 leading-relaxed">${escapeHtml(item.summary[0])}</p>
+                  <p class="text-sm sm:text-base text-slate-100 leading-relaxed">${escapeHtml(summaryText)}</p>
 
                   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     <div class="rounded-md border border-white/10 bg-black/45 p-3 space-y-1">
-                      <div class="font-mono-hud text-[10px] font-bold text-[var(--t-accent-light)] uppercase">MAIN THREAT</div>
-                      <p class="text-xs text-slate-300 leading-snug">${escapeHtml(item.keyThreat)}</p>
+                      <div class="font-mono-hud text-[10px] font-bold text-[var(--t-accent-light)] uppercase">${escapeHtml(mainThreatLabel)}</div>
+                      <p class="text-xs text-slate-300 leading-snug">${escapeHtml(threatText)}</p>
                     </div>
                     <div class="rounded-md border border-white/10 bg-black/45 p-3 space-y-1">
-                      <div class="font-mono-hud text-[10px] font-bold text-[var(--t-accent-light)] uppercase">TIMELINE</div>
-                      <p class="text-xs text-slate-300 leading-snug">${escapeHtml(item.timelineImpact)}</p>
+                      <div class="font-mono-hud text-[10px] font-bold text-[var(--t-accent-light)] uppercase">${escapeHtml(timelineLabel)}</div>
+                      <p class="text-xs text-slate-300 leading-snug">${escapeHtml(timelineText)}</p>
                     </div>
                   </div>
                 </div>
 
                 <div class="border-t border-white/10 pt-3.5 flex flex-wrap items-center justify-between gap-2.5 font-mono-hud text-xs">
-                  <a href="${escapeHtml(item.justWatch)}" target="_blank" rel="noopener noreferrer" class="hud-btn-primary rounded px-4 py-2 font-bold uppercase">
-                    WATCH FULL FILM ↗
-                  </a>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <button id="btn-lore-listen" type="button" class="voice-btn hud-btn-steel rounded px-4 py-2 font-bold uppercase flex items-center gap-1.5 border-emerald-400/55 hover:border-emerald-400">
+                      <span data-voice-icon aria-hidden="true">🔊</span>
+                      <span data-voice-label class="text-emerald-300">${escapeHtml(I18nEngine.t('voice_listen'))}</span>
+                    </button>
+                    <a href="${escapeHtml(item.justWatch)}" target="_blank" rel="noopener noreferrer" class="hud-btn-primary rounded px-4 py-2 font-bold uppercase">
+                      ${escapeHtml(I18nEngine.t('lore_watch_film'))}
+                    </a>
+                  </div>
 
                   <div class="flex items-center gap-2">
                     <button id="btn-lore-prev" type="button" class="rounded border border-white/15 bg-black/50 px-3 py-2 text-slate-200 hover:border-[var(--t-red)] hover:text-white transition" title="${escapeHtml(prevItem.title)}">
@@ -3650,6 +4480,14 @@
               </div>
             </div>
           `;
+
+          const listenBtn = $('btn-lore-listen');
+          if (listenBtn) {
+            listenBtn.addEventListener('click', () => {
+              const speechScript = `${item.title}, ${item.year}. ${summaryText} ${mainThreatLabel}: ${threatText} ${timelineLabel}: ${timelineText}`;
+              VoiceReaderEngine.toggle(`lore_${item.id}`, speechScript, I18nEngine.getSpeechLang(), listenBtn);
+            });
+          }
 
           const prevBtn = $('btn-lore-prev');
           const nextBtn = $('btn-lore-next');
@@ -3697,7 +4535,7 @@
           if (skyEl) skyEl.textContent = Math.round(skynetPop).toLocaleString('en-US');
           if (barEl) barEl.style.width = `${pct.toFixed(1)}%`;
           if (metaEl) {
-            metaEl.innerHTML = `<span>SURVIVORS: <strong class="text-white">${pct.toFixed(1)}%</strong></span><span class="text-[var(--t-accent-soft)]">WIPED OUT: <strong>${this.formatBillions(lost)} (${lostPct.toFixed(1)}%)</strong></span>`;
+            metaEl.innerHTML = `<span>${escapeHtml(I18nEngine.t('scan_survivors'))}: <strong class="text-white">${pct.toFixed(1)}%</strong></span><span class="text-[var(--t-accent-soft)]">${escapeHtml(I18nEngine.t('scan_wiped_out'))}: <strong>${this.formatBillions(lost)} (${lostPct.toFixed(1)}%)</strong></span>`;
           }
           if (statusEl && statusText) statusEl.textContent = statusText;
           if (deltaEl && deltaText) deltaEl.textContent = deltaText;
@@ -3717,7 +4555,7 @@
           const card = $('card-pop-skynet');
           if (btn) {
             btn.disabled = true;
-            btn.textContent = '☢ IMPACT IN PROGRESS...';
+            btn.textContent = I18nEngine.t('scan_impact_btn');
           }
           if (card) card.classList.add('ring-2', 'ring-[var(--t-red)]');
 
@@ -3756,9 +4594,9 @@
               if (card) card.classList.remove('ring-2', 'ring-[var(--t-red)]');
               if (btn) {
                 btn.disabled = false;
-                btn.textContent = '☢ REPLAY JUDGMENT DAY';
+                btn.textContent = I18nEngine.t('scan_replay_btn');
               }
-              this.render(this.getCurrentPop(), this.getPostSkynetPop(this.getCurrentPop()), 'POST-JUDGMENT DAY • FUTURE WAR', '-14 / SEC • HK PATROLS');
+              this.render(this.getCurrentPop(), this.getPostSkynetPop(this.getCurrentPop()), I18nEngine.t('scan_future_war'), '-14 / SEC • HK PATROLS');
             }
           };
 
@@ -3771,7 +4609,7 @@
           this.skynetLosses += loss;
           const cur = this.getCurrentPop();
           const sky = this.getPostSkynetPop(cur);
-          this.render(cur, sky, 'POST-JUDGMENT DAY • FUTURE WAR', `-${loss} / SEC • HK PATROLS`);
+          this.render(cur, sky, I18nEngine.t('scan_future_war'), `-${loss} / SEC • HK PATROLS`);
         },
 
         init() {
@@ -3779,7 +4617,7 @@
           if (btn) btn.addEventListener('click', () => this.triggerJudgmentDay());
 
           const cur = this.getCurrentPop();
-          this.render(cur, this.getPostSkynetPop(cur), 'POST-JUDGMENT DAY • FUTURE WAR', '-14 / SEC • HK PATROLS');
+          this.render(cur, this.getPostSkynetPop(cur), I18nEngine.t('scan_future_war'), '-14 / SEC • HK PATROLS');
 
           clearInterval(this.tickTimer);
           this.tickTimer = setInterval(() => this.tick(), 1000);
@@ -4264,11 +5102,14 @@
         }
       };
 
-      // Pause background cinema reel when tab/TV app is hidden to save GPU/RAM
+      // Pause background cinema reel & stop voice when tab/TV app is hidden to save GPU/RAM
       document.addEventListener('visibilitychange', () => {
-        if (document.hidden && ReelEngine.playing) {
-          ReelEngine.pause();
-          ReelEngine._pausedByHide = true;
+        if (document.hidden) {
+          VoiceReaderEngine.stop();
+          if (ReelEngine.playing) {
+            ReelEngine.pause();
+            ReelEngine._pausedByHide = true;
+          }
         } else if (!document.hidden && ReelEngine._pausedByHide) {
           ReelEngine._pausedByHide = false;
           ReelEngine.play();
@@ -4277,10 +5118,13 @@
 
       // Boot sequence
       ThemeEngine.init();
+      I18nEngine.init();
+      VoiceReaderEngine.init();
       applyChannelConfig();
       if ($('nav-yt-logo')) $('nav-yt-logo').href = (config.links && config.links.youtube) || 'https://www.youtube.com/@Echoes_of_Skynet';
       renderLeaderboard();
       ReelEngine.init();
+      ReelEngine.syncLabels();
       PopulationSimEngine.init();
       TerminatorMoviesEngine.init();
       LoreExplainedEngine.init();
