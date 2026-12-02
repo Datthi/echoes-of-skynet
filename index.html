@@ -1949,52 +1949,57 @@
           return preferred || pool[0];
         },
 
-        setBtnState(btn, speaking) {
+        audio: null,
+
+        setBtnState(btn, state) {
           if (!btn) return;
-          btn.classList.toggle('is-speaking', speaking);
+          const isActive = state === 'playing' || state === 'loading';
+          btn.classList.toggle('is-speaking', isActive);
           const icon = btn.querySelector('[data-voice-icon]');
           const label = btn.querySelector('[data-voice-label]');
-          if (icon) icon.textContent = speaking ? '⏹' : '🔊';
-          if (label) label.textContent = speaking ? I18nEngine.t('voice_stop') : I18nEngine.t('voice_listen');
+          if (icon) icon.textContent = state === 'loading' ? '⏳' : (state === 'playing' ? '⏹' : '🔊');
+          if (label) label.textContent = isActive ? I18nEngine.t('voice_stop') : I18nEngine.t('voice_listen');
         },
 
         syncButtonLabels() {
           document.querySelectorAll('.voice-btn').forEach((btn) => {
             const isSpeaking = btn === this.activeBtn && Boolean(this.activeKey);
-            this.setBtnState(btn, isSpeaking);
+            this.setBtnState(btn, isSpeaking ? 'playing' : 'idle');
           });
         },
 
         stop() {
           clearTimeout(this.speakTimer);
+          if (this.audio) {
+            try {
+              this.audio.onplaying = null;
+              this.audio.onended = null;
+              this.audio.onerror = null;
+              this.audio.pause();
+              this.audio.removeAttribute('src');
+              this.audio.load();
+            } catch {}
+            this.audio = null;
+          }
           if (this.isSupported()) {
             try { window.speechSynthesis.cancel(); } catch {}
           }
           if (this.activeBtn) {
-            this.setBtnState(this.activeBtn, false);
+            this.setBtnState(this.activeBtn, 'idle');
           }
           this.activeKey = '';
           this.activeBtn = null;
         },
 
-        toggle(key, text, langCode, btn) {
+        speakFallback(key, text, langCode, btn) {
           if (!this.isSupported()) {
+            this.stop();
             showToast(I18nEngine.t('voice_unsupported'));
             return;
           }
-          if (this.activeKey === key && this.activeBtn === btn) {
-            this.stop();
-            return;
-          }
-          this.stop();
           const cleanText = String(text || '').replace(/\s+/g, ' ').trim();
-          if (!cleanText) return;
-
-          this.activeKey = key;
-          this.activeBtn = btn;
-          this.setBtnState(btn, true);
-
-          // Short delay after cancel() avoids Chrome/WebKit swallowing speech
+          if (!cleanText) { this.stop(); return; }
+          this.setBtnState(btn, 'playing');
           this.speakTimer = setTimeout(() => {
             if (this.activeKey !== key) return;
             try {
@@ -2005,27 +2010,60 @@
               utter.volume = 1.0;
               const voice = this.pickVoice(utter.lang);
               if (voice) utter.voice = voice;
-
-              utter.onend = () => {
-                if (this.activeKey === key) {
-                  this.setBtnState(this.activeBtn, false);
-                  this.activeKey = '';
-                  this.activeBtn = null;
-                }
-              };
-              utter.onerror = () => {
-                if (this.activeKey === key) {
-                  this.setBtnState(this.activeBtn, false);
-                  this.activeKey = '';
-                  this.activeBtn = null;
-                }
-              };
+              utter.onend = () => { if (this.activeKey === key) this.stop(); };
+              utter.onerror = () => { if (this.activeKey === key) this.stop(); };
               window.speechSynthesis.speak(utter);
             } catch {
               this.stop();
               showToast(I18nEngine.t('voice_unsupported'));
             }
           }, 45);
+        },
+
+        toggle(key, text, langCode, btn, audioUrl = '') {
+          if (this.activeKey === key && this.activeBtn === btn) {
+            this.stop();
+            return;
+          }
+          this.stop();
+          this.activeKey = key;
+          this.activeBtn = btn;
+
+          if (audioUrl) {
+            this.setBtnState(btn, 'loading');
+            try {
+              const audio = new Audio(audioUrl);
+              audio.preload = 'auto';
+              audio.volume = 1.0;
+              this.audio = audio;
+
+              audio.onplaying = () => {
+                if (this.activeKey === key) this.setBtnState(btn, 'playing');
+              };
+              audio.onended = () => {
+                if (this.activeKey === key) this.stop();
+              };
+              audio.onerror = () => {
+                if (this.activeKey !== key) return;
+                this.audio = null;
+                this.speakFallback(key, text, langCode, btn);
+              };
+
+              const playPromise = audio.play();
+              if (playPromise && typeof playPromise.catch === 'function') {
+                playPromise.catch(() => {
+                  if (this.activeKey !== key) return;
+                  this.audio = null;
+                  this.speakFallback(key, text, langCode, btn);
+                });
+              }
+              return;
+            } catch {
+              this.audio = null;
+            }
+          }
+
+          this.speakFallback(key, text, langCode, btn);
         },
 
         init() {
@@ -3858,17 +3896,8 @@
         $('btn-quiz-listen').addEventListener('click', () => {
           const q = quizState.questions && quizState.questions[quizState.index];
           if (!q) return;
-          const parts = [q.question];
-          if (!q.typeMode && Array.isArray(q.options)) {
-            const letters = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
-            const btns = Array.from($('q-options-grid').querySelectorAll('.answer-option'));
-            q.options.forEach((opt, idx) => {
-              const b = btns.find((el) => Number(el.dataset.idx) === idx);
-              if (b && b.classList.contains('is-eliminated')) return;
-              parts.push(`Option ${letters[idx] || idx + 1}: ${opt}`);
-            });
-          }
-          VoiceReaderEngine.toggle('quiz', parts.join('. '), 'en-US', $('btn-quiz-listen'));
+          const audioUrl = q.id ? `./assets/audio/quiz/${encodeURIComponent(q.id)}.mp3` : '';
+          VoiceReaderEngine.toggle(`quiz_${q.id || quizState.index}`, q.question, 'en-US', $('btn-quiz-listen'), audioUrl);
         });
       }
 
@@ -4496,8 +4525,10 @@
           const listenBtn = $('btn-lore-listen');
           if (listenBtn) {
             listenBtn.addEventListener('click', () => {
+              const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
+              const audioUrl = `./assets/audio/lore_${encodeURIComponent(item.id)}_${lang}.mp3`;
               const speechScript = `${item.title}, ${item.year}. ${summaryText} ${mainThreatLabel}: ${threatText} ${timelineLabel}: ${timelineText}`;
-              VoiceReaderEngine.toggle(`lore_${item.id}`, speechScript, I18nEngine.getSpeechLang(), listenBtn);
+              VoiceReaderEngine.toggle(`lore_${item.id}_${lang}`, speechScript, I18nEngine.getSpeechLang(), listenBtn, audioUrl);
             });
           }
 
