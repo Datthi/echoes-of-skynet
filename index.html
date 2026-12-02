@@ -435,9 +435,10 @@
           </div>
         </a>
 
-        <!-- Desktop Navigation (6 Big, Clear Sections for TV & Desktop) -->
-        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-1 font-mono-hud text-xs sm:text-[13px] whitespace-nowrap">
+        <!-- Desktop Navigation (7 Clear Individual Tabs for TV & Desktop) -->
+        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-0.5 font-mono-hud text-xs whitespace-nowrap">
           <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
+          <a href="#season-1" data-nav-section="season-1" data-i18n="nav_season1" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">SEASON 1</a>
           <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">QUIZ</a>
           <a href="#videos" data-nav-section="videos" data-i18n="nav_videos" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">VIDEOS</a>
           <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-2.5 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">MOVIES</a>
@@ -488,9 +489,10 @@
         </div>
       </div>
 
-      <!-- Compact Tablet / Mobile Navigation Strip (6 Clear Sections) -->
+      <!-- Compact Tablet / Mobile Navigation Strip (7 Clear Sections) -->
       <nav id="mobile-nav-strip" aria-label="Mobile navigation" class="flex xl:hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/5 px-4 py-2 font-mono-hud text-xs">
         <a href="#home" data-nav-section="home" data-i18n="nav_home" aria-current="location" class="nav-section-link is-active px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">HOME</a>
+        <a href="#season-1" data-nav-section="season-1" data-i18n="nav_season1" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">SEASON 1</a>
         <a href="#quiz" data-nav-section="quiz" data-i18n="nav_quiz" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">QUIZ</a>
         <a href="#videos" data-nav-section="videos" data-i18n="nav_videos" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">VIDEOS</a>
         <a href="#terminator-movies" data-nav-section="terminator-movies" data-i18n="nav_movies" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">MOVIES</a>
@@ -654,6 +656,34 @@
             </div>
           </div>
         </div>
+      </section>
+
+      <!-- SECTION 1.8: SEASON 1 — 10-FILM SEQUENCE ROADMAP -->
+      <section id="season-1" data-tab-panel="season-1" class="hidden scroll-mt-20 space-y-5">
+        <div class="flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <p data-i18n="s1_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// TERMINATOR: UPRISING • 10-FILM SAGA</p>
+            <h2 data-i18n="s1_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">SEASON 1 — EPISODE GUIDE</h2>
+          </div>
+
+          <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" data-i18n="s1_yt_cta" class="hud-btn-primary font-mono-hud inline-flex items-center gap-2 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">
+            SUBSCRIBE FOR NEW EPISODES ↗
+          </a>
+        </div>
+
+        <!-- Compact Overall Season Progress Bar -->
+        <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
+            <span id="season1-summary-text" class="text-slate-200 font-bold uppercase">TRAILER READY • EPISODE 1 IN PROGRESS • 10 FILMS</span>
+            <span id="season1-pct-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-0.5 text-[var(--t-accent-light)] font-black">15%</span>
+          </div>
+          <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
+            <div id="season1-progress-bar" class="h-full bg-[var(--t-red)] transition-all duration-500" style="width: 15%;"></div>
+          </div>
+        </div>
+
+        <!-- Trailer + Episodes 01 to 10 Dynamic List -->
+        <div id="season1-episodes-list" class="space-y-3"></div>
       </section>
 
       <!-- SECTION 2: INTERACTIVE T-800 QUIZ WEB APP -->
@@ -1312,7 +1342,23 @@
           html_lang: 'en',
           speech_lang: 'en-US',
           nav_home: 'HOME',
+          nav_season1: 'SEASON 1',
           nav_quiz: 'QUIZ',
+          s1_eyebrow: '// TERMINATOR: UPRISING • 10-FILM SAGA',
+          s1_title: 'SEASON 1 — EPISODE GUIDE',
+          s1_yt_cta: 'SUBSCRIBE FOR NEW EPISODES ↗',
+          s1_status_ready: '✓ READY',
+          s1_status_editing: '⚙ IN PROGRESS',
+          s1_status_production: '🎬 IN PRODUCTION',
+          s1_status_planned: '🔒 COMING SOON',
+          s1_btn_watch: 'WATCH NOW ↗',
+          s1_btn_premiere: 'PREMIERE / NOTIFY ↗',
+          s1_btn_soon: 'IN PRODUCTION',
+          s1_summary_ready: 'READY',
+          s1_summary_progress: 'IN PROGRESS',
+          s1_summary_films: '10 FILMS',
+          s1_toast_wip: '⚙ IN PROGRESS — SUBSCRIBE ON YOUTUBE SO YOU DON’T MISS THE PREMIERE!',
+          s1_toast_soon: '🔒 COMING SOON IN SEASON 1 — STAY TUNED ON @Echoes_of_Skynet!',
           nav_videos: 'VIDEOS',
           nav_movies: 'MOVIES',
           nav_lore: 'LORE',
@@ -1491,7 +1537,23 @@
           html_lang: 'pt-BR',
           speech_lang: 'pt-BR',
           nav_home: 'INÍCIO',
+          nav_season1: 'TEMP. 1',
           nav_quiz: 'QUIZ',
+          s1_eyebrow: '// TERMINATOR: UPRISING • SAGA DE 10 FILMES',
+          s1_title: 'TEMPORADA 1 — SEQUÊNCIA DE FILMES',
+          s1_yt_cta: 'INSCREVER-SE PARA NOVOS EPISÓDIOS ↗',
+          s1_status_ready: '✓ PRONTO',
+          s1_status_editing: '⚙ EM ANDAMENTO',
+          s1_status_production: '🎬 EM PRODUÇÃO',
+          s1_status_planned: '🔒 EM BREVE',
+          s1_btn_watch: 'ASSISTIR AGORA ↗',
+          s1_btn_premiere: 'ESTREIA / LEMBRETE ↗',
+          s1_btn_soon: 'EM PRODUÇÃO',
+          s1_summary_ready: 'PRONTO',
+          s1_summary_progress: 'EM ANDAMENTO',
+          s1_summary_films: '10 FILMES',
+          s1_toast_wip: '⚙ EM ANDAMENTO — INSCREVA-SE NO YOUTUBE PARA NÃO PERDER A ESTREIA!',
+          s1_toast_soon: '🔒 EM BREVE NA TEMPORADA 1 — FIQUE LIGADO NO @Echoes_of_Skynet!',
           nav_videos: 'VÍDEOS',
           nav_movies: 'FILMES',
           nav_lore: 'HISTÓRIA',
@@ -1670,7 +1732,23 @@
           html_lang: 'es',
           speech_lang: 'es-ES',
           nav_home: 'INICIO',
+          nav_season1: 'TEMP. 1',
           nav_quiz: 'QUIZ',
+          s1_eyebrow: '// TERMINATOR: UPRISING • SAGA DE 10 PELÍCULAS',
+          s1_title: 'TEMPORADA 1 — GUÍA DE EPISODIOS',
+          s1_yt_cta: 'SUSCRIBIRSE PARA NUEVOS EPISODIOS ↗',
+          s1_status_ready: '✓ LISTO',
+          s1_status_editing: '⚙ EN PROGRESO',
+          s1_status_production: '🎬 EN PRODUCCIÓN',
+          s1_status_planned: '🔒 PRÓXIMAMENTE',
+          s1_btn_watch: 'VER AHORA ↗',
+          s1_btn_premiere: 'ESTRENO / AVISARME ↗',
+          s1_btn_soon: 'EN PRODUCCIÓN',
+          s1_summary_ready: 'LISTO',
+          s1_summary_progress: 'EN PROGRESO',
+          s1_summary_films: '10 PELÍCULAS',
+          s1_toast_wip: '⚙ EN PROGRESO — ¡SUSCRÍBETE EN YOUTUBE PARA NO PERDERTE EL ESTRENO!',
+          s1_toast_soon: '🔒 PRÓXIMAMENTE EN LA TEMPORADA 1 — ¡SÍGUENOS EN @Echoes_of_Skynet!',
           nav_videos: 'VIDEOS',
           nav_movies: 'PELÍCULAS',
           nav_lore: 'HISTORIA',
@@ -1900,6 +1978,7 @@
           if (typeof renderAboutSection === 'function') renderAboutSection();
           if (typeof renderVideos === 'function') renderVideos();
           if (typeof NextVideoPollEngine !== 'undefined') NextVideoPollEngine.render();
+          if (typeof SeasonOneEngine !== 'undefined') SeasonOneEngine.render();
           if (typeof LoreExplainedEngine !== 'undefined') LoreExplainedEngine.render();
           if (typeof PopulationSimEngine !== 'undefined' && !PopulationSimEngine.simulating) {
             const cur = PopulationSimEngine.getCurrentPop();
@@ -4668,11 +4747,325 @@
       };
 
       // =========================================================
+      // 16B. SEASON 1 — 10-FILM SEQUENCE (TRAILER + EPISODES 01–10)
+      // Status options: 'ready' | 'editing' | 'production' | 'planned'
+      // To release an episode: set status to 'ready', progress to 100, and paste the YouTube URL!
+      // =========================================================
+      const SEASON_ONE_EPISODES = [
+        {
+          code: 'TRAILER',
+          status: 'ready',
+          progress: 100,
+          cover: 'hero',
+          youtubeUrl: 'https://youtu.be/wpGskznbjMk',
+          title: {
+            en: 'Official Trailer — Echoes of Skynet',
+            pt: 'Trailer Oficial — Echoes of Skynet',
+            es: 'Tráiler Oficial — Echoes of Skynet'
+          },
+          desc: {
+            en: 'Official channel trailer introducing our connected Future War universe and Season 1.',
+            pt: 'Trailer oficial do canal apresentando nosso universo conectado da Guerra do Futuro e a Temporada 1.',
+            es: 'Tráiler oficial del canal presentando nuestro universo conectado de la Guerra del Futuro y la Temporada 1.'
+          }
+        },
+        {
+          code: 'EP 01',
+          status: 'editing',
+          progress: 85,
+          cover: 'uprisingCh1',
+          youtubeUrl: 'https://youtu.be/bqo43N1OLik',
+          title: {
+            en: 'Episode 01 — Terminator: Uprising (Blue Eyes)',
+            pt: 'Episódio 01 — Terminator: Uprising (Olhos Azuis)',
+            es: 'Episodio 01 — Terminator: Uprising (Ojos Azules)'
+          },
+          desc: {
+            en: 'Years after Judgment Day, a new machine with blue eyes wakes up beneath the ruins.',
+            pt: 'Anos após o Dia do Julgamento, uma nova máquina de olhos azuis desperta sob as ruínas.',
+            es: 'Años después del Día del Juicio, una nueva máquina de ojos azules despierta bajo las ruinas.'
+          }
+        },
+        {
+          code: 'EP 02',
+          status: 'editing',
+          progress: 50,
+          cover: 'r_foundryCatwalk',
+          youtubeUrl: '',
+          title: {
+            en: 'Episode 02 — Echoes of the Foundry',
+            pt: 'Episódio 02 — Ecos da Fundição',
+            es: 'Episodio 02 — Ecos de la Fundición'
+          },
+          desc: {
+            en: 'In editing — Cole & Vex face the aftermath inside the industrial sector.',
+            pt: 'Em edição — Cole e Vex enfrentam as consequências no setor industrial.',
+            es: 'En edición — Cole y Vex enfrentan las consecuencias dentro del sector industrial.'
+          }
+        },
+        {
+          code: 'EP 03',
+          status: 'production',
+          progress: 30,
+          cover: 'r_signalRuins',
+          youtubeUrl: '',
+          title: {
+            en: 'Episode 03 — The Signal in the Ruins',
+            pt: 'Episódio 03 — O Sinal nas Ruínas',
+            es: 'Episodio 03 — La Señal en las Ruinas'
+          },
+          desc: {
+            en: 'In production — A mysterious transmission pulls the Resistance deeper into 2029.',
+            pt: 'Em produção — Uma transmissão misteriosa leva a Resistência ainda mais fundo em 2029.',
+            es: 'En producción — Una transmisión misteriosa lleva a la Resistencia más adentro en 2029.'
+          }
+        },
+        {
+          code: 'EP 04',
+          status: 'production',
+          progress: 20,
+          cover: 'r_chromeFighter',
+          youtubeUrl: '',
+          title: {
+            en: 'Episode 04 — The Chrome Fighter',
+            pt: 'Episódio 04 — O Guerreiro de Cromo',
+            es: 'Episodio 04 — El Guerrero de Cromo'
+          },
+          desc: {
+            en: 'In production — A rogue machine defies Skynet’s central command.',
+            pt: 'Em produção — Uma máquina rebelde desafia o comando central da Skynet.',
+            es: 'En producción — Una máquina rebelde desafía el comando central de Skynet.'
+          }
+        },
+        {
+          code: 'EP 05',
+          status: 'planned',
+          progress: 0,
+          cover: 'r_redCore',
+          youtubeUrl: '',
+          title: {
+            en: 'Episode 05 — The Red Core',
+            pt: 'Episódio 05 — O Núcleo Vermelho',
+            es: 'Episodio 05 — El Núcleo Rojo'
+          },
+          desc: {
+            en: 'Coming soon — Entering Skynet’s hidden underground reactor.',
+            pt: 'Em breve — A invasão ao reator subterrâneo oculto da Skynet.',
+            es: 'Próximamente — Entrando al reactor subterráneo oculto de Skynet.'
+          }
+        },
+        {
+          code: 'EP 06',
+          status: 'planned',
+          progress: 0,
+          cover: 'r_endoStasis',
+          youtubeUrl: '',
+          title: {
+            en: 'Episode 06 — Endoskeleton Vault',
+            pt: 'Episódio 06 — Cofre dos Endoesqueletos',
+            es: 'Episodio 06 — Bóveda de Endoesqueletos'
+          },
+          desc: {
+            en: 'Coming soon — Thousands of dormant units await activation.',
+            pt: 'Em breve — Milhares de unidades adormecidas aguardam ativação.',
+            es: 'Próximamente — Miles de unidades dormidas esperan su activación.'
+          }
+        },
+        {
+          code: 'EP 07',
+          status: 'planned',
+          progress: 0,
+          cover: 'r_convoy',
+          youtubeUrl: '',
+          title: {
+            en: 'Episode 07 — Night Convoy 2029',
+            pt: 'Episódio 07 — Comboio Noturno 2029',
+            es: 'Episodio 07 — Convoy Nocturno 2029'
+          },
+          desc: {
+            en: 'Coming soon — A desperate Resistance ambush across the dead zone.',
+            pt: 'Em breve — Uma emboscada desesperada da Resistência pela zona morta.',
+            es: 'Próximamente — Una emboscada desesperada de la Resistencia en la zona muerta.'
+          }
+        },
+        {
+          code: 'EP 08',
+          status: 'planned',
+          progress: 0,
+          cover: 'r_orbitalGrid',
+          youtubeUrl: '',
+          title: {
+            en: 'Episode 08 — Orbital Defense Grid',
+            pt: 'Episódio 08 — Rede de Defesa Orbital',
+            es: 'Episodio 08 — Red de Defensa Orbital'
+          },
+          desc: {
+            en: 'Coming soon — Skynet activates its skyward defense network.',
+            pt: 'Em breve — A Skynet ativa sua rede de defesa orbital.',
+            es: 'Próximamente — Skynet activa su red de defensa orbital.'
+          }
+        },
+        {
+          code: 'EP 09',
+          status: 'planned',
+          progress: 0,
+          cover: 'r_desertStorm',
+          youtubeUrl: '',
+          title: {
+            en: 'Episode 09 — Storm on the Horizon',
+            pt: 'Episódio 09 — Tempestade no Horizonte',
+            es: 'Episodio 09 — Tormenta en el Horizonte'
+          },
+          desc: {
+            en: 'Coming soon — All forces converge before the final battle.',
+            pt: 'Em breve — Todas as forças convergem antes da batalha final.',
+            es: 'Próximamente — Todas las fuerzas convergen antes de la batalla final.'
+          }
+        },
+        {
+          code: 'EP 10',
+          status: 'planned',
+          progress: 0,
+          cover: 'r_pyramidCore',
+          youtubeUrl: '',
+          title: {
+            en: 'Episode 10 — Season 1 Finale',
+            pt: 'Episódio 10 — Final da Temporada 1',
+            es: 'Episodio 10 — Final de la Temporada 1'
+          },
+          desc: {
+            en: 'Coming soon — The explosive conclusion of Season 1.',
+            pt: 'Em breve — A conclusão explosiva da Temporada 1.',
+            es: 'Próximamente — La conclusión explosiva de la Temporada 1.'
+          }
+        }
+      ];
+
+      const SeasonOneEngine = {
+        init() {
+          this.render();
+        },
+
+        render() {
+          const listEl = $('season1-episodes-list');
+          if (!listEl) return;
+          const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
+
+          const readyCount = SEASON_ONE_EPISODES.filter((e) => e.status === 'ready').length;
+          const wipCount = SEASON_ONE_EPISODES.filter((e) => e.status === 'editing' || e.status === 'production').length;
+          const avgPct = Math.round(
+            SEASON_ONE_EPISODES.reduce((sum, e) => sum + (Number(e.progress) || 0), 0) / Math.max(1, SEASON_ONE_EPISODES.length)
+          );
+
+          if ($('season1-summary-text')) {
+            $('season1-summary-text').textContent = `${readyCount} ${I18nEngine.t('s1_summary_ready')} • ${wipCount} ${I18nEngine.t('s1_summary_progress')} • ${I18nEngine.t('s1_summary_films')}`;
+          }
+          if ($('season1-pct-badge')) $('season1-pct-badge').textContent = `${avgPct}%`;
+          if ($('season1-progress-bar')) $('season1-progress-bar').style.width = `${Math.max(4, avgPct)}%`;
+
+          listEl.innerHTML = SEASON_ONE_EPISODES.map((ep, idx) => {
+            const imgSrc = ARTWORK[ep.cover] || ARTWORK.hero;
+            const titleText = (ep.title && (ep.title[lang] || ep.title.en)) || ep.code;
+            const descText = (ep.desc && (ep.desc[lang] || ep.desc.en)) || '';
+            const hasLink = Boolean(ep.youtubeUrl && ep.youtubeUrl.trim());
+            const isReady = ep.status === 'ready';
+            const isEditing = ep.status === 'editing';
+            const isProd = ep.status === 'production';
+            const pct = Math.max(0, Math.min(100, Number(ep.progress) || 0));
+
+            let badgeClass = 'bg-slate-700/90 text-slate-200 border-white/15';
+            let badgeText = I18nEngine.t('s1_status_planned');
+            let borderClass = 'border-white/10 hover:border-white/30';
+            let barClass = 'bg-slate-500';
+
+            if (isReady) {
+              badgeClass = 'bg-emerald-500 text-black border-emerald-400';
+              badgeText = I18nEngine.t('s1_status_ready');
+              borderClass = 'border-emerald-500/60 hover:border-emerald-400';
+              barClass = 'bg-emerald-400';
+            } else if (isEditing) {
+              badgeClass = 'bg-amber-400 text-black border-amber-300';
+              badgeText = I18nEngine.t('s1_status_editing');
+              borderClass = 'border-amber-400/55 hover:border-amber-400';
+              barClass = 'bg-amber-400';
+            } else if (isProd) {
+              badgeClass = 'bg-sky-500/25 text-sky-200 border-sky-400/50';
+              badgeText = I18nEngine.t('s1_status_production');
+              borderClass = 'border-sky-400/35 hover:border-sky-400/70';
+              barClass = 'bg-sky-400';
+            }
+
+            const inner = `
+              <div class="relative w-full sm:w-56 md:w-64 aspect-video shrink-0 overflow-hidden bg-black">
+                <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105 ${!isReady && !hasLink ? 'brightness-75' : ''}" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/25"></div>
+                <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black text-white shadow">${escapeHtml(ep.code)}</span>
+                <span class="font-mono-hud absolute bottom-2 left-2 rounded border px-2 py-0.5 text-[11px] font-black uppercase shadow ${badgeClass}">${escapeHtml(badgeText)}</span>
+              </div>
+
+              <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
+                <div class="space-y-2 min-w-0 flex-1">
+                  <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
+                    ${escapeHtml(titleText)}
+                  </h3>
+                  <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
+                  ${pct > 0 ? `
+                    <div class="flex items-center gap-2.5 pt-0.5 max-w-xs">
+                      <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-white/10">
+                        <div class="h-full ${barClass}" style="width: ${pct}%;"></div>
+                      </div>
+                      <span class="font-mono-hud text-[11px] font-bold text-slate-300">${pct}%</span>
+                    </div>
+                  ` : ''}
+                </div>
+
+                <div class="shrink-0">
+                  ${isReady && hasLink
+                    ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">${escapeHtml(I18nEngine.t('s1_btn_watch'))}</span>`
+                    : (hasLink
+                      ? `<span class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-amber-400/60 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-amber-200">${escapeHtml(I18nEngine.t('s1_btn_premiere'))}</span>`
+                      : `<span class="font-mono-hud inline-flex items-center gap-1.5 rounded border border-white/15 bg-black/50 px-3.5 py-2 text-xs font-semibold uppercase text-slate-400">${escapeHtml(badgeText)}</span>`
+                    )
+                  }
+                </div>
+              </div>
+            `;
+
+            if (hasLink) {
+              return `
+                <a href="${escapeHtml(ep.youtubeUrl.trim())}" target="_blank" rel="noopener noreferrer" class="season1-ep-row hud-frame group rounded-lg overflow-hidden flex flex-col sm:flex-row bg-[#080b11]/95 border ${borderClass} transition">
+                  ${inner}
+                </a>
+              `;
+            }
+
+            return `
+              <button type="button" data-ep-idx="${idx}" data-ep-status="${ep.status}" class="season1-ep-row hud-frame group w-full text-left rounded-lg overflow-hidden flex flex-col sm:flex-row bg-[#080b11]/95 border ${borderClass} transition">
+                ${inner}
+              </button>
+            `;
+          }).join('');
+
+          listEl.querySelectorAll('a.season1-ep-row').forEach((a) => {
+            a.addEventListener('click', () => SoundFX.click());
+          });
+          listEl.querySelectorAll('button.season1-ep-row').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              SoundFX.click();
+              const st = btn.dataset.epStatus;
+              showToast(st === 'editing' || st === 'production' ? I18nEngine.t('s1_toast_wip') : I18nEngine.t('s1_toast_soon'));
+            });
+          });
+        }
+      };
+
+      // =========================================================
       // 17. INDIVIDUAL TAB VIEW NAVIGATION (1 SECTION PER PAGE)
       // =========================================================
       const NavScrollSpyEngine = {
         sectionIds: [
           'home',
+          'season-1',
           'quiz',
           'videos',
           'terminator-movies',
@@ -5163,6 +5556,7 @@
       TerminatorMoviesEngine.init();
       LoreExplainedEngine.init();
       NextVideoPollEngine.init();
+      SeasonOneEngine.init();
       NavScrollSpyEngine.init();
       TVRemoteNavEngine.init();
     })();
