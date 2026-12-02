@@ -1050,18 +1050,19 @@
       </section>
 
       <!-- SECTION 4: TERMINATOR MOVIES (VISUAL WATCH SEQUENCE) -->
-      <section id="terminator-movies" data-tab-panel="terminator-movies" class="hidden scroll-mt-20 space-y-4">
+      <section id="terminator-movies" data-tab-panel="terminator-movies" class="hidden scroll-mt-20 space-y-5">
         <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
+          <div class="space-y-1">
             <p data-i18n="movies_eyebrow" class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// WATCH ORDER &amp; STREAMING</p>
             <h2 data-i18n="movies_title" class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">TERMINATOR MOVIES</h2>
+            <p data-i18n="movies_subtitle" class="text-sm text-slate-300">Official movie &amp; series watch order — click any poster to check streaming in your country.</p>
           </div>
-          <a href="https://www.justwatch.com/us/search?q=terminator" target="_blank" rel="noopener noreferrer" data-i18n="movies_streaming_link" class="font-mono-hud text-xs text-[var(--t-accent-soft)] hover:text-white font-semibold uppercase">
+          <a href="https://www.justwatch.com/us/search?q=terminator" target="_blank" rel="noopener noreferrer" data-i18n="movies_streaming_link" class="font-mono-hud inline-flex items-center gap-1.5 rounded-md border border-sky-400/50 bg-sky-500/15 px-3.5 py-2 text-xs font-bold text-sky-100 hover:bg-sky-500/25 hover:text-white uppercase tracking-wider transition">
             STREAMING BY COUNTRY ↗
           </a>
         </div>
 
-        <div id="terminator-movies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        <div id="terminator-movies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5"></div>
       </section>
 
       <!-- SECTION 5: LORE EXPLAINED (VISUAL QUICK RECAPS) -->
@@ -1538,7 +1539,10 @@
           poll_opt_behind_the_scenes_sub: 'VFX, sound design & filmmaking secrets.',
           movies_eyebrow: '// WATCH ORDER & STREAMING',
           movies_title: 'TERMINATOR MOVIES',
+          movies_subtitle: 'Official movie & series watch order — click any poster to check streaming in your country.',
           movies_streaming_link: 'STREAMING BY COUNTRY ↗',
+          movies_where_to_watch: 'WHERE TO WATCH',
+          movies_check_country: 'CHECK STREAMING ↗',
           lore_eyebrow: '// TIMELINE ARCHIVE',
           lore_title: 'LORE EXPLAINED',
           lore_spoilers_badge: '⚠ SPOILERS • QUICK RECAP',
@@ -1746,7 +1750,10 @@
           poll_opt_behind_the_scenes_sub: 'Efeitos visuais, som e segredos da produção.',
           movies_eyebrow: '// ORDEM E ONDE ASSISTIR',
           movies_title: 'FILMES DO EXTERMINADOR',
+          movies_subtitle: 'Ordem oficial dos filmes e séries — clique em qualquer capa para ver em qual streaming está disponível no seu país.',
           movies_streaming_link: 'STREAMING POR PAÍS ↗',
+          movies_where_to_watch: 'ONDE ASSISTIR',
+          movies_check_country: 'VER STREAMINGS ↗',
           lore_eyebrow: '// ARQUIVO DA LINHA DO TEMPO',
           lore_title: 'HISTÓRIA EXPLICADA',
           lore_spoilers_badge: '⚠ SPOILERS • RESUMO RÁPIDO',
@@ -1954,7 +1961,10 @@
           poll_opt_behind_the_scenes_sub: 'Efectos visuales, sonido y secretos de producción.',
           movies_eyebrow: '// ORDEN Y DÓNDE VER',
           movies_title: 'PELÍCULAS DE TERMINATOR',
+          movies_subtitle: 'Orden oficial de películas y series — haz clic en cualquier portada para ver en qué plataforma está disponible en tu país.',
           movies_streaming_link: 'STREAMING POR PAÍS ↗',
+          movies_where_to_watch: 'DÓNDE VER',
+          movies_check_country: 'VER STREAMINGS ↗',
           lore_eyebrow: '// ARCHIVO DE LÍNEA TEMPORAL',
           lore_title: 'HISTORIA EXPLICADA',
           lore_spoilers_badge: '⚠ SPOILERS • RESUMEN RÁPIDO',
@@ -2077,6 +2087,7 @@
           if (typeof renderVideos === 'function') renderVideos();
           if (typeof SeasonOneEngine !== 'undefined') SeasonOneEngine.render();
           if (typeof BehindTheScenesEngine !== 'undefined') BehindTheScenesEngine.render();
+          if (typeof TerminatorMoviesEngine !== 'undefined') TerminatorMoviesEngine.render();
           if (typeof LoreExplainedEngine !== 'undefined') LoreExplainedEngine.render();
           if (typeof PopulationSimEngine !== 'undefined' && !PopulationSimEngine.simulating) {
             const cur = PopulationSimEngine.getCurrentPop();
@@ -4364,10 +4375,10 @@
           paths: ['release', 'cameron', 'futurewar'],
           synopsis: 'A relentless T-800 cyborg assassin is sent back from 2029 to eliminate Sarah Connor before her unborn son can lead the Human Resistance.',
           platforms: [
-            { name: 'Prime Video', style: 'border-sky-400/45 bg-sky-500/15 text-sky-200' },
-            { name: 'MGM+', style: 'border-amber-400/45 bg-amber-500/15 text-amber-200' },
-            { name: 'Apple TV', style: 'border-white/20 bg-white/10 text-slate-200' },
-            { name: 'YouTube Movies', style: 'border-red-500/45 bg-red-500/15 text-red-200' }
+            { name: 'Prime Video', style: 'border-sky-400/80 bg-sky-500/30 text-white', dot: 'bg-sky-300' },
+            { name: 'MGM+', style: 'border-amber-400/80 bg-amber-500/30 text-amber-50', dot: 'bg-amber-300' },
+            { name: 'Apple TV', style: 'border-slate-300/60 bg-white/20 text-white', dot: 'bg-white' },
+            { name: 'YouTube Movies', style: 'border-red-400/75 bg-red-500/25 text-red-50', dot: 'bg-red-400' }
           ],
           justWatch: 'https://www.justwatch.com/us/movie/the-terminator'
         },
@@ -4383,11 +4394,11 @@
           paths: ['release', 'cameron', 'futurewar'],
           synopsis: 'A reprogrammed T-800 protects young John Connor from the shapeshifting liquid-metal T-1000 while Sarah tries to stop Judgment Day.',
           platforms: [
-            { name: 'Prime Video', style: 'border-sky-400/45 bg-sky-500/15 text-sky-200' },
-            { name: 'Paramount+', style: 'border-blue-400/45 bg-blue-500/15 text-blue-200' },
-            { name: 'Netflix (Select Regions)', style: 'border-red-500/45 bg-red-500/15 text-red-200' },
-            { name: 'Apple TV', style: 'border-white/20 bg-white/10 text-slate-200' },
-            { name: 'YouTube Movies', style: 'border-red-500/45 bg-red-500/15 text-red-200' }
+            { name: 'Prime Video', style: 'border-sky-400/80 bg-sky-500/30 text-white', dot: 'bg-sky-300' },
+            { name: 'Paramount+', style: 'border-blue-400/80 bg-blue-600/35 text-white', dot: 'bg-blue-300' },
+            { name: 'Netflix (Select)', style: 'border-red-500/85 bg-red-600/35 text-white', dot: 'bg-red-400' },
+            { name: 'Apple TV', style: 'border-slate-300/60 bg-white/20 text-white', dot: 'bg-white' },
+            { name: 'YouTube Movies', style: 'border-red-400/75 bg-red-500/25 text-red-50', dot: 'bg-red-400' }
           ],
           justWatch: 'https://www.justwatch.com/us/movie/terminator-2-judgment-day'
         },
@@ -4403,10 +4414,10 @@
           paths: ['release', 'futurewar'],
           synopsis: 'An upgraded T-850 defends adult John Connor and Kate Brewster from the deadly T-X as Skynet prepares to go online.',
           platforms: [
-            { name: 'Prime Video', style: 'border-sky-400/45 bg-sky-500/15 text-sky-200' },
-            { name: 'Apple TV', style: 'border-white/20 bg-white/10 text-slate-200' },
-            { name: 'YouTube Movies', style: 'border-red-500/45 bg-red-500/15 text-red-200' },
-            { name: 'Google Play / Fandango', style: 'border-emerald-400/40 bg-emerald-500/12 text-emerald-200' }
+            { name: 'Prime Video', style: 'border-sky-400/80 bg-sky-500/30 text-white', dot: 'bg-sky-300' },
+            { name: 'Apple TV', style: 'border-slate-300/60 bg-white/20 text-white', dot: 'bg-white' },
+            { name: 'YouTube Movies', style: 'border-red-400/75 bg-red-500/25 text-red-50', dot: 'bg-red-400' },
+            { name: 'Google Play', style: 'border-teal-400/75 bg-teal-500/25 text-teal-50', dot: 'bg-teal-300' }
           ],
           justWatch: 'https://www.justwatch.com/us/movie/terminator-3-rise-of-the-machines'
         },
@@ -4422,10 +4433,10 @@
           paths: ['release', 'futurewar'],
           synopsis: 'Set directly inside the post-Judgment Day war of 2018 as Resistance commander John Connor crosses paths with cyborg hybrid Marcus Wright.',
           platforms: [
-            { name: 'Max (HBO)', style: 'border-indigo-400/45 bg-indigo-500/15 text-indigo-200' },
-            { name: 'Prime Video', style: 'border-sky-400/45 bg-sky-500/15 text-sky-200' },
-            { name: 'Apple TV', style: 'border-white/20 bg-white/10 text-slate-200' },
-            { name: 'YouTube Movies', style: 'border-red-500/45 bg-red-500/15 text-red-200' }
+            { name: 'Max (HBO)', style: 'border-indigo-400/85 bg-indigo-600/35 text-white', dot: 'bg-indigo-300' },
+            { name: 'Prime Video', style: 'border-sky-400/80 bg-sky-500/30 text-white', dot: 'bg-sky-300' },
+            { name: 'Apple TV', style: 'border-slate-300/60 bg-white/20 text-white', dot: 'bg-white' },
+            { name: 'YouTube Movies', style: 'border-red-400/75 bg-red-500/25 text-red-50', dot: 'bg-red-400' }
           ],
           justWatch: 'https://www.justwatch.com/us/movie/terminator-salvation'
         },
@@ -4441,11 +4452,11 @@
           paths: ['release'],
           synopsis: 'Kyle Reese arrives in a fractured 1984 where an aging T-800 named Pops has already raised Sarah Connor to fight a new Genisys timeline.',
           platforms: [
-            { name: 'Paramount+', style: 'border-blue-400/45 bg-blue-500/15 text-blue-200' },
-            { name: 'MGM+', style: 'border-amber-400/45 bg-amber-500/15 text-amber-200' },
-            { name: 'Prime Video', style: 'border-sky-400/45 bg-sky-500/15 text-sky-200' },
-            { name: 'Apple TV', style: 'border-white/20 bg-white/10 text-slate-200' },
-            { name: 'YouTube Movies', style: 'border-red-500/45 bg-red-500/15 text-red-200' }
+            { name: 'Paramount+', style: 'border-blue-400/80 bg-blue-600/35 text-white', dot: 'bg-blue-300' },
+            { name: 'MGM+', style: 'border-amber-400/80 bg-amber-500/30 text-amber-50', dot: 'bg-amber-300' },
+            { name: 'Prime Video', style: 'border-sky-400/80 bg-sky-500/30 text-white', dot: 'bg-sky-300' },
+            { name: 'Apple TV', style: 'border-slate-300/60 bg-white/20 text-white', dot: 'bg-white' },
+            { name: 'YouTube Movies', style: 'border-red-400/75 bg-red-500/25 text-red-50', dot: 'bg-red-400' }
           ],
           justWatch: 'https://www.justwatch.com/us/movie/terminator-genisys'
         },
@@ -4461,11 +4472,11 @@
           paths: ['release', 'cameron'],
           synopsis: 'Direct sequel to T2 reuniting Linda Hamilton and Arnold Schwarzenegger against the splitting Rev-9 from a new rogue AI called Legion.',
           platforms: [
-            { name: 'Hulu / Disney+', style: 'border-emerald-400/45 bg-emerald-500/15 text-emerald-200' },
-            { name: 'Paramount+', style: 'border-blue-400/45 bg-blue-500/15 text-blue-200' },
-            { name: 'Prime Video', style: 'border-sky-400/45 bg-sky-500/15 text-sky-200' },
-            { name: 'Apple TV', style: 'border-white/20 bg-white/10 text-slate-200' },
-            { name: 'YouTube Movies', style: 'border-red-500/45 bg-red-500/15 text-red-200' }
+            { name: 'Hulu / Disney+', style: 'border-emerald-400/80 bg-emerald-500/30 text-white', dot: 'bg-emerald-300' },
+            { name: 'Paramount+', style: 'border-blue-400/80 bg-blue-600/35 text-white', dot: 'bg-blue-300' },
+            { name: 'Prime Video', style: 'border-sky-400/80 bg-sky-500/30 text-white', dot: 'bg-sky-300' },
+            { name: 'Apple TV', style: 'border-slate-300/60 bg-white/20 text-white', dot: 'bg-white' },
+            { name: 'YouTube Movies', style: 'border-red-400/75 bg-red-500/25 text-red-50', dot: 'bg-red-400' }
           ],
           justWatch: 'https://www.justwatch.com/us/movie/terminator-dark-fate'
         },
@@ -4481,9 +4492,9 @@
           paths: ['release', 'series'],
           synopsis: 'Fan-favorite live-action series following Sarah, John, and reprogrammed Terminator Cameron Phillips on the run after the events of T2.',
           platforms: [
-            { name: 'Hulu', style: 'border-emerald-400/45 bg-emerald-500/15 text-emerald-200' },
-            { name: 'Prime Video', style: 'border-sky-400/45 bg-sky-500/15 text-sky-200' },
-            { name: 'Apple TV', style: 'border-white/20 bg-white/10 text-slate-200' }
+            { name: 'Hulu', style: 'border-emerald-400/80 bg-emerald-500/30 text-white', dot: 'bg-emerald-300' },
+            { name: 'Prime Video', style: 'border-sky-400/80 bg-sky-500/30 text-white', dot: 'bg-sky-300' },
+            { name: 'Apple TV', style: 'border-slate-300/60 bg-white/20 text-white', dot: 'bg-white' }
           ],
           justWatch: 'https://www.justwatch.com/us/tv-show/terminator-the-sarah-connor-chronicles'
         },
@@ -4499,21 +4510,21 @@
           paths: ['release', 'series'],
           synopsis: 'Acclaimed anime set in Tokyo right before Judgment Day as scientist Malcolm Lee builds rival AI Kokoro while hunted by an assassin from 2022.',
           platforms: [
-            { name: 'Netflix (Exclusive)', style: 'border-red-500/55 bg-red-500/20 text-red-200 font-bold' }
+            { name: 'Netflix (Exclusive)', style: 'border-red-500/90 bg-red-600/40 text-white', dot: 'bg-red-400' }
           ],
           justWatch: 'https://www.justwatch.com/us/tv-show/terminator-zero'
         }
       ];
 
       const MOVIE_POSTERS = {
-        '01': './assets/lore_t1.webp',
-        '02': './assets/lore_t2.webp',
-        '03': './assets/lore_t3.webp',
-        '04': './assets/lore_t4.webp',
-        '05': './assets/lore_t5.webp',
-        '06': './assets/lore_t6.webp',
-        'TV': './assets/lore_tscc.webp',
-        'ANIME': './assets/lore_tzero.webp'
+        '01': './assets/posters/poster_t1.webp',
+        '02': './assets/posters/poster_t2.webp',
+        '03': './assets/posters/poster_t3.webp',
+        '04': './assets/posters/poster_t4.webp',
+        '05': './assets/posters/poster_t5.webp',
+        '06': './assets/posters/poster_t6.webp',
+        'TV': './assets/posters/poster_tscc.webp',
+        'ANIME': './assets/posters/poster_tzero.webp'
       };
 
       const TerminatorMoviesEngine = {
@@ -4525,20 +4536,39 @@
           const grid = $('terminator-movies-grid');
           if (!grid) return;
 
+          const whereLabel = typeof I18nEngine !== 'undefined' ? I18nEngine.t('movies_where_to_watch') : 'WHERE TO WATCH';
+          const checkLabel = typeof I18nEngine !== 'undefined' ? I18nEngine.t('movies_check_country') : 'CHECK STREAMING ↗';
+
           grid.innerHTML = TERMINATOR_MOVIES.map((m) => {
             const imgSrc = MOVIE_POSTERS[m.seq] || ARTWORK[m.cover] || ARTWORK.hero;
             return `
-              <a href="${escapeHtml(m.justWatch)}" target="_blank" rel="noopener noreferrer" class="hud-frame group rounded-lg overflow-hidden flex flex-col bg-[#080b11]/95 hover:border-[var(--t-red)] transition" title="Where to watch ${escapeHtml(m.title)}">
-                <div class="relative aspect-video bg-black overflow-hidden">
-                  <img src="${imgSrc}" alt="${escapeHtml(m.title)} (${escapeHtml(m.year)})" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
-                  <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black text-white shadow">#${escapeHtml(m.seq)}</span>
-                  <span class="font-mono-hud absolute bottom-2 right-2 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] text-slate-200">${escapeHtml(m.year)}</span>
+              <a href="${escapeHtml(m.justWatch)}" target="_blank" rel="noopener noreferrer" class="hud-frame group rounded-xl overflow-hidden flex flex-col bg-[#080b11]/95 hover:border-[var(--t-red)] transition shadow-lg" title="${escapeHtml(whereLabel)}: ${escapeHtml(m.title)}">
+                <div class="relative aspect-[2/3] bg-black overflow-hidden">
+                  <img src="${imgSrc}" alt="${escapeHtml(m.title)} (${escapeHtml(m.year)}) official poster" loading="lazy" decoding="async" class="h-full w-full object-cover object-top transition duration-300 group-hover:scale-105" />
+                  <div class="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/90 via-black/40 to-transparent"></div>
+                  <span class="font-mono-hud absolute top-2.5 left-2.5 rounded-md bg-[var(--t-red)] px-2.5 py-1 text-xs font-black text-white shadow-lg">#${escapeHtml(m.seq)}</span>
+                  <span class="font-mono-hud absolute top-2.5 right-2.5 rounded-md bg-black/85 border border-white/25 px-2 py-1 text-xs font-bold text-white shadow">${escapeHtml(m.year)}</span>
+                  <span class="font-mono-hud absolute bottom-2 left-2.5 rounded bg-black/80 border border-white/20 px-2 py-0.5 text-[11px] font-semibold text-slate-200">${escapeHtml(m.runtime)}</span>
                 </div>
 
-                <div class="p-3 space-y-2 flex-1 flex flex-col justify-between">
-                  <h3 class="text-sm font-black text-white leading-snug truncate group-hover:text-[var(--t-accent-light)] transition">${escapeHtml(m.title)}</h3>
-                  <div class="flex flex-wrap items-center gap-1 font-mono-hud text-[10px]">
-                    ${m.platforms.slice(0, 2).map((p) => `<span class="rounded border px-1.5 py-0.5 ${p.style}">${escapeHtml(p.name)}</span>`).join('')}
+                <div class="p-3.5 space-y-3 flex-1 flex flex-col justify-between">
+                  <div class="space-y-2.5">
+                    <h3 class="text-base font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">${escapeHtml(m.title)}</h3>
+
+                    <div class="rounded-lg border border-white/15 bg-black/75 p-2.5 space-y-2">
+                      <p class="font-mono-hud flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-slate-200">
+                        <svg class="h-3.5 w-3.5 text-sky-400 shrink-0" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+                        <span>${escapeHtml(whereLabel)}</span>
+                      </p>
+                      <div class="flex flex-wrap items-center gap-1.5 font-mono-hud text-xs">
+                        ${m.platforms.map((p) => `<span class="inline-flex items-center gap-1.5 rounded-md border px-2 py-1 font-bold leading-tight shadow-sm ${p.style}"><span class="h-1.5 w-1.5 rounded-full ${p.dot || 'bg-white'}"></span>${escapeHtml(p.name)}</span>`).join('')}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="font-mono-hud flex items-center justify-between rounded-md border border-white/15 bg-white/5 px-2.5 py-1.5 text-[11px] font-bold uppercase tracking-wider text-sky-300 group-hover:border-sky-400/60 group-hover:bg-sky-500/15 group-hover:text-white transition">
+                    <span>${escapeHtml(checkLabel)}</span>
+                    <span aria-hidden="true">→</span>
                   </div>
                 </div>
               </a>
