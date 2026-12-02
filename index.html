@@ -477,15 +477,15 @@
           </button>
 
           <button id="btn-sound-toggle" type="button" class="hud-btn-steel font-mono-hud flex items-center gap-1.5 rounded px-2 sm:px-2.5 py-1.5 text-xs whitespace-nowrap" title="Turn background music and sound effects on or off">
-            <svg id="icon-sound-on" class="hidden h-4 w-4 text-[var(--t-accent-soft)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg id="icon-sound-on" class="h-4 w-4 text-[var(--t-accent-soft)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M11 5L6 9H2v6h4l5 4V5z" />
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
             </svg>
-            <svg id="icon-sound-off" class="h-4 w-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg id="icon-sound-off" class="hidden h-4 w-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M11 5L6 9H2v6h4l5 4V5z" />
               <path d="M23 9l-6 6M17 9l6 6" stroke-linecap="round" />
             </svg>
-            <span id="label-sound" class="hidden md:inline">MUSIC: OFF</span>
+            <span id="label-sound" class="hidden md:inline">MUSIC: ON</span>
           </button>
 
           <!-- 4 Dark Color Theme Options -->
@@ -2166,6 +2166,9 @@
           }
           this.activeKey = '';
           this.activeBtn = null;
+          if (typeof AmbientMusicEngine !== 'undefined' && typeof AmbientMusicEngine.duck === 'function') {
+            AmbientMusicEngine.duck(false);
+          }
         },
 
         speakFallback(key, text, langCode, btn) {
@@ -2177,6 +2180,9 @@
           const cleanText = String(text || '').replace(/\s+/g, ' ').trim();
           if (!cleanText) { this.stop(); return; }
           this.setBtnState(btn, 'playing');
+          if (typeof AmbientMusicEngine !== 'undefined' && typeof AmbientMusicEngine.duck === 'function') {
+            AmbientMusicEngine.duck(true);
+          }
           this.speakTimer = setTimeout(() => {
             if (this.activeKey !== key) return;
             try {
@@ -2215,7 +2221,12 @@
               this.audio = audio;
 
               audio.onplaying = () => {
-                if (this.activeKey === key) this.setBtnState(btn, 'playing');
+                if (this.activeKey === key) {
+                  this.setBtnState(btn, 'playing');
+                  if (typeof AmbientMusicEngine !== 'undefined' && typeof AmbientMusicEngine.duck === 'function') {
+                    AmbientMusicEngine.duck(true);
+                  }
+                }
               };
               audio.onended = () => {
                 if (this.activeKey === key) this.stop();
@@ -2257,7 +2268,7 @@
       // 3. WEB AUDIO API TACTICAL SYNTHESIZER
       // =========================================================
       const SoundFX = {
-        enabled: false,
+        enabled: true,
         ctx: null,
         init() {
           if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
@@ -2306,13 +2317,14 @@
       };
 
       // =========================================================
-      // 3B. 5-MINUTE AMBIENT DARK SCI-FI BACKGROUND SOUNDTRACK
+      // 3B. 5-TRACK RANDOM DARK SCI-FI SOUNDTRACK (GENTLE FADE-IN)
       // =========================================================
       const AmbientMusicEngine = {
-        TOTAL_SECONDS: 300,
+        TOTAL_SECONDS: 180,
         playing: false,
         userPaused: false,
-        volume: 0.28,
+        ducked: false,
+        volume: 0.26,
         elapsed: 0,
         stepIndex: 0,
         nextNoteTime: 0,
@@ -2324,21 +2336,114 @@
         delaySend: null,
         customObjectUrl: '',
         customTrackLabel: '',
+        currentTrackIndex: -1,
+        autoStartArmed: false,
 
-        CHORDS: [
-          { bass: 73.42, pad: [146.83, 220.00, 329.63, 349.23], arp: [293.66, 349.23, 440.00, 523.25], lead: 587.33 },
-          { bass: 58.27, pad: [116.54, 174.61, 220.00, 293.66], arp: [233.08, 293.66, 349.23, 440.00], lead: 523.25 },
-          { bass: 49.00, pad: [98.00,  146.83, 220.00, 233.08], arp: [196.00, 293.66, 349.23, 466.16], lead: 440.00 },
-          { bass: 55.00, pad: [110.00, 164.81, 196.00, 277.18], arp: [220.00, 277.18, 329.63, 440.00], lead: 493.88 }
+        // 5 distinct dark Terminator / sci-fi synth soundscapes (randomly chosen)
+        TRACKS: [
+          {
+            name: '2029 FUTURE WAR',
+            bpm: 84,
+            arpType: 'triangle',
+            arpStepMod: 2,
+            heartbeatSteps: [0, 6, 10],
+            padCutoff: [520, 980, 480],
+            chords: [
+              { bass: 73.42, pad: [146.83, 220.00, 329.63, 349.23], arp: [293.66, 349.23, 440.00, 523.25], lead: 587.33 },
+              { bass: 58.27, pad: [116.54, 174.61, 220.00, 293.66], arp: [233.08, 293.66, 349.23, 440.00], lead: 523.25 },
+              { bass: 49.00, pad: [98.00,  146.83, 220.00, 233.08], arp: [196.00, 293.66, 349.23, 466.16], lead: 440.00 },
+              { bass: 55.00, pad: [110.00, 164.81, 196.00, 277.18], arp: [220.00, 277.18, 329.63, 440.00], lead: 493.88 }
+            ]
+          },
+          {
+            name: 'CYBERDYNE MAINFRAME',
+            bpm: 78,
+            arpType: 'sine',
+            arpStepMod: 2,
+            heartbeatSteps: [0, 8, 12],
+            padCutoff: [420, 860, 400],
+            chords: [
+              { bass: 65.41, pad: [130.81, 196.00, 261.63, 311.13], arp: [261.63, 311.13, 392.00, 466.16], lead: 523.25 },
+              { bass: 51.91, pad: [103.83, 155.56, 207.65, 261.63], arp: [207.65, 261.63, 311.13, 392.00], lead: 466.16 },
+              { bass: 58.27, pad: [116.54, 174.61, 233.08, 293.66], arp: [233.08, 293.66, 349.23, 466.16], lead: 392.00 },
+              { bass: 49.00, pad: [98.00,  146.83, 196.00, 246.94], arp: [196.00, 246.94, 293.66, 392.00], lead: 440.00 }
+            ]
+          },
+          {
+            name: 'BLUE EYES AWAKENING',
+            bpm: 90,
+            arpType: 'triangle',
+            arpStepMod: 2,
+            heartbeatSteps: [0, 4, 10, 14],
+            padCutoff: [600, 1180, 540],
+            chords: [
+              { bass: 82.41, pad: [164.81, 246.94, 329.63, 392.00], arp: [329.63, 392.00, 493.88, 587.33], lead: 659.25 },
+              { bass: 65.41, pad: [130.81, 196.00, 246.94, 329.63], arp: [261.63, 329.63, 392.00, 493.88], lead: 587.33 },
+              { bass: 73.42, pad: [146.83, 220.00, 293.66, 369.99], arp: [293.66, 369.99, 440.00, 587.33], lead: 523.25 },
+              { bass: 61.74, pad: [123.47, 185.00, 246.94, 293.66], arp: [246.94, 293.66, 369.99, 493.88], lead: 493.88 }
+            ]
+          },
+          {
+            name: 'TECH NOIR 1984',
+            bpm: 86,
+            arpType: 'sawtooth',
+            arpStepMod: 2,
+            heartbeatSteps: [0, 6, 8, 14],
+            padCutoff: [480, 920, 460],
+            chords: [
+              { bass: 55.00, pad: [110.00, 164.81, 220.00, 261.63], arp: [440.00, 392.00, 329.63, 261.63], lead: 523.25 },
+              { bass: 43.65, pad: [87.31,  130.81, 174.61, 220.00], arp: [349.23, 329.63, 261.63, 220.00], lead: 440.00 },
+              { bass: 49.00, pad: [98.00,  146.83, 196.00, 246.94], arp: [392.00, 329.63, 293.66, 246.94], lead: 493.88 },
+              { bass: 41.20, pad: [82.41,  123.47, 164.81, 207.65], arp: [329.63, 293.66, 246.94, 207.65], lead: 392.00 }
+            ]
+          },
+          {
+            name: 'RESISTANCE HORIZON',
+            bpm: 72,
+            arpType: 'sine',
+            arpStepMod: 4,
+            heartbeatSteps: [0, 10],
+            padCutoff: [440, 880, 420],
+            chords: [
+              { bass: 92.50, pad: [185.00, 277.18, 369.99, 440.00], arp: [369.99, 440.00, 554.37, 659.25], lead: 739.99 },
+              { bass: 73.42, pad: [146.83, 220.00, 293.66, 369.99], arp: [293.66, 369.99, 440.00, 554.37], lead: 659.25 },
+              { bass: 82.41, pad: [164.81, 246.94, 329.63, 415.30], arp: [329.63, 415.30, 493.88, 659.25], lead: 554.37 },
+              { bass: 69.30, pad: [138.59, 207.65, 277.18, 329.63], arp: [277.18, 329.63, 415.30, 554.37], lead: 493.88 }
+            ]
+          }
         ],
 
-        ACTS: [
-          'ACT I — 2029 ATMOSPHERE',
-          'ACT II — CYBERDYNE PULSE',
-          'ACT III — SKYNET ARPEGGIO',
-          'ACT IV — RESISTANCE HORIZON',
-          'ACT V — SIGNAL LOOP'
-        ],
+        pickRandomTrack() {
+          const total = this.TRACKS.length;
+          let next = Math.floor(Math.random() * total);
+          if (total > 1 && next === this.currentTrackIndex) {
+            next = (next + 1 + Math.floor(Math.random() * (total - 1))) % total;
+          }
+          this.currentTrackIndex = next;
+          return this.TRACKS[next];
+        },
+
+        getActiveTrack() {
+          if (this.currentTrackIndex < 0 || !this.TRACKS[this.currentTrackIndex]) {
+            return this.pickRandomTrack();
+          }
+          return this.TRACKS[this.currentTrackIndex];
+        },
+
+        getTargetGain() {
+          const base = Math.max(0.0001, this.volume * 0.55);
+          return this.ducked ? Math.max(0.0001, base * 0.22) : base;
+        },
+
+        duck(isDucked) {
+          this.ducked = Boolean(isDucked);
+          if (this.masterGain && SoundFX.ctx && this.playing) {
+            const now = SoundFX.ctx.currentTime;
+            this.masterGain.gain.cancelScheduledValues(now);
+            this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+            this.masterGain.gain.linearRampToValueAtTime(this.getTargetGain(), now + 0.45);
+          }
+        },
 
         getCustomSource() {
           return this.customObjectUrl || (config && config.customBgmUrl ? config.customBgmUrl.trim() : '');
@@ -2354,7 +2459,7 @@
 
             const warmFilter = ctx.createBiquadFilter();
             warmFilter.type = 'lowpass';
-            warmFilter.frequency.value = 2400;
+            warmFilter.frequency.value = 2200;
             warmFilter.Q.value = 0.6;
 
             const comp = ctx.createDynamicsCompressor();
@@ -2369,7 +2474,7 @@
             delay.delayTime.value = 0.42;
             const delayFilter = ctx.createBiquadFilter();
             delayFilter.type = 'lowpass';
-            delayFilter.frequency.value = 1350;
+            delayFilter.frequency.value = 1300;
             const feedback = ctx.createGain();
             feedback.gain.value = 0.36;
             const wetGain = ctx.createGain();
@@ -2394,7 +2499,7 @@
           return ctx;
         },
 
-        schedulePad(ctx, freqs, time, dur, level) {
+        schedulePad(ctx, freqs, time, dur, level, cutoff = [520, 980, 480]) {
           freqs.forEach((f, idx) => {
             const osc = ctx.createOscillator();
             const flt = ctx.createBiquadFilter();
@@ -2403,9 +2508,9 @@
             osc.frequency.setValueAtTime(f, time);
             osc.detune.setValueAtTime(idx % 2 === 0 ? -6 : 6, time);
             flt.type = 'lowpass';
-            flt.frequency.setValueAtTime(520, time);
-            flt.frequency.linearRampToValueAtTime(980, time + dur * 0.5);
-            flt.frequency.linearRampToValueAtTime(480, time + dur);
+            flt.frequency.setValueAtTime(cutoff[0], time);
+            flt.frequency.linearRampToValueAtTime(cutoff[1], time + dur * 0.5);
+            flt.frequency.linearRampToValueAtTime(cutoff[2], time + dur);
             g.gain.setValueAtTime(0.0001, time);
             g.gain.linearRampToValueAtTime(level, time + 1.2);
             g.gain.setValueAtTime(level * 0.85, time + dur - 1.4);
@@ -2445,7 +2550,7 @@
           osc.frequency.setValueAtTime(accent ? 88 : 66, time);
           osc.frequency.exponentialRampToValueAtTime(34, time + 0.16);
           g.gain.setValueAtTime(0.0001, time);
-          g.gain.linearRampToValueAtTime(accent ? 0.11 : 0.065, time + 0.008);
+          g.gain.linearRampToValueAtTime(accent ? 0.105 : 0.06, time + 0.008);
           g.gain.exponentialRampToValueAtTime(0.0001, time + 0.22);
           osc.connect(g);
           g.connect(this.bgmBus);
@@ -2453,15 +2558,19 @@
           osc.stop(time + 0.25);
         },
 
-        scheduleArp(ctx, freq, time, level) {
+        scheduleArp(ctx, freq, time, level, type = 'triangle') {
           const osc = ctx.createOscillator();
+          const flt = ctx.createBiquadFilter();
           const g = ctx.createGain();
-          osc.type = 'triangle';
+          osc.type = type;
           osc.frequency.setValueAtTime(freq, time);
+          flt.type = 'lowpass';
+          flt.frequency.setValueAtTime(type === 'sawtooth' ? 1100 : 1800, time);
           g.gain.setValueAtTime(0.0001, time);
-          g.gain.linearRampToValueAtTime(level, time + 0.015);
+          g.gain.linearRampToValueAtTime(type === 'sawtooth' ? level * 0.68 : level, time + 0.015);
           g.gain.exponentialRampToValueAtTime(0.0001, time + 0.42);
-          osc.connect(g);
+          osc.connect(flt);
+          flt.connect(g);
           g.connect(this.bgmBus);
           g.connect(this.delaySend);
           osc.start(time);
@@ -2476,10 +2585,10 @@
           osc.frequency.setValueAtTime(freq, time);
           flt.type = 'lowpass';
           flt.frequency.setValueAtTime(750, time);
-          flt.frequency.linearRampToValueAtTime(1400, time + dur * 0.45);
-          flt.frequency.linearRampToValueAtTime(620, time + dur);
+          flt.frequency.linearRampToValueAtTime(1350, time + dur * 0.45);
+          flt.frequency.linearRampToValueAtTime(600, time + dur);
           g.gain.setValueAtTime(0.0001, time);
-          g.gain.linearRampToValueAtTime(0.048, time + 0.45);
+          g.gain.linearRampToValueAtTime(0.044, time + 0.45);
           g.gain.exponentialRampToValueAtTime(0.0001, time + dur);
           osc.connect(flt);
           flt.connect(g);
@@ -2490,85 +2599,100 @@
         },
 
         scheduleStep(ctx, step, time) {
+          const track = this.getActiveTrack();
           const secInTrack = this.elapsed % this.TOTAL_SECONDS;
-          const act = Math.min(4, Math.floor(secInTrack / 60));
-          const stepDur = 60 / 84 / 4; // 84 BPM 16th note (~0.1785s)
-          const chordIdx = Math.floor(step / 32) % this.CHORDS.length;
+          const act = secInTrack < 10 ? 0 : (secInTrack < 24 ? 1 : (secInTrack < 60 ? 2 : 3));
+          const stepDur = 60 / track.bpm / 4;
+          const chordIdx = Math.floor(step / 32) % track.chords.length;
           const stepInChord = step % 32;
           const stepInBar = step % 16;
-          const chord = this.CHORDS[chordIdx];
+          const chord = track.chords[chordIdx];
 
-          // Warm cinematic pad at the start of every 2-bar chord
+          // Warm cinematic pad + deep root bass every 2 bars
           if (stepInChord === 0) {
-            const padLevel = act === 4 ? 0.042 : 0.052;
-            this.schedulePad(ctx, chord.pad, time, stepDur * 32.5, padLevel);
-            this.scheduleBass(ctx, chord.bass, time, stepDur * 14, 0.085);
+            this.schedulePad(ctx, chord.pad, time, stepDur * 32.5, 0.05, track.padCutoff);
+            this.scheduleBass(ctx, chord.bass, time, stepDur * 14, 0.082);
           }
 
-          // Act II - IV: Soft muffled 8th-note analog bass pulse & subtle industrial heartbeat
-          if (act >= 1 && act <= 3) {
+          // Subtle analog bass pulse & industrial heartbeat
+          if (act >= 1) {
             if (stepInBar % 2 === 0) {
-              this.scheduleBass(ctx, chord.bass * (stepInBar === 14 ? 2 : 1), time, stepDur * 1.7, 0.055);
+              this.scheduleBass(ctx, chord.bass * (stepInBar === 14 ? 2 : 1), time, stepDur * 1.7, 0.05);
             }
-            if (stepInBar === 0 || stepInBar === 6 || stepInBar === 10) {
+            if (track.heartbeatSteps.includes(stepInBar)) {
               this.scheduleHeartbeat(ctx, time, stepInBar === 0 || stepInBar === 10);
             }
           }
 
-          // Act III - IV: Crystalline stereo-echo synth arpeggio
-          if (act === 2 || act === 3) {
-            if (stepInBar % 2 === 0) {
-              const arpNote = chord.arp[(stepInBar / 2) % chord.arp.length];
-              this.scheduleArp(ctx, arpNote, time, act === 3 ? 0.04 : 0.032);
-            }
+          // Crystalline dark synth arpeggio (gentle from bar 1 so each track's mood is distinct immediately)
+          if (step >= 4 && stepInBar % track.arpStepMod === 0) {
+            const arpIdx = Math.floor(stepInBar / track.arpStepMod) % chord.arp.length;
+            const arpLevel = act === 0 ? 0.018 : (act >= 2 ? 0.036 : 0.026);
+            this.scheduleArp(ctx, chord.arp[arpIdx], time, arpLevel, track.arpType);
           }
 
-          // Act IV: Sparse haunting cinema lead motif
-          if (act === 3 && (stepInChord === 4 || stepInChord === 18)) {
+          // Haunting cinema lead motif in later sections
+          if (act >= 2 && (stepInChord === 4 || stepInChord === 18)) {
             const leadFreq = stepInChord === 4 ? chord.lead : chord.arp[2];
             this.scheduleLead(ctx, leadFreq, time, stepDur * 10);
           }
         },
 
-        start() {
+        start({ gentleFadeIn = false, newRandomTrack = false } = {}) {
           if (this.playing) return;
           this.userPaused = false;
+          if (newRandomTrack || this.currentTrackIndex < 0) {
+            this.pickRandomTrack();
+            this.elapsed = 0;
+            this.stepIndex = 0;
+          }
           const customSrc = this.getCustomSource();
 
           if (customSrc) {
             const audioEl = $('custom-bgm-audio');
             if (audioEl.src !== customSrc) audioEl.src = customSrc;
-            audioEl.volume = this.volume;
+            audioEl.volume = gentleFadeIn ? 0.02 : this.volume;
             audioEl.play().then(() => {
               this.playing = true;
               this.startUiLoop();
               this.updateUi();
             }).catch(() => {
-              showToast('COULD NOT PLAY CUSTOM AUDIO URL — USING BUILT-IN 5:00 OST');
-              this.startSynth();
+              this.startSynth({ gentleFadeIn });
             });
             return;
           }
 
-          this.startSynth();
+          this.startSynth({ gentleFadeIn });
         },
 
-        startSynth() {
+        startSynth({ gentleFadeIn = false } = {}) {
           const ctx = this.ensureAudioGraph();
           if (!ctx) return;
+          if (ctx.state === 'suspended') {
+            ctx.resume().catch(() => {});
+          }
           this.playing = true;
           this.startedAt = performance.now() - this.elapsed * 1000;
           this.nextNoteTime = ctx.currentTime + 0.08;
 
           const now = ctx.currentTime;
+          const target = this.getTargetGain();
           this.masterGain.gain.cancelScheduledValues(now);
-          this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
-          this.masterGain.gain.linearRampToValueAtTime(Math.max(0.0001, this.volume * 0.55), now + 1.6);
+          if (gentleFadeIn) {
+            // Starts whisper-soft and slowly swells over 10 seconds so visitors notice gently
+            this.masterGain.gain.setValueAtTime(0.003, now);
+            this.masterGain.gain.linearRampToValueAtTime(Math.max(0.005, target * 0.24), now + 3.2);
+            this.masterGain.gain.linearRampToValueAtTime(target, now + 10.0);
+          } else {
+            this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
+            this.masterGain.gain.linearRampToValueAtTime(target, now + 1.8);
+          }
 
           clearInterval(this.schedulerId);
-          const stepDur = 60 / 84 / 4;
           this.schedulerId = setInterval(() => {
-            if (!this.playing || !SoundFX.ctx) return;
+            if (!this.playing || !SoundFX.ctx || SoundFX.ctx.state !== 'running') return;
+            const track = this.getActiveTrack();
+            const stepDur = 60 / track.bpm / 4;
             while (this.nextNoteTime < SoundFX.ctx.currentTime + 0.25) {
               this.scheduleStep(SoundFX.ctx, this.stepIndex, this.nextNoteTime);
               this.nextNoteTime += stepDur;
@@ -2600,7 +2724,7 @@
 
         toggle() {
           if (this.playing) this.pause(true);
-          else this.start();
+          else this.start({ gentleFadeIn: false, newRandomTrack: true });
         },
 
         setVolume(pct) {
@@ -2608,7 +2732,7 @@
           const audioEl = $('custom-bgm-audio');
           if (audioEl) audioEl.volume = this.volume;
           if (this.masterGain && SoundFX.ctx && this.playing) {
-            this.masterGain.gain.setTargetAtTime(Math.max(0.0001, this.volume * 0.55), SoundFX.ctx.currentTime, 0.08);
+            this.masterGain.gain.setTargetAtTime(this.getTargetGain(), SoundFX.ctx.currentTime, 0.08);
           }
         },
 
@@ -2627,7 +2751,16 @@
           this.uiTimerId = setInterval(() => {
             if (!this.playing) return;
             if (!this.getCustomSource()) {
-              this.elapsed = ((performance.now() - this.startedAt) / 1000) % this.TOTAL_SECONDS;
+              const sec = (performance.now() - this.startedAt) / 1000;
+              if (sec >= this.TOTAL_SECONDS) {
+                // Seamlessly pick a new random track from the 5 dark sci-fi tracks
+                this.pickRandomTrack();
+                this.elapsed = 0;
+                this.stepIndex = 0;
+                this.startedAt = performance.now();
+              } else {
+                this.elapsed = sec;
+              }
             }
           }, 500);
         },
@@ -2635,16 +2768,61 @@
         updateUi() {},
 
         armAutoStart() {
-          const onFirstGesture = (e) => {
-            if (e.target && e.target.closest('#btn-sound-toggle')) {
+          if (this.autoStartArmed) return;
+          this.autoStartArmed = true;
+          this.pickRandomTrack();
+
+          // Attempt immediate gentle fade-in (works directly on many Smart TVs & desktop browsers)
+          try {
+            if (SoundFX.enabled && !this.userPaused) {
+              this.start({ gentleFadeIn: true });
+            }
+          } catch {}
+
+          // If browser autoplay policy suspends AudioContext until first interaction, start gently on first gesture
+          const unlock = (e) => {
+            if (e && e.target && e.target.closest && e.target.closest('#btn-sound-toggle')) {
               return;
             }
-            if (SoundFX.enabled && !this.playing && !this.userPaused) {
-              this.start();
+            if (!SoundFX.enabled || this.userPaused) {
+              cleanup();
+              return;
+            }
+            if (!this.playing) {
+              this.start({ gentleFadeIn: true });
+            } else if (SoundFX.ctx && SoundFX.ctx.state === 'suspended') {
+              SoundFX.ctx.resume().then(() => {
+                if (this.masterGain && SoundFX.ctx && this.playing) {
+                  const now = SoundFX.ctx.currentTime;
+                  const target = this.getTargetGain();
+                  this.elapsed = 0;
+                  this.stepIndex = 0;
+                  this.startedAt = performance.now();
+                  this.nextNoteTime = now + 0.08;
+                  this.masterGain.gain.cancelScheduledValues(now);
+                  this.masterGain.gain.setValueAtTime(0.003, now);
+                  this.masterGain.gain.linearRampToValueAtTime(Math.max(0.005, target * 0.24), now + 3.2);
+                  this.masterGain.gain.linearRampToValueAtTime(target, now + 10.0);
+                }
+                cleanup();
+              }).catch(() => {});
+            }
+            if (SoundFX.ctx && SoundFX.ctx.state === 'running') {
+              cleanup();
             }
           };
-          window.addEventListener('pointerdown', onFirstGesture, { once: true });
-          window.addEventListener('keydown', onFirstGesture, { once: true });
+
+          const cleanup = () => {
+            window.removeEventListener('pointerdown', unlock);
+            window.removeEventListener('keydown', unlock);
+            window.removeEventListener('touchstart', unlock);
+            window.removeEventListener('wheel', unlock);
+          };
+
+          window.addEventListener('pointerdown', unlock, { passive: true });
+          window.addEventListener('keydown', unlock, { passive: true });
+          window.addEventListener('touchstart', unlock, { passive: true });
+          window.addEventListener('wheel', unlock, { passive: true });
         }
       };
 
@@ -4047,8 +4225,9 @@
         $('label-sound').textContent = SoundFX.enabled ? I18nEngine.t('music_on') : I18nEngine.t('music_off');
         if (SoundFX.enabled) {
           SoundFX.click();
-          AmbientMusicEngine.start();
-          showToast(I18nEngine.t('toast_music_on'));
+          AmbientMusicEngine.start({ gentleFadeIn: false, newRandomTrack: true });
+          const activeTrack = AmbientMusicEngine.getActiveTrack();
+          showToast(`${I18nEngine.t('toast_music_on')} — ${activeTrack.name}`);
         } else {
           AmbientMusicEngine.pause(true);
           showToast(I18nEngine.t('toast_music_off'));
@@ -5775,7 +5954,7 @@
         }
       };
 
-      // Pause background cinema reel & stop voice when tab/TV app is hidden to save GPU/RAM
+      // Pause background cinema reel, ambient music & stop voice when tab/TV app is hidden to save GPU/RAM
       document.addEventListener('visibilitychange', () => {
         if (document.hidden) {
           VoiceReaderEngine.stop();
@@ -5783,9 +5962,21 @@
             ReelEngine.pause();
             ReelEngine._pausedByHide = true;
           }
-        } else if (!document.hidden && ReelEngine._pausedByHide) {
-          ReelEngine._pausedByHide = false;
-          ReelEngine.play();
+          if (AmbientMusicEngine.playing) {
+            AmbientMusicEngine.pause(false);
+            AmbientMusicEngine._pausedByHide = true;
+          }
+        } else {
+          if (ReelEngine._pausedByHide) {
+            ReelEngine._pausedByHide = false;
+            ReelEngine.play();
+          }
+          if (AmbientMusicEngine._pausedByHide) {
+            AmbientMusicEngine._pausedByHide = false;
+            if (SoundFX.enabled && !AmbientMusicEngine.userPaused) {
+              AmbientMusicEngine.start({ gentleFadeIn: true });
+            }
+          }
         }
       });
 
@@ -5793,6 +5984,7 @@
       ThemeEngine.init();
       I18nEngine.init();
       VoiceReaderEngine.init();
+      AmbientMusicEngine.armAutoStart();
       applyChannelConfig();
       if ($('nav-yt-logo')) $('nav-yt-logo').href = (config.links && config.links.youtube) || 'https://www.youtube.com/@Echoes_of_Skynet';
       renderLeaderboard();
