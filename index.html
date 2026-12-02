@@ -6,7 +6,7 @@
   <title>Echoes of Skynet // T-800 HUD &amp; Skynet Quiz</title>
   <link rel="icon" type="image/webp" href="./assets/avatar.webp" />
   <meta name="description" content="Official Echoes of Skynet (@Echoes_of_Skynet) YouTube channel portal featuring a 10-scene cinematic background reel, live channel telemetry, featured video gallery, and interactive T-800 HUD Trivia Quiz." />
-  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="./assets/tailwind.min.css" />
   <style>
     :root,
     [data-theme="red"] {
@@ -343,6 +343,26 @@
       display: flex !important;
     }
 
+    /* Smart TV GPU performance mode: eliminate heavy backdrop-blur and background zoom */
+    body.tv-remote-mode header,
+    body.tv-remote-mode footer,
+    body.tv-remote-mode .backdrop-blur-md,
+    body.tv-remote-mode .backdrop-blur-sm {
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      background-color: rgba(5, 6, 9, 0.96) !important;
+    }
+    body.tv-remote-mode #bg-cinema-wrap .reel-layer {
+      animation: none !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .reel-layer,
+      .rec-dot,
+      .hud-scan-beam {
+        animation: none !important;
+      }
+    }
+
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #07090d; }
@@ -385,21 +405,17 @@
           </div>
         </a>
 
-        <!-- Desktop Navigation (Single Clean Line, No Wrapping) -->
-        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-0.5 font-mono-hud text-xs whitespace-nowrap">
-          <a href="#home" data-nav-section="home" aria-current="location" class="nav-section-link is-active px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
-          <a href="#telemetry" data-nav-section="telemetry" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">SKYNET</a>
-          <a href="#quiz" data-nav-section="quiz" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">QUIZ</a>
-          <a href="#videos" data-nav-section="videos" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">VIDEOS</a>
-          <a href="#terminator-movies" data-nav-section="terminator-movies" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">MOVIES</a>
-          <a href="#lore-explained" data-nav-section="lore-explained" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LORE</a>
-          <a href="#about-creator" data-nav-section="about-creator" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">WHO I AM</a>
-          <a href="#help-creator" data-nav-section="help-creator" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">IDEAS</a>
-          <a href="#live-chat" data-nav-section="live-chat" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">CHAT</a>
-          <a href="#leaderboard" data-nav-section="leaderboard" class="nav-section-link px-2 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">SCORES</a>
+        <!-- Desktop Navigation (6 Big, Clear Sections for TV & Desktop) -->
+        <nav aria-label="Main navigation" class="hidden xl:flex items-center gap-1 font-mono-hud text-xs sm:text-[13px] whitespace-nowrap">
+          <a href="#home" data-nav-section="home" aria-current="location" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">HOME</a>
+          <a href="#quiz" data-nav-section="quiz" class="nav-section-link px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">QUIZ</a>
+          <a href="#videos" data-nav-section="videos" class="nav-section-link px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">VIDEOS</a>
+          <a href="#terminator-movies" data-nav-section="terminator-movies" class="nav-section-link px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">MOVIES</a>
+          <a href="#lore-explained" data-nav-section="lore-explained" class="nav-section-link px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">LORE</a>
+          <a href="#about-creator" data-nav-section="about-creator" class="nav-section-link px-3 py-1.5 rounded border border-transparent text-slate-200 hover:text-white hover:bg-white/5 transition whitespace-nowrap">WHO I AM</a>
         </nav>
 
-        <!-- Top-Right Utility Controls: YouTube + MOTION + SOUND + 4 Color Themes -->
+        <!-- Top-Right Utility Controls: YouTube + MOTION + MUSIC (Opt-In) + 4 Color Themes -->
         <div class="flex items-center gap-2 shrink-0">
           <!-- Official YouTube Logo Link -->
           <a id="nav-yt-logo" href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="hud-btn-steel flex h-8 w-8 items-center justify-center rounded border-[#ff0033]/40 hover:border-[#ff0033] hover:bg-[#ff0033]/15" title="Echoes of Skynet on YouTube" aria-label="Echoes of Skynet on YouTube">
@@ -413,16 +429,16 @@
             <span id="label-reel" class="hidden sm:inline">MOTION: ON</span>
           </button>
 
-          <button id="btn-sound-toggle" type="button" class="hud-btn-steel font-mono-hud flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs whitespace-nowrap" title="Turn music and sound effects on or off">
-            <svg id="icon-sound-on" class="h-4 w-4 text-[var(--t-accent-soft)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <button id="btn-sound-toggle" type="button" class="hud-btn-steel font-mono-hud flex items-center gap-1.5 rounded px-2.5 py-1.5 text-xs whitespace-nowrap" title="Turn background music and sound effects on or off">
+            <svg id="icon-sound-on" class="hidden h-4 w-4 text-[var(--t-accent-soft)]" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M11 5L6 9H2v6h4l5 4V5z" />
               <path d="M15.54 8.46a5 5 0 0 1 0 7.07M19.07 4.93a10 10 0 0 1 0 14.14" stroke-linecap="round" />
             </svg>
-            <svg id="icon-sound-off" class="hidden h-4 w-4 text-slate-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <svg id="icon-sound-off" class="h-4 w-4 text-slate-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <path d="M11 5L6 9H2v6h4l5 4V5z" />
               <path d="M23 9l-6 6M17 9l6 6" stroke-linecap="round" />
             </svg>
-            <span id="label-sound" class="hidden sm:inline">SOUND: ON</span>
+            <span id="label-sound" class="hidden sm:inline">MUSIC: OFF</span>
           </button>
 
           <!-- 4 Dark Color Theme Options -->
@@ -435,18 +451,14 @@
         </div>
       </div>
 
-      <!-- Compact Tablet / Mobile Navigation Strip (Fixed Inside Header) -->
+      <!-- Compact Tablet / Mobile Navigation Strip (6 Clear Sections) -->
       <nav id="mobile-nav-strip" aria-label="Mobile navigation" class="flex xl:hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/5 px-4 py-2 font-mono-hud text-xs">
-        <a href="#home" data-nav-section="home" aria-current="location" class="nav-section-link is-active px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">HOME</a>
-        <a href="#telemetry" data-nav-section="telemetry" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">SKYNET</a>
-        <a href="#quiz" data-nav-section="quiz" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">QUIZ</a>
-        <a href="#videos" data-nav-section="videos" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">VIDEOS</a>
-        <a href="#terminator-movies" data-nav-section="terminator-movies" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">MOVIES</a>
-        <a href="#lore-explained" data-nav-section="lore-explained" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">LORE</a>
-        <a href="#about-creator" data-nav-section="about-creator" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">WHO I AM</a>
-        <a href="#help-creator" data-nav-section="help-creator" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">IDEAS</a>
-        <a href="#live-chat" data-nav-section="live-chat" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">CHAT</a>
-        <a href="#leaderboard" data-nav-section="leaderboard" class="nav-section-link px-3 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">SCORES</a>
+        <a href="#home" data-nav-section="home" aria-current="location" class="nav-section-link is-active px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">HOME</a>
+        <a href="#quiz" data-nav-section="quiz" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">QUIZ</a>
+        <a href="#videos" data-nav-section="videos" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">VIDEOS</a>
+        <a href="#terminator-movies" data-nav-section="terminator-movies" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">MOVIES</a>
+        <a href="#lore-explained" data-nav-section="lore-explained" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">LORE</a>
+        <a href="#about-creator" data-nav-section="about-creator" class="nav-section-link px-3.5 py-1.5 rounded border border-transparent bg-white/5 text-slate-200 transition">WHO I AM</a>
       </nav>
     </header>
 
@@ -844,16 +856,66 @@
         </div>
       </section>
 
-      <!-- SECTION 3: FEATURED VIDEOS GALLERY -->
-      <section id="videos" class="scroll-mt-20 space-y-5">
-        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
-          <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OFFICIAL CHANNEL TRANSMISSIONS</p>
-            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">FEATURED VIDEO GALLERY</h2>
-          </div>
+      <!-- COMPACT TOP QUIZ SCORES (RIGHT UNDER QUIZ) -->
+      <div id="leaderboard" class="scroll-mt-24 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <h3 class="font-mono-hud text-sm sm:text-base font-bold uppercase tracking-wider text-slate-200">
+            🏆 TOP QUIZ SCORES
+          </h3>
+          <button id="btn-clear-scores" type="button" class="font-mono-hud text-xs text-slate-400 hover:text-[var(--t-accent-soft)] transition">
+            RESET SCORES
+          </button>
         </div>
 
-        <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        <div class="hud-frame rounded-lg overflow-hidden">
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-white/10 bg-[#080b11]/90 font-mono-hud text-xs uppercase text-slate-300">
+                  <th class="px-4 py-3">#</th>
+                  <th class="px-4 py-3">PLAYER</th>
+                  <th class="px-4 py-3">RANK</th>
+                  <th class="px-4 py-3">LEVEL</th>
+                  <th class="px-4 py-3 text-right">ACCURACY</th>
+                  <th class="px-4 py-3 text-right">SCORE</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body" class="divide-y divide-white/5 text-sm"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: FEATURED VIDEOS + 1-CLICK NEXT VIDEO POLL -->
+      <section id="videos" class="scroll-mt-20 space-y-8">
+        <div class="space-y-4">
+          <div>
+            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// OFFICIAL CHANNEL</p>
+            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">FEATURED VIDEOS</h2>
+          </div>
+
+          <div id="videos-grid" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+        </div>
+
+        <!-- 1-CLICK COMMUNITY POLL (ZERO TYPING — PERFECT FOR TV REMOTE) -->
+        <div id="vote-next" class="space-y-4 pt-2">
+          <div class="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// HELP CHOOSE THE NEXT VIDEO</p>
+              <h3 class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">VOTE: WHAT SHOULD WE MAKE NEXT?</h3>
+            </div>
+            <div class="flex items-center gap-3 font-mono-hud text-xs">
+              <span id="poll-status-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-3 py-1 text-[var(--t-accent-light)] font-bold">
+                1-CLICK VOTE
+              </span>
+              <a href="https://www.youtube.com/@Echoes_of_Skynet" target="_blank" rel="noopener noreferrer" class="text-slate-300 hover:text-white underline">
+                SUGGEST ON YOUTUBE ↗
+              </a>
+            </div>
+          </div>
+
+          <div id="poll-options-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
+        </div>
       </section>
 
       <!-- SECTION 4: TERMINATOR MOVIES (VISUAL WATCH SEQUENCE) -->
@@ -871,14 +933,14 @@
         <div id="terminator-movies-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5"></div>
       </section>
 
-      <!-- SECTION 4B: LORE EXPLAINED (VISUAL QUICK RECAPS) -->
+      <!-- SECTION 5: LORE EXPLAINED (VISUAL QUICK RECAPS) -->
       <section id="lore-explained" class="scroll-mt-20 space-y-4">
         <div class="flex flex-wrap items-end justify-between gap-3">
           <div>
             <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// TIMELINE ARCHIVE</p>
             <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">LORE EXPLAINED</h2>
           </div>
-          <span class="font-mono-hud rounded border border-amber-400/40 bg-amber-500/12 px-2.5 py-1 text-[11px] font-bold text-amber-200 uppercase">
+          <span class="font-mono-hud rounded border border-amber-400/40 bg-amber-500/12 px-2.5 py-1 text-xs font-bold text-amber-200 uppercase">
             ⚠ SPOILERS • QUICK RECAP
           </span>
         </div>
@@ -887,7 +949,7 @@
         <div id="lore-film-tabs" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 font-mono-hud text-xs">
           <button type="button" data-lore="t1" class="lore-tab-btn group relative overflow-hidden rounded-lg border-2 border-[var(--t-red)] bg-black text-left shadow-lg transition">
             <div class="aspect-video w-full overflow-hidden bg-black">
-              <img src="./assets/lore_t1.webp" alt="The Terminator (1984)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <img src="./assets/lore_t1.webp" alt="The Terminator (1984)" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
             <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-[var(--t-red)] px-1.5 py-0.5 text-[10px] font-black text-white shadow">#01</span>
@@ -895,7 +957,7 @@
           </button>
           <button type="button" data-lore="t2" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
             <div class="aspect-video w-full overflow-hidden bg-black">
-              <img src="./assets/lore_t2.webp" alt="Terminator 2: Judgment Day (1991)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <img src="./assets/lore_t2.webp" alt="Terminator 2: Judgment Day (1991)" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
             <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#02</span>
@@ -903,7 +965,7 @@
           </button>
           <button type="button" data-lore="t3" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
             <div class="aspect-video w-full overflow-hidden bg-black">
-              <img src="./assets/lore_t3.webp" alt="Terminator 3: Rise of the Machines (2003)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <img src="./assets/lore_t3.webp" alt="Terminator 3: Rise of the Machines (2003)" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
             <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#03</span>
@@ -911,7 +973,7 @@
           </button>
           <button type="button" data-lore="t4" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
             <div class="aspect-video w-full overflow-hidden bg-black">
-              <img src="./assets/lore_t4.webp" alt="Terminator Salvation (2009)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <img src="./assets/lore_t4.webp" alt="Terminator Salvation (2009)" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
             <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#04</span>
@@ -919,7 +981,7 @@
           </button>
           <button type="button" data-lore="t5" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
             <div class="aspect-video w-full overflow-hidden bg-black">
-              <img src="./assets/lore_t5.webp" alt="Terminator Genisys (2015)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <img src="./assets/lore_t5.webp" alt="Terminator Genisys (2015)" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
             <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#05</span>
@@ -927,7 +989,7 @@
           </button>
           <button type="button" data-lore="t6" class="lore-tab-btn group relative overflow-hidden rounded-lg border border-white/15 bg-black text-left opacity-80 hover:opacity-100 hover:border-white/40 transition">
             <div class="aspect-video w-full overflow-hidden bg-black">
-              <img src="./assets/lore_t6.webp" alt="Terminator: Dark Fate (2019)" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+              <img src="./assets/lore_t6.webp" alt="Terminator: Dark Fate (2019)" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
             </div>
             <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-transparent pointer-events-none"></div>
             <span class="lore-tab-num absolute top-1.5 left-1.5 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] font-bold text-slate-200">#06</span>
@@ -939,8 +1001,8 @@
         <div id="lore-dossier-card" class="hud-frame rounded-lg overflow-hidden bg-[#080b11]/95"></div>
       </section>
 
-      <!-- SECTION 5: WHO I AM -->
-      <section id="about-creator" class="scroll-mt-20 space-y-4">
+      <!-- SECTION 6: WHO I AM + TV-TO-PHONE QR CODES & SUPPORT -->
+      <section id="about-creator" class="scroll-mt-20 space-y-5">
         <div>
           <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// BEHIND THE CHANNEL</p>
           <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">WHO I AM</h2>
@@ -950,7 +1012,7 @@
           <!-- Creator Photo Frame -->
           <div class="md:col-span-4 bg-[#070a10]/95 p-5 flex items-center justify-center border-b md:border-b-0 md:border-r border-white/10">
             <div class="relative w-full max-w-[230px] aspect-square overflow-hidden rounded-lg border-2 border-[rgba(var(--t-accent-rgb),0.55)] bg-[#070a10] shadow-2xl">
-              <img id="about-photo-img" src="./assets/avatar.webp" alt="Rafael — Creator of Echoes of Skynet" class="h-full w-full object-cover" />
+              <img id="about-photo-img" src="./assets/avatar.webp" alt="Rafael — Creator of Echoes of Skynet" loading="lazy" decoding="async" class="h-full w-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent pointer-events-none"></div>
               <span class="font-mono-hud absolute bottom-2.5 left-2.5 rounded bg-black/80 border border-white/15 px-2 py-0.5 text-[10px] text-slate-200">@Echoes_of_Skynet</span>
             </div>
@@ -962,7 +1024,7 @@
               <h3 id="about-name-display" class="text-xl sm:text-2xl font-black uppercase tracking-tight text-white">
                 RAFAEL // ECHOES OF SKYNET
               </h3>
-              <p id="about-role-display" class="font-mono-hud text-xs text-[var(--t-accent-soft)]">
+              <p id="about-role-display" class="font-mono-hud text-xs sm:text-sm text-[var(--t-accent-soft)]">
                 Independent Brazilian Filmmaker • Writer, Editor &amp; Sound Designer
               </p>
             </div>
@@ -985,232 +1047,39 @@
             </div>
           </div>
         </div>
-      </section>
 
-      <!-- SECTION 5: HELP THE CREATOR -->
-      <section id="help-creator" class="scroll-mt-20 space-y-4">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// SEND AN IDEA TO RAFAEL</p>
-            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">HELP THE CREATOR</h2>
-          </div>
-          <span id="ideas-count-badge" class="font-mono-hud rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.14)] px-3 py-1 text-xs text-[var(--t-accent-light)] font-bold">
-            0 IDEAS
-          </span>
-        </div>
-
-        <div class="hud-frame rounded-lg overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-          <!-- Left: Submission Form / Locked Confirmation -->
-          <div class="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-white/10 bg-[#070a10]/95 p-5 sm:p-6 flex flex-col justify-between gap-4">
-            <form id="form-creator-idea" class="space-y-3.5">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                <div>
-                  <label for="idea-author" class="font-mono-hud block text-xs text-slate-300 mb-1">YOUR NAME</label>
-                  <input
-                    id="idea-author"
-                    type="text"
-                    maxlength="20"
-                    placeholder="Your name..."
-                    class="font-mono-hud w-full rounded border border-white/15 bg-black/70 px-3 py-2.5 text-sm text-white placeholder-slate-400 focus:border-[var(--t-red)] focus:outline-none"
-                  />
-                </div>
-                <div>
-                  <label for="idea-topic" class="font-mono-hud block text-xs text-slate-300 mb-1">TOPIC</label>
-                  <select id="idea-topic" class="font-mono-hud w-full rounded border border-white/15 bg-black/70 px-2.5 py-2 text-xs text-white focus:border-[var(--t-red)] focus:outline-none">
-                    <option value="Next Chapter">Next Chapter / Film</option>
-                    <option value="Lore Breakdown">Lore Breakdown</option>
-                    <option value="Behind the Scenes">Behind the Scenes</option>
-                    <option value="Quiz / Site">Quiz / Site Idea</option>
-                  </select>
-                </div>
+        <!-- WATCHING ON TV? SCAN WITH YOUR PHONE (HIGH-CONTRAST QR BRIDGE) -->
+        <div class="hud-frame rounded-lg p-5 sm:p-6 bg-[#080b11]/95">
+          <div class="flex flex-col lg:flex-row items-start lg:items-center justify-between gap-5">
+            <div class="space-y-1.5 max-w-md">
+              <div class="font-mono-hud text-xs font-bold uppercase tracking-wider text-[var(--t-accent-soft)]">
+                📺 WATCHING ON TV?
               </div>
-
-              <div class="space-y-1.5">
-                <div class="flex items-center justify-between font-mono-hud text-[11px]">
-                  <label for="idea-input" class="text-slate-400">YOUR IDEA</label>
-                  <span id="idea-char-count" class="text-slate-300 font-bold">0 / 200</span>
-                </div>
-                <textarea
-                  id="idea-input"
-                  rows="3"
-                  maxlength="200"
-                  required
-                  placeholder="Pitch the next scene, villain, or episode..."
-                  class="w-full rounded border border-white/15 bg-black/75 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-[var(--t-red)] focus:outline-none resize-none"
-                ></textarea>
-                <div class="h-1 w-full overflow-hidden rounded-full bg-white/10">
-                  <div id="idea-char-bar" class="h-full bg-[var(--t-red)] transition-all duration-150" style="width: 0%;"></div>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between gap-2 pt-1">
-                <span class="font-mono-hud text-[10px] text-slate-400 uppercase">1 IDEA / PERSON</span>
-                <button id="btn-submit-idea" type="submit" class="hud-btn-primary font-mono-hud rounded px-5 py-2.5 text-xs font-bold uppercase tracking-wider">
-                  SEND IDEA →
-                </button>
-              </div>
-            </form>
-
-            <!-- Locked State After 1 Idea Submitted -->
-            <div id="idea-submitted-lock" class="hidden space-y-4">
-              <div class="rounded border border-emerald-500/45 bg-emerald-500/12 p-4 space-y-1.5">
-                <div class="font-mono-hud text-xs font-bold text-emerald-300 uppercase tracking-wider">
-                  ✓ IDEA TRANSMITTED
-                </div>
-                <p class="text-xs text-slate-200">Thanks for pitching to Echoes of Skynet!</p>
-              </div>
-
-              <div class="rounded border border-white/10 bg-black/55 p-3.5 space-y-1.5">
-                <div class="font-mono-hud text-[10px] text-slate-400 uppercase">YOUR IDEA</div>
-                <p id="idea-my-preview" class="text-xs sm:text-sm text-white leading-relaxed"></p>
-                <div id="idea-my-meta" class="font-mono-hud text-[10px] text-[var(--t-accent-soft)]"></div>
-              </div>
-            </div>
-          </div>
-
-          <!-- Right: Live Community Ideas Feed -->
-          <div class="lg:col-span-7 bg-[#090c12]/90 p-5 sm:p-6 flex flex-col gap-3">
-            <div class="flex items-center justify-between border-b border-white/10 pb-2.5 font-mono-hud text-xs">
-              <span class="text-slate-300 font-bold uppercase">// COMMUNITY IDEAS</span>
-              <span id="ideas-sync-badge" class="text-[11px] text-slate-400">LIVE</span>
+              <h3 class="text-lg sm:text-xl font-black text-white">
+                SCAN WITH YOUR PHONE CAMERA
+              </h3>
+              <p class="text-sm text-slate-300 leading-relaxed">
+                Point your phone camera at the TV screen to subscribe on YouTube or open this portal on your phone in 1 second.
+              </p>
             </div>
 
-            <div id="ideas-list" class="space-y-2.5 max-h-[300px] overflow-y-auto pr-1"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 6: RESISTANCE LIVE CHAT -->
-      <section id="live-chat" class="scroll-mt-20 space-y-4">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// COMMUNITY COMMS</p>
-            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">RESISTANCE LIVE CHAT</h2>
-          </div>
-          <div class="flex flex-wrap items-center gap-2 font-mono-hud text-xs">
-            <span id="chat-online-pill" class="inline-flex items-center gap-2 rounded border border-emerald-500/40 bg-emerald-500/12 px-3 py-1 text-emerald-300 font-bold">
-              <span class="rec-dot inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-              <span id="chat-online-count">0</span> ONLINE
-            </span>
-            <span id="chat-mode-badge" class="hidden">LOCAL</span>
-          </div>
-        </div>
-
-        <div class="hud-frame rounded-lg overflow-hidden">
-          <div class="grid grid-cols-1 lg:grid-cols-12">
-            <!-- Main Live Chat Stream -->
-            <div class="lg:col-span-8 flex flex-col border-b lg:border-b-0 lg:border-r border-white/10">
-              <div class="flex items-center justify-between gap-2 border-b border-white/10 bg-[#080b11]/90 px-4 py-2.5 font-mono-hud text-xs">
-                <div class="flex items-center gap-2 text-slate-300">
-                  <span class="inline-block h-2 w-2 rounded-full bg-emerald-400"></span>
-                  <span>#ECHOES-OF-SKYNET</span>
+            <div class="grid grid-cols-2 gap-4 w-full sm:w-auto">
+              <div class="rounded-lg border border-white/15 bg-black/55 p-3 flex flex-col items-center gap-2 text-center">
+                <div class="bg-white p-2 rounded-md shadow-lg">
+                  <img src="./assets/qr_youtube.svg" alt="QR Code for Echoes of Skynet YouTube channel" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
                 </div>
-                <span id="chat-msg-count" class="text-slate-400">0 MESSAGES</span>
+                <div class="font-mono-hud text-xs font-bold text-white uppercase">YOUTUBE CHANNEL</div>
+                <div class="font-mono-hud text-[11px] text-slate-400">@Echoes_of_Skynet</div>
               </div>
 
-              <!-- Scrollable Messages Feed -->
-              <div id="chat-messages-feed" class="h-[320px] sm:h-[350px] overflow-y-auto p-4 space-y-2.5 bg-black/25"></div>
-
-              <!-- Quick Tactical Phrases (Enabled when joined) -->
-              <div id="chat-quick-bar" class="hidden items-center gap-1.5 overflow-x-auto whitespace-nowrap border-t border-white/10 bg-[#080b11]/70 px-4 py-2 font-mono-hud text-xs">
-                <button type="button" data-quick="I'll be back 🤖" class="chat-quick-btn rounded border border-white/10 bg-white/5 px-2.5 py-1 text-slate-200 hover:border-[var(--t-red)] transition">I'll be back 🤖</button>
-                <button type="button" data-quick="No fate but what we make!" class="chat-quick-btn rounded border border-white/10 bg-white/5 px-2.5 py-1 text-slate-200 hover:border-[var(--t-red)] transition">No fate!</button>
-                <button type="button" data-quick="🔥 Awesome episode!" class="chat-quick-btn rounded border border-white/10 bg-white/5 px-2.5 py-1 text-slate-200 hover:border-[var(--t-red)] transition">🔥 Awesome!</button>
-                <button type="button" data-quick="💀 Skynet is online!" class="chat-quick-btn rounded border border-white/10 bg-white/5 px-2.5 py-1 text-slate-200 hover:border-[var(--t-red)] transition">💀 Skynet!</button>
-                <button type="button" data-quick="⚡ T-800 > T-1000" class="chat-quick-btn rounded border border-white/10 bg-white/5 px-2.5 py-1 text-slate-200 hover:border-[var(--t-red)] transition">⚡ T-800 &gt; T-1000</button>
-              </div>
-
-              <!-- Join Gate (Shown before joining chat) -->
-              <form id="form-chat-join-gate" class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 border-t border-white/10 bg-[#070a10] p-3.5">
-                <input
-                  id="chat-gate-callsign"
-                  type="text"
-                  maxlength="20"
-                  autocomplete="off"
-                  placeholder="Enter your name to join the chat..."
-                  class="font-mono-hud flex-1 rounded border border-white/15 bg-[#0b0f17] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-[var(--t-red)] focus:outline-none"
-                />
-                <button type="submit" class="hud-btn-primary font-mono-hud shrink-0 rounded px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider">
-                  JOIN CHAT →
-                </button>
-              </form>
-
-              <!-- Message Composer (Shown after joining chat) -->
-              <form id="form-live-chat" class="hidden flex-col sm:flex-row gap-2 border-t border-white/10 bg-[#070a10] p-3">
-                <input
-                  id="chat-input-msg"
-                  type="text"
-                  maxlength="280"
-                  autocomplete="off"
-                  placeholder="Write a message..."
-                  class="flex-1 rounded border border-white/15 bg-[#0b0f17] px-3.5 py-2.5 text-sm text-white placeholder-slate-400 focus:border-[var(--t-red)] focus:outline-none"
-                />
-                <button type="submit" class="hud-btn-primary font-mono-hud shrink-0 rounded px-5 py-2.5 text-xs sm:text-sm font-bold uppercase tracking-wider">
-                  SEND →
-                </button>
-              </form>
-            </div>
-
-            <!-- Presence Sidebar -->
-            <div class="lg:col-span-4 bg-[#070a10]/85 p-4 sm:p-5 flex flex-col justify-between gap-4">
-              <div class="space-y-3.5">
-                <div class="flex items-center justify-between border-b border-white/10 pb-2">
-                  <span class="font-mono-hud text-xs font-bold text-[var(--t-accent-soft)]">ONLINE NOW</span>
-                  <span id="chat-roster-badge" class="font-mono-hud rounded bg-emerald-500/15 px-2 py-0.5 text-xs font-bold text-emerald-300">0</span>
+              <div class="rounded-lg border border-white/15 bg-black/55 p-3 flex flex-col items-center gap-2 text-center">
+                <div class="bg-white p-2 rounded-md shadow-lg">
+                  <img id="qr-secondary-img" src="./assets/qr_site.svg" alt="QR Code to open Echoes of Skynet on your phone" loading="lazy" decoding="async" class="h-28 w-28 sm:h-32 sm:w-32 block" />
                 </div>
-
-                <!-- Real Active Users List -->
-                <div id="chat-soldiers-list" class="max-h-44 overflow-y-auto space-y-1.5 pr-1"></div>
-
-                <!-- Simple Actions -->
-                <div class="grid grid-cols-2 gap-2 border-t border-white/10 pt-3">
-                  <button id="btn-chat-share-score" type="button" class="hud-btn-steel font-mono-hud rounded py-2.5 text-xs font-semibold uppercase">
-                    SHARE SCORE
-                  </button>
-                  <button id="btn-chat-sidebar-join" type="button" class="hud-btn-primary font-mono-hud rounded py-2.5 text-xs font-bold uppercase">
-                    JOIN
-                  </button>
-                </div>
-              </div>
-
-              <div class="flex items-center justify-between border-t border-white/10 pt-3">
-                <p id="chat-sync-note" class="text-xs text-slate-400">Real fans only.</p>
-                <button id="btn-chat-clear" type="button" class="font-mono-hud text-xs text-slate-400 hover:text-[var(--t-accent-soft)] transition">
-                  CLEAR
-                </button>
+                <div id="qr-secondary-title" class="font-mono-hud text-xs font-bold text-amber-200 uppercase">OPEN ON PHONE</div>
+                <div id="qr-secondary-sub" class="font-mono-hud text-[11px] text-slate-400">Quiz &amp; Support</div>
               </div>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- SECTION 5: TOP QUIZ SCORES -->
-      <section id="leaderboard" class="scroll-mt-20 space-y-4">
-        <div class="flex flex-wrap items-end justify-between gap-3">
-          <div>
-            <p class="font-mono-hud text-xs uppercase tracking-[0.18em] text-[var(--t-red)]">// HALL OF FAME</p>
-            <h2 class="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">TOP QUIZ SCORES</h2>
-          </div>
-          <button id="btn-clear-scores" type="button" class="font-mono-hud text-xs text-slate-400 hover:text-[var(--t-accent-soft)] transition">
-            RESET SCORES
-          </button>
-        </div>
-
-        <div class="hud-frame rounded-lg overflow-hidden">
-          <div class="overflow-x-auto">
-            <table class="w-full text-left border-collapse">
-              <thead>
-                <tr class="border-b border-white/10 bg-[#080b11]/90 font-mono-hud text-xs uppercase text-slate-300">
-                  <th class="px-4 py-3">#</th>
-                  <th class="px-4 py-3">PLAYER</th>
-                  <th class="px-4 py-3">RANK</th>
-                  <th class="px-4 py-3">LEVEL</th>
-                  <th class="px-4 py-3 text-right">ACCURACY</th>
-                  <th class="px-4 py-3 text-right">SCORE</th>
-                </tr>
-              </thead>
-              <tbody id="leaderboard-body" class="divide-y divide-white/5 text-sm"></tbody>
-            </table>
           </div>
         </div>
       </section>
@@ -1395,7 +1264,7 @@
       // 3. WEB AUDIO API TACTICAL SYNTHESIZER
       // =========================================================
       const SoundFX = {
-        enabled: true,
+        enabled: false,
         ctx: null,
         init() {
           if (!this.ctx && (window.AudioContext || window.webkitAudioContext)) {
@@ -2548,7 +2417,7 @@
           return `
             <a href="${escapeHtml(targetUrl)}" target="_blank" rel="noopener noreferrer" class="video-yt-link hud-frame group rounded-lg overflow-hidden flex flex-col ${isSoon ? 'border-amber-400/55 hover:border-amber-400' : 'border-[rgba(var(--t-accent-rgb),0.55)] hover:border-[var(--t-red)]'} transition">
               <div class="relative aspect-video w-full overflow-hidden bg-black">
-                <img src="${thumb}" alt="${escapeHtml(v.title)}" class="h-full w-full object-cover transition duration-500 group-hover:scale-105 group-hover:brightness-95" />
+                <img src="${thumb}" alt="${escapeHtml(v.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-500 group-hover:scale-105 group-hover:brightness-95" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
 
                 <div class="absolute top-3 left-3 flex items-center gap-2">
@@ -3138,440 +3007,6 @@
       }
 
       // =========================================================
-      // 10B. RESISTANCE LIVE CHAT ENGINE (REAL USERS ONLY — ZERO BOTS)
-      // =========================================================
-      const CHAT_KEY = 'echoes_of_skynet_chat_v2_real';
-      const PRESENCE_KEY = 'echoes_of_skynet_presence_v1';
-      const PRESENCE_TTL_MS = 22000;
-
-      const LiveChatEngine = {
-        sessionId: 'sol_' + Date.now() + '_' + Math.random().toString(36).slice(2, 7),
-        joined: false,
-        messages: [],
-        soldiers: {},
-        bc: null,
-        pollTimer: null,
-        heartbeatTimer: null,
-        globalConnected: false,
-
-        init() {
-          const saved = Storage.get(CHAT_KEY, null);
-          this.messages = Array.isArray(saved) ? saved : [];
-          this.loadLocalPresence();
-          this.setupCrossTab();
-          this.updateJoinUi();
-          this.render(false);
-          this.renderPresence();
-          this.syncGlobal(false);
-
-          clearInterval(this.heartbeatTimer);
-          this.heartbeatTimer = setInterval(() => {
-            if (this.joined) this.writePresence();
-            this.loadLocalPresence();
-            this.renderPresence();
-          }, 5000);
-
-          clearInterval(this.pollTimer);
-          this.pollTimer = setInterval(() => {
-            if (this.getFirebaseBase()) this.syncGlobal(false);
-          }, 4000);
-
-          window.addEventListener('beforeunload', () => {
-            if (this.joined) this.removePresence(true);
-          });
-        },
-
-        getFirebaseBase() {
-          const raw = (config.chatFirebaseUrl || '').trim().replace(/\/+$/, '');
-          return raw.startsWith('https://') ? raw : '';
-        },
-
-        getCallsign() {
-          const isHost = $('chat-toggle-host') && $('chat-toggle-host').checked;
-          if (isHost) return 'ECHOES_OF_SKYNET';
-          const sideVal = ($('chat-input-name') && $('chat-input-name').value.trim()) || '';
-          const gateVal = ($('chat-gate-callsign') && $('chat-gate-callsign').value.trim()) || '';
-          const quizVal = ($('input-player-name') && $('input-player-name').value.trim()) || '';
-          return (sideVal || gateVal || quizVal || 'SOLDIER_' + this.sessionId.slice(-3)).toUpperCase().slice(0, 20);
-        },
-
-        setupCrossTab() {
-          try {
-            if ('BroadcastChannel' in window) {
-              this.bc = new BroadcastChannel('echoes_of_skynet_real_chat');
-              this.bc.onmessage = (ev) => {
-                if (!ev.data) return;
-                if (ev.data.type === 'msg' && ev.data.payload) {
-                  if (!this.messages.some((m) => m.id === ev.data.payload.id)) {
-                    this.messages.push(ev.data.payload);
-                    this.messages = this.messages.slice(-80);
-                    this.render(true);
-                  }
-                } else if (ev.data.type === 'presence') {
-                  this.loadLocalPresence();
-                  this.renderPresence();
-                }
-              };
-            }
-          } catch {}
-        },
-
-        loadLocalPresence() {
-          const now = Date.now();
-          const raw = Storage.get(PRESENCE_KEY, {});
-          const cleaned = {};
-          Object.entries(raw || {}).forEach(([id, entry]) => {
-            if (entry && entry.ts && (now - entry.ts) < PRESENCE_TTL_MS) {
-              cleaned[id] = entry;
-            }
-          });
-          if (Object.keys(cleaned).length !== Object.keys(raw || {}).length) {
-            Storage.set(PRESENCE_KEY, cleaned);
-          }
-          if (!this.globalConnected) {
-            this.soldiers = cleaned;
-          }
-        },
-
-        writePresence() {
-          const entry = {
-            id: this.sessionId,
-            name: this.getCallsign(),
-            host: Boolean($('chat-toggle-host') && $('chat-toggle-host').checked),
-            ts: Date.now()
-          };
-          const raw = Storage.get(PRESENCE_KEY, {});
-          raw[this.sessionId] = entry;
-          Storage.set(PRESENCE_KEY, raw);
-          this.soldiers[this.sessionId] = entry;
-
-          if (this.bc) {
-            try { this.bc.postMessage({ type: 'presence' }); } catch {}
-          }
-
-          const fbBase = this.getFirebaseBase();
-          if (fbBase) {
-            fetch(`${fbBase}/echoes_presence/${encodeURIComponent(this.sessionId)}.json`, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(entry)
-            }).catch(() => {});
-          }
-        },
-
-        removePresence(isUnload = false) {
-          const raw = Storage.get(PRESENCE_KEY, {});
-          delete raw[this.sessionId];
-          Storage.set(PRESENCE_KEY, raw);
-          delete this.soldiers[this.sessionId];
-
-          if (this.bc) {
-            try { this.bc.postMessage({ type: 'presence' }); } catch {}
-          }
-
-          const fbBase = this.getFirebaseBase();
-          if (fbBase) {
-            const url = `${fbBase}/echoes_presence/${encodeURIComponent(this.sessionId)}.json`;
-            try {
-              fetch(url, { method: 'DELETE', keepalive: isUnload }).catch(() => {});
-            } catch {}
-          }
-        },
-
-        join(customCallsign = '') {
-          const sideInput = $('chat-input-name');
-          const gateInput = $('chat-gate-callsign');
-          if (customCallsign) {
-            if (sideInput) sideInput.value = customCallsign.toUpperCase();
-            if (gateInput) gateInput.value = customCallsign.toUpperCase();
-          } else if (gateInput && gateInput.value.trim() && sideInput && !sideInput.value.trim()) {
-            sideInput.value = gateInput.value.trim().toUpperCase();
-          } else if (sideInput && !sideInput.value.trim()) {
-            sideInput.value = this.getCallsign();
-          }
-
-          if (this.joined) return;
-          this.joined = true;
-          this.writePresence();
-          this.updateJoinUi();
-          this.renderPresence();
-
-          this.pushSystemEvent(`→ ${this.getCallsign()} joined the Resistance frequency.`);
-          SoundFX.correct();
-          showToast(`JOINED LIVE CHAT AS ${this.getCallsign()}`);
-          setTimeout(() => { if ($('chat-input-msg')) $('chat-input-msg').focus(); }, 60);
-        },
-
-        leave() {
-          if (!this.joined) return;
-          const name = this.getCallsign();
-          this.joined = false;
-          this.removePresence(false);
-          this.updateJoinUi();
-          this.renderPresence();
-          this.pushSystemEvent(`← ${name} left the Resistance frequency.`);
-          SoundFX.click();
-          showToast('LEFT RESISTANCE LIVE CHAT');
-        },
-
-        toggleJoin() {
-          if (this.joined) this.leave();
-          else this.join();
-        },
-
-        updateJoinUi() {
-          $('form-chat-join-gate').classList.toggle('hidden', this.joined);
-          $('form-chat-join-gate').classList.toggle('flex', !this.joined);
-          $('form-live-chat').classList.toggle('hidden', !this.joined);
-          $('form-live-chat').classList.toggle('flex', this.joined);
-          $('chat-quick-bar').classList.toggle('hidden', !this.joined);
-          $('chat-quick-bar').classList.toggle('flex', this.joined);
-
-          const headerBtn = $('btn-chat-header-join');
-          const sideBtn = $('btn-chat-sidebar-join');
-          if (this.joined) {
-            if (headerBtn) {
-              headerBtn.textContent = 'LEAVE';
-              headerBtn.className = 'hud-btn-steel rounded px-3 py-1 text-xs font-bold uppercase text-slate-300';
-            }
-            if (sideBtn) {
-              sideBtn.textContent = 'LEAVE';
-              sideBtn.className = 'hud-btn-steel font-mono-hud rounded py-2 text-xs font-bold uppercase';
-            }
-          } else {
-            if (headerBtn) {
-              headerBtn.textContent = 'JOIN';
-              headerBtn.className = 'hud-btn-primary rounded px-3 py-1 text-xs font-bold uppercase';
-            }
-            if (sideBtn) {
-              sideBtn.textContent = 'JOIN';
-              sideBtn.className = 'hud-btn-primary font-mono-hud rounded py-2 text-xs font-bold uppercase';
-            }
-          }
-        },
-
-        renderPresence() {
-          const list = Object.values(this.soldiers || {}).sort((a, b) => (b.host ? 1 : 0) - (a.host ? 1 : 0));
-          const count = list.length;
-          $('chat-online-count').textContent = String(count);
-          $('chat-roster-badge').textContent = String(count);
-
-          const rosterEl = $('chat-soldiers-list');
-          if (!rosterEl) return;
-          if (count === 0) {
-            rosterEl.innerHTML = `
-              <div class="rounded border border-white/10 bg-black/30 px-3 py-2.5 text-xs text-slate-400">
-                No Resistance Soldiers online yet. Click <strong class="text-white">JOIN CHAT</strong> to go active!
-              </div>
-            `;
-            return;
-          }
-
-          rosterEl.innerHTML = list.map((s) => {
-            const isMe = s.id === this.sessionId;
-            return `
-              <div class="flex items-center justify-between gap-2 rounded border border-white/10 bg-black/35 px-2.5 py-1.5 font-mono-hud text-xs">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="inline-block h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
-                  <span class="truncate font-bold ${s.host ? 'text-[var(--t-accent-soft)]' : 'text-slate-100'}">${escapeHtml(s.name)}</span>
-                </div>
-                <div class="flex items-center gap-1 shrink-0">
-                  ${s.host ? '<span class="rounded bg-[var(--t-red)] px-1.5 py-0.5 text-[10px] font-bold text-white">HOST</span>' : ''}
-                  ${isMe ? '<span class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">YOU</span>' : ''}
-                </div>
-              </div>
-            `;
-          }).join('');
-        },
-
-        formatClock(ts) {
-          const d = new Date(ts || Date.now());
-          return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}`;
-        },
-
-        pushSystemEvent(text) {
-          const evt = {
-            id: 'ev_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
-            author: 'SYSTEM',
-            role: 'system',
-            text,
-            ts: Date.now()
-          };
-          this.messages.push(evt);
-          this.messages = this.messages.slice(-80);
-          Storage.set(CHAT_KEY, this.messages);
-          this.render(true);
-          if (this.bc) {
-            try { this.bc.postMessage({ type: 'msg', payload: evt }); } catch {}
-          }
-        },
-
-        render(scrollBottom = true) {
-          const feed = $('chat-messages-feed');
-          if (!feed) return;
-          const userMsgCount = this.messages.filter((m) => m.role !== 'system').length;
-          $('chat-msg-count').textContent = `${userMsgCount} MESSAGE${userMsgCount === 1 ? '' : 'S'}`;
-
-          const badge = $('chat-mode-badge');
-          if (this.globalConnected) {
-            badge.textContent = 'GLOBAL LIVE SYNC';
-            badge.className = 'rounded border border-emerald-500/45 bg-emerald-500/15 px-2.5 py-1 text-emerald-300';
-          } else {
-            badge.textContent = 'LOCAL + TABS';
-            badge.className = 'rounded border border-white/15 bg-white/5 px-2.5 py-1 text-slate-300';
-          }
-
-          if (this.messages.length === 0) {
-            feed.innerHTML = `
-              <div class="h-full flex flex-col items-center justify-center text-center px-6 py-10 space-y-2">
-                <div class="font-mono-hud text-xs uppercase tracking-widest text-[var(--t-accent-soft)]">// FREQUENCY CLEAR • ZERO BOTS</div>
-                <p class="text-xs sm:text-sm text-slate-400 max-w-md">
-                  No messages yet. Click <strong class="text-white">JOIN CHAT</strong> below to connect as an active Resistance Soldier and start chatting!
-                </p>
-              </div>
-            `;
-            return;
-          }
-
-          feed.innerHTML = this.messages.map((m) => {
-            if (m.role === 'system') {
-              return `
-                <div class="font-mono-hud text-center text-[11px] text-slate-400 py-1">
-                  <span class="rounded bg-white/5 px-2.5 py-0.5">${escapeHtml(m.text)} • ${this.formatClock(m.ts)}</span>
-                </div>
-              `;
-            }
-
-            const isHost = m.role === 'host';
-            const isSelf = m.sessionId === this.sessionId || m.role === 'self';
-            const tagHtml = isHost
-              ? '<span class="rounded bg-[var(--t-red)] px-1.5 py-0.5 text-[10px] font-bold text-white">HOST</span>'
-              : isSelf
-                ? '<span class="rounded bg-white/10 px-1.5 py-0.5 text-[10px] text-slate-300">YOU</span>'
-                : '<span class="rounded bg-emerald-500/15 px-1.5 py-0.5 text-[10px] text-emerald-300">SOLDIER</span>';
-
-            const boxStyle = isHost
-              ? 'border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.12)]'
-              : isSelf
-                ? 'border-white/15 bg-white/[0.06]'
-                : 'border-white/10 bg-[#0b0f17]/85';
-
-            return `
-              <div class="rounded-md border px-3.5 py-2.5 ${boxStyle}">
-                <div class="flex items-center justify-between gap-2 font-mono-hud text-xs mb-1">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <span class="font-bold truncate ${isHost ? 'text-[var(--t-accent-soft)]' : 'text-white'}">${escapeHtml(m.author)}</span>
-                    ${tagHtml}
-                  </div>
-                  <span class="shrink-0 text-[11px] text-slate-500">${this.formatClock(m.ts)}</span>
-                </div>
-                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed break-words">${escapeHtml(m.text)}</p>
-              </div>
-            `;
-          }).join('');
-
-          if (scrollBottom) {
-            feed.scrollTop = feed.scrollHeight;
-          }
-        },
-
-        async send(rawText) {
-          if (!this.joined) {
-            showToast('CLICK "JOIN CHAT" FIRST TO SEND MESSAGES');
-            return;
-          }
-          const text = String(rawText || '').trim().slice(0, 280);
-          if (!text) return;
-
-          const isHost = Boolean($('chat-toggle-host') && $('chat-toggle-host').checked);
-          const msg = {
-            id: 'm_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
-            sessionId: this.sessionId,
-            author: this.getCallsign(),
-            role: isHost ? 'host' : 'member',
-            text,
-            ts: Date.now()
-          };
-
-          this.writePresence();
-          this.messages.push(msg);
-          this.messages = this.messages.slice(-80);
-          Storage.set(CHAT_KEY, this.messages);
-          SoundFX.click();
-          this.render(true);
-          this.renderPresence();
-
-          if (this.bc) {
-            try { this.bc.postMessage({ type: 'msg', payload: msg }); } catch {}
-          }
-
-          // Optional global push to Firebase Realtime Database
-          const fbBase = this.getFirebaseBase();
-          if (fbBase) {
-            try {
-              await fetch(`${fbBase}/echoes_chat.json`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(msg)
-              });
-              this.globalConnected = true;
-            } catch {}
-          }
-        },
-
-        async syncGlobal(manual = false) {
-          const fbBase = this.getFirebaseBase();
-          if (!fbBase) {
-            this.globalConnected = false;
-            this.loadLocalPresence();
-            this.render(false);
-            this.renderPresence();
-            return;
-          }
-          try {
-            const [msgRes, presRes] = await Promise.all([
-              fetch(`${fbBase}/echoes_chat.json?orderBy=%22ts%22&limitToLast=50`),
-              fetch(`${fbBase}/echoes_presence.json`)
-            ]);
-            if (!msgRes.ok) throw new Error('Firebase sync failed');
-            const msgData = await msgRes.json();
-            if (msgData && typeof msgData === 'object') {
-              const list = Object.values(msgData).filter((m) => m && m.text).sort((a, b) => (a.ts || 0) - (b.ts || 0));
-              if (list.length) {
-                this.messages = list.slice(-80);
-                Storage.set(CHAT_KEY, this.messages);
-              }
-            }
-            if (presRes.ok) {
-              const pData = await presRes.json();
-              const now = Date.now();
-              const active = {};
-              Object.entries(pData || {}).forEach(([id, entry]) => {
-                if (entry && entry.ts && (now - entry.ts) < PRESENCE_TTL_MS) active[id] = entry;
-              });
-              this.soldiers = active;
-            }
-            this.globalConnected = true;
-            this.render(true);
-            this.renderPresence();
-            if (manual) showToast('GLOBAL LIVE CHAT & ONLINE SOLDIERS CONNECTED!');
-          } catch {
-            this.globalConnected = false;
-            this.loadLocalPresence();
-            this.render(false);
-            this.renderPresence();
-          }
-        },
-
-        clearLocal() {
-          this.messages = [];
-          Storage.set(CHAT_KEY, this.messages);
-          this.render(true);
-          showToast('CHAT LOG CLEARED');
-        }
-      };
-
-      // =========================================================
       // 11. EVENT LISTENERS
       // =========================================================
 
@@ -3584,12 +3019,14 @@
         SoundFX.enabled = !SoundFX.enabled;
         $('icon-sound-on').classList.toggle('hidden', !SoundFX.enabled);
         $('icon-sound-off').classList.toggle('hidden', SoundFX.enabled);
-        $('label-sound').textContent = SoundFX.enabled ? 'SOUND: ON' : 'SOUND: OFF';
+        $('label-sound').textContent = SoundFX.enabled ? 'MUSIC: ON' : 'MUSIC: OFF';
         if (SoundFX.enabled) {
           SoundFX.click();
           AmbientMusicEngine.start();
+          showToast('♪ SOUNDTRACK & AUDIO ON');
         } else {
           AmbientMusicEngine.pause(true);
+          showToast('SOUNDTRACK MUTED');
         }
       });
 
@@ -3641,56 +3078,6 @@
         Storage.set(SCORE_KEY, leaderboard);
         renderLeaderboard();
         showToast('PERSONAL RECORDS CLEARED');
-      });
-
-      // Live Chat Listeners (Real Users Only — Zero Bots)
-      $('form-chat-join-gate').addEventListener('submit', (e) => {
-        e.preventDefault();
-        LiveChatEngine.join($('chat-gate-callsign').value.trim());
-      });
-
-      if ($('btn-chat-header-join')) $('btn-chat-header-join').addEventListener('click', () => LiveChatEngine.toggleJoin());
-      if ($('btn-chat-sidebar-join')) $('btn-chat-sidebar-join').addEventListener('click', () => LiveChatEngine.toggleJoin());
-
-      if ($('chat-input-name')) {
-        $('chat-input-name').addEventListener('change', () => {
-          if (LiveChatEngine.joined) {
-            LiveChatEngine.writePresence();
-            LiveChatEngine.renderPresence();
-          }
-        });
-      }
-
-      $('form-live-chat').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const input = $('chat-input-msg');
-        const txt = input.value.trim();
-        if (!txt) return;
-        input.value = '';
-        LiveChatEngine.send(txt);
-      });
-
-      document.querySelectorAll('.chat-quick-btn').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          LiveChatEngine.send(btn.dataset.quick);
-        });
-      });
-
-      $('btn-chat-share-score').addEventListener('click', () => {
-        if (!LiveChatEngine.joined) {
-          LiveChatEngine.join();
-        }
-        const myBest = leaderboard.find((r) => !r.benchmark);
-        if (myBest) {
-          LiveChatEngine.send(`🤖 T-800 QUIZ SCORE: ${Number(myBest.score).toLocaleString('en-US')} pts (${myBest.accuracy}% accuracy) — Rank: ${myBest.rank}! Can anyone beat me?`);
-        } else {
-          showToast('PLAY A T-800 QUIZ MATCH FIRST TO SHARE YOUR SCORE!');
-        }
-      });
-
-      $('btn-chat-clear').addEventListener('click', () => {
-        SoundFX.click();
-        LiveChatEngine.clearLocal();
       });
 
       // Keyboard shortcuts
@@ -3748,219 +3135,120 @@
       };
 
       // =========================================================
-      // 13. HELP THE CREATOR (1 IDEA PER PERSON • MAX 200 CHARS)
+      // 13. 1-CLICK COMMUNITY POLL (VOTE: NEXT VIDEO — TV FRIENDLY)
       // =========================================================
-      const IDEAS_KEY = 'echoes_of_skynet_ideas_v1';
-      const IDEA_LOCK_KEY = 'echoes_of_skynet_idea_lock_v1';
-      const VISITOR_ID_KEY = 'echoes_of_skynet_visitor_id_v1';
+      const POLL_VOTE_KEY = 'echoes_of_skynet_poll_vote_v1';
+      const POLL_COUNTS_KEY = 'echoes_of_skynet_poll_counts_v1';
 
-      const CreatorIdeasEngine = {
-        MAX_CHARS: 200,
-        ideas: [],
-        myIdea: null,
-        visitorId: '',
-        bc: null,
+      const POLL_OPTIONS = [
+        {
+          id: 'uprising_ch2',
+          title: 'Terminator: Uprising — Chapter 2',
+          subtitle: 'Continue Cole & Vex after the Foundry.',
+          img: './assets/uprising_ch1.webp',
+          baseVotes: 42
+        },
+        {
+          id: 't800_vs_t1000',
+          title: 'T-800 vs T-1000: Full Breakdown',
+          subtitle: 'Every secret of Cyberdyne’s deadliest units.',
+          img: './assets/t1000_metal.webp',
+          baseVotes: 29
+        },
+        {
+          id: 'future_war_2029',
+          title: 'The 2029 Future War Explained',
+          subtitle: 'From Judgment Day to Skynet’s final fall.',
+          img: './assets/skynet_2029.webp',
+          baseVotes: 21
+        },
+        {
+          id: 'behind_the_scenes',
+          title: 'Behind the Scenes: How We Film',
+          subtitle: 'VFX, sound design & filmmaking secrets.',
+          img: './assets/endo_factory.webp',
+          baseVotes: 14
+        }
+      ];
+
+      const NextVideoPollEngine = {
+        selectedId: '',
+        counts: {},
 
         init() {
-          let vid = Storage.get(VISITOR_ID_KEY, '');
-          if (!vid) {
-            vid = 'op_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 8);
-            Storage.set(VISITOR_ID_KEY, vid);
-          }
-          this.visitorId = vid;
-
-          const savedIdeas = Storage.get(IDEAS_KEY, []);
-          this.ideas = Array.isArray(savedIdeas) ? savedIdeas : [];
-          this.myIdea = Storage.get(IDEA_LOCK_KEY, null);
-
-          this.bindUi();
-          this.setupBroadcast();
-          this.updateFormState();
-          this.render();
-          this.syncGlobal();
-        },
-
-        getFirebaseBase() {
-          const raw = (config.chatFirebaseUrl || '').trim().replace(/\/+$/, '');
-          return raw.startsWith('https://') ? raw : '';
-        },
-
-        setupBroadcast() {
-          try {
-            if ('BroadcastChannel' in window) {
-              this.bc = new BroadcastChannel('echoes_of_skynet_ideas_v1');
-              this.bc.onmessage = (ev) => {
-                if (!ev.data || ev.data.type !== 'idea') return;
-                const incoming = ev.data.payload;
-                if (incoming && !this.ideas.some((i) => i.id === incoming.id)) {
-                  this.ideas.unshift(incoming);
-                  Storage.set(IDEAS_KEY, this.ideas.slice(0, 120));
-                  this.render();
-                }
-                if (ev.data.locked && ev.data.visitorId === this.visitorId) {
-                  this.myIdea = incoming;
-                  Storage.set(IDEA_LOCK_KEY, incoming);
-                  this.updateFormState();
-                }
-              };
-            }
-          } catch {}
-        },
-
-        bindUi() {
-          const textarea = $('idea-input');
-          const counter = $('idea-char-count');
-          const bar = $('idea-char-bar');
-
-          const refreshCounter = () => {
-            if (textarea.value.length > this.MAX_CHARS) {
-              textarea.value = textarea.value.slice(0, this.MAX_CHARS);
-            }
-            const len = textarea.value.length;
-            counter.textContent = `${len} / ${this.MAX_CHARS}`;
-            bar.style.width = `${(len / this.MAX_CHARS) * 100}%`;
-            counter.classList.remove('text-slate-300', 'text-amber-300', 'text-[var(--t-accent-soft)]');
-            if (len >= this.MAX_CHARS) {
-              counter.classList.add('text-[var(--t-accent-soft)]');
-            } else if (len >= 170) {
-              counter.classList.add('text-amber-300');
-            } else {
-              counter.classList.add('text-slate-300');
-            }
-          };
-
-          textarea.addEventListener('input', refreshCounter);
-          refreshCounter();
-
-          $('form-creator-idea').addEventListener('submit', (e) => {
-            e.preventDefault();
-            if (this.myIdea) {
-              showToast('LIMIT REACHED: ONLY 1 IDEA PER PERSON IS ALLOWED');
-              this.updateFormState();
-              return;
-            }
-            const rawText = textarea.value.trim().slice(0, this.MAX_CHARS);
-            if (!rawText) {
-              SoundFX.tick();
-              textarea.focus();
-              return;
-            }
-            const rawAuthor = $('idea-author').value.trim() || ($('input-player-name') && $('input-player-name').value.trim()) || '';
-            const author = (rawAuthor || 'RESISTANCE_FAN').toUpperCase().slice(0, 20);
-            const topic = $('idea-topic').value || 'Next Chapter';
-            const now = new Date();
-            const entry = {
-              id: this.visitorId,
-              author,
-              topic,
-              text: rawText,
-              ts: Date.now(),
-              dateLabel: now.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }) + ' • ' + now.toTimeString().slice(0, 5)
-            };
-
-            this.myIdea = entry;
-            Storage.set(IDEA_LOCK_KEY, entry);
-
-            if (!this.ideas.some((i) => i.id === entry.id)) {
-              this.ideas.unshift(entry);
-            }
-            this.ideas = this.ideas.slice(0, 120);
-            Storage.set(IDEAS_KEY, this.ideas);
-
-            if (this.bc) {
-              try { this.bc.postMessage({ type: 'idea', payload: entry, locked: true, visitorId: this.visitorId }); } catch {}
-            }
-
-            this.pushGlobal(entry);
-            this.updateFormState();
-            this.render();
-            SoundFX.correct();
-            showToast('IDEA TRANSMITTED TO RAFAEL! (1 OF 1 USED)');
+          this.selectedId = Storage.get(POLL_VOTE_KEY, '') || '';
+          const savedCounts = Storage.get(POLL_COUNTS_KEY, null);
+          this.counts = {};
+          POLL_OPTIONS.forEach((opt) => {
+            const saved = savedCounts && typeof savedCounts[opt.id] === 'number' ? savedCounts[opt.id] : opt.baseVotes;
+            this.counts[opt.id] = Math.max(opt.baseVotes, saved);
           });
+          this.render();
         },
 
-        updateFormState() {
-          const locked = Boolean(this.myIdea);
-          $('form-creator-idea').classList.toggle('hidden', locked);
-          $('idea-submitted-lock').classList.toggle('hidden', !locked);
-          if (locked) {
-            $('idea-my-preview').textContent = `"${this.myIdea.text}"`;
-            $('idea-my-meta').textContent = `${this.myIdea.author} • ${this.myIdea.topic.toUpperCase()} • ${this.myIdea.dateLabel || ''}`;
-          }
-        },
-
-        async pushGlobal(entry) {
-          const base = this.getFirebaseBase();
-          if (!base) return;
-          try {
-            // Keyed by visitorId so global DB also enforces 1 idea per visitor
-            await fetch(`${base}/ideas/${encodeURIComponent(this.visitorId)}.json`, {
-              method: 'PUT',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify(entry)
-            });
-          } catch {}
-        },
-
-        async syncGlobal() {
-          const base = this.getFirebaseBase();
-          const badge = $('ideas-sync-badge');
-          if (!base) {
-            badge.textContent = 'LOCAL & TAB SYNC • 1 PER PERSON';
+        vote(optionId) {
+          if (!POLL_OPTIONS.some((o) => o.id === optionId)) return;
+          const prev = this.selectedId;
+          if (prev === optionId) {
+            SoundFX.click();
+            showToast('VOTE ALREADY COUNTED!');
             return;
           }
-          try {
-            const res = await fetch(`${base}/ideas.json`);
-            if (!res.ok) throw new Error(`HTTP ${res.status}`);
-            const data = await res.json();
-            if (data && typeof data === 'object') {
-              const list = Object.values(data).filter((x) => x && x.text).sort((a, b) => (b.ts || 0) - (a.ts || 0));
-              this.ideas = list.slice(0, 120);
-              Storage.set(IDEAS_KEY, this.ideas);
-              if (data[this.visitorId] && !this.myIdea) {
-                this.myIdea = data[this.visitorId];
-                Storage.set(IDEA_LOCK_KEY, this.myIdea);
-                this.updateFormState();
-              }
-            }
-            badge.textContent = 'GLOBAL LIVE SYNC • 1 PER PERSON';
-            this.render();
-          } catch {
-            badge.textContent = 'LOCAL & TAB SYNC • 1 PER PERSON';
+          if (prev && this.counts[prev] > 0) {
+            this.counts[prev] -= 1;
           }
+          this.counts[optionId] = (this.counts[optionId] || 0) + 1;
+          this.selectedId = optionId;
+          Storage.set(POLL_VOTE_KEY, this.selectedId);
+          Storage.set(POLL_COUNTS_KEY, this.counts);
+          SoundFX.correct();
+          this.render();
+          showToast('✓ VOTE REGISTERED! THANK YOU!');
         },
 
         render() {
-          const list = $('ideas-list');
-          const count = this.ideas.length;
-          $('ideas-count-badge').textContent = `${count} IDEA${count === 1 ? '' : 'S'} TRANSMITTED`;
+          const grid = $('poll-options-grid');
+          const status = $('poll-status-badge');
+          if (!grid) return;
 
-          if (count === 0) {
-            list.innerHTML = `
-              <div class="rounded border border-dashed border-white/15 bg-black/40 p-6 text-center space-y-1.5">
-                <div class="font-mono-hud text-xs text-slate-300 font-bold">NO IDEAS TRANSMITTED YET</div>
-                <p class="text-xs text-slate-400">Be the first operative to pitch a chapter, twist, or Terminator video idea to Rafael (max 200 characters, 1 per person).</p>
-              </div>
-            `;
-            return;
+          const totalVotes = POLL_OPTIONS.reduce((sum, o) => sum + (this.counts[o.id] || 0), 0) || 1;
+          if (status) {
+            status.textContent = this.selectedId ? '✓ VOTED • CLICK TO CHANGE' : '1-CLICK VOTE';
           }
 
-          list.innerHTML = this.ideas.map((item) => {
-            const isMine = item.id === this.visitorId;
+          grid.innerHTML = POLL_OPTIONS.map((opt) => {
+            const count = this.counts[opt.id] || 0;
+            const pct = Math.round((count / totalVotes) * 100);
+            const selected = this.selectedId === opt.id;
+
             return `
-              <div class="rounded border ${isMine ? 'border-emerald-500/40 bg-emerald-500/8' : 'border-white/10 bg-black/50'} p-3.5 space-y-1.5">
-                <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-[11px]">
-                  <div class="flex items-center gap-2 min-w-0">
-                    <span class="font-bold text-white truncate">${escapeHtml(item.author || 'OPERATIVE')}</span>
-                    <span class="rounded border border-[rgba(var(--t-accent-rgb),0.4)] bg-[rgba(var(--t-accent-rgb),0.12)] px-1.5 py-0.5 text-[10px] text-[var(--t-accent-light)] uppercase">${escapeHtml(item.topic || 'IDEA')}</span>
-                    ${isMine ? '<span class="rounded bg-emerald-500/20 px-1.5 py-0.5 text-[10px] text-emerald-300 font-bold">YOURS</span>' : ''}
-                  </div>
-                  <span class="text-slate-500 text-[10px]">${escapeHtml(item.dateLabel || '')}</span>
+              <button type="button" data-poll-id="${opt.id}" class="poll-option-card hud-frame group text-left rounded-lg overflow-hidden flex flex-col bg-[#080b11]/95 transition ${selected ? 'border-2 border-[var(--t-red)] ring-2 ring-[rgba(var(--t-accent-rgb),0.4)]' : 'hover:border-[var(--t-red)]'}">
+                <div class="relative aspect-video w-full overflow-hidden bg-black">
+                  <img src="${opt.img}" alt="${escapeHtml(opt.title)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/15 to-transparent"></div>
+                  ${selected
+                    ? '<span class="font-mono-hud absolute top-2.5 left-2.5 rounded bg-[var(--t-red)] px-2.5 py-1 text-xs font-black text-white shadow">✓ YOUR VOTE</span>'
+                    : '<span class="font-mono-hud absolute top-2.5 left-2.5 rounded bg-black/80 border border-white/20 px-2.5 py-1 text-xs font-bold text-slate-200 group-hover:border-[var(--t-red)] group-hover:text-white">VOTE</span>'
+                  }
+                  <span class="font-mono-hud absolute bottom-2.5 right-2.5 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-xs font-black text-white">${pct}%</span>
                 </div>
-                <p class="text-xs sm:text-sm text-slate-200 leading-relaxed break-words">${escapeHtml(item.text)}</p>
-              </div>
+
+                <div class="p-3.5 sm:p-4 space-y-2.5 flex-1 flex flex-col justify-between">
+                  <div class="space-y-1">
+                    <div class="text-sm sm:text-base font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">${escapeHtml(opt.title)}</div>
+                    <p class="text-xs text-slate-300 leading-snug">${escapeHtml(opt.subtitle)}</p>
+                  </div>
+                  <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
+                    <div class="h-full ${selected ? 'bg-[var(--t-red)]' : 'bg-white/40'} transition-all duration-300" style="width: ${pct}%;"></div>
+                  </div>
+                </div>
+              </button>
             `;
           }).join('');
+
+          grid.querySelectorAll('.poll-option-card').forEach((btn) => {
+            btn.addEventListener('click', () => this.vote(btn.dataset.pollId));
+          });
         }
       };
 
@@ -4146,7 +3434,7 @@
             return `
               <a href="${escapeHtml(m.justWatch)}" target="_blank" rel="noopener noreferrer" class="hud-frame group rounded-lg overflow-hidden flex flex-col bg-[#080b11]/95 hover:border-[var(--t-red)] transition" title="Where to watch ${escapeHtml(m.title)}">
                 <div class="relative aspect-video bg-black overflow-hidden">
-                  <img src="${imgSrc}" alt="${escapeHtml(m.title)} (${escapeHtml(m.year)})" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                  <img src="${imgSrc}" alt="${escapeHtml(m.title)} (${escapeHtml(m.year)})" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
                   <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black text-white shadow">#${escapeHtml(m.seq)}</span>
                   <span class="font-mono-hud absolute bottom-2 right-2 rounded bg-black/80 border border-white/20 px-1.5 py-0.5 text-[10px] text-slate-200">${escapeHtml(m.year)}</span>
                 </div>
@@ -4316,7 +3604,7 @@
             <div class="grid grid-cols-1 lg:grid-cols-12">
               <!-- Visual Movie Banner -->
               <div class="lg:col-span-5 relative aspect-video lg:aspect-auto lg:min-h-[260px] bg-black overflow-hidden border-b lg:border-b-0 lg:border-r border-white/10">
-                <img src="${imgSrc}" alt="${escapeHtml(item.title)} (${escapeHtml(item.year)})" class="h-full w-full object-cover" />
+                <img src="${imgSrc}" alt="${escapeHtml(item.title)} (${escapeHtml(item.year)})" loading="lazy" decoding="async" class="h-full w-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/30"></div>
                 <div class="font-mono-hud absolute top-3 left-3 flex items-center gap-2 text-[11px]">
                   <span class="rounded bg-[var(--t-red)] px-2 py-0.5 font-black text-white">${escapeHtml(item.num)} / 06</span>
@@ -4504,15 +3792,11 @@
       const NavScrollSpyEngine = {
         sectionIds: [
           'home',
-          'telemetry',
           'quiz',
           'videos',
           'terminator-movies',
           'lore-explained',
-          'about-creator',
-          'help-creator',
-          'live-chat',
-          'leaderboard'
+          'about-creator'
         ],
         currentId: 'home',
         lockUntil: 0,
@@ -4980,6 +4264,17 @@
         }
       };
 
+      // Pause background cinema reel when tab/TV app is hidden to save GPU/RAM
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && ReelEngine.playing) {
+          ReelEngine.pause();
+          ReelEngine._pausedByHide = true;
+        } else if (!document.hidden && ReelEngine._pausedByHide) {
+          ReelEngine._pausedByHide = false;
+          ReelEngine.play();
+        }
+      });
+
       // Boot sequence
       ThemeEngine.init();
       applyChannelConfig();
@@ -4989,11 +4284,9 @@
       PopulationSimEngine.init();
       TerminatorMoviesEngine.init();
       LoreExplainedEngine.init();
-      CreatorIdeasEngine.init();
-      LiveChatEngine.init();
+      NextVideoPollEngine.init();
       NavScrollSpyEngine.init();
       TVRemoteNavEngine.init();
-      AmbientMusicEngine.armAutoStart();
     })();
   </script>
 </body>
