@@ -1371,7 +1371,13 @@
         u_ch7: './assets/universe/ch7_swarm.webp',
         u_ch8: './assets/universe/ch8_architects.webp',
         u_ch9: './assets/universe/ch9_2026.webp',
-        u_ch10: './assets/universe/ch10_convergence.webp'
+        u_ch10: './assets/universe/ch10_convergence.webp',
+        b_bts00: './assets/bts/bts00_trailer.webp',
+        b_bts01: './assets/bts/bts01_ch1_2.webp',
+        b_bts02: './assets/bts/bts02_ch3_4.webp',
+        b_bts03: './assets/bts/bts03_ch5_6.webp',
+        b_bts04: './assets/bts/bts04_ch7_8.webp',
+        b_bts05: './assets/bts/bts05_ch9_10.webp'
       };
 
       const REEL_SCENES = [
@@ -5590,7 +5596,7 @@
           covers: 'FILM 0',
           status: 'ready',
           progress: 100,
-          cover: 'r_blueprints',
+          cover: 'b_bts00',
           youtubeUrl: 'https://youtu.be/wpGskznbjMk',
           title: {
             en: 'Behind the Scenes — Echoes of Skynet Trailer & Director Setup',
@@ -5608,7 +5614,7 @@
           covers: 'CH. 1 + 2',
           status: 'editing',
           progress: 40,
-          cover: 'r_neuralCpu',
+          cover: 'b_bts01',
           youtubeUrl: '',
           title: {
             en: 'Making Of Chapters 1 & 2 — Uprising & Reckoning',
@@ -5626,7 +5632,7 @@
           covers: 'CH. 3 + 4',
           status: 'planned',
           progress: 0,
-          cover: 'r_cyberArm',
+          cover: 'b_bts02',
           youtubeUrl: '',
           title: {
             en: 'Making Of Chapters 3 & 4 — Ascension & Experiment X',
@@ -5644,7 +5650,7 @@
           covers: 'CH. 5 + 6',
           status: 'planned',
           progress: 0,
-          cover: 'r_serverAisle',
+          cover: 'b_bts03',
           youtubeUrl: '',
           title: {
             en: 'Making Of Chapters 5 & 6 — Extinction & 1944',
@@ -5662,7 +5668,7 @@
           covers: 'CH. 7 + 8',
           status: 'planned',
           progress: 0,
-          cover: 'r_timeChamber',
+          cover: 'b_bts04',
           youtubeUrl: '',
           title: {
             en: 'Making Of Chapters 7 & 8 — Swarm & The Architects',
@@ -5680,7 +5686,7 @@
           covers: 'CH. 9 + 10',
           status: 'planned',
           progress: 0,
-          cover: 'factory',
+          cover: 'b_bts05',
           youtubeUrl: '',
           title: {
             en: 'Making Of Chapters 9 & 10 — 2026 & Convergence (Finale)',
@@ -5706,7 +5712,7 @@
           const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
 
           listEl.innerHTML = BTS_EPISODES.map((ep) => {
-            const imgSrc = ARTWORK[ep.cover] || ARTWORK.r_blueprints;
+            const imgSrc = ARTWORK[ep.cover] || ARTWORK.b_bts00;
             const titleText = (ep.title && (ep.title[lang] || ep.title.en)) || ep.code;
             const descText = (ep.desc && (ep.desc[lang] || ep.desc.en)) || '';
             const hasLink = Boolean(ep.youtubeUrl && ep.youtubeUrl.trim());
@@ -5736,16 +5742,17 @@
             const ytIconSvg = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
 
             const inner = `
-              <div class="relative w-full sm:w-56 md:w-64 aspect-video shrink-0 overflow-hidden bg-black">
-                <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105 ${!isReady && !hasLink ? 'brightness-75' : ''}" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/25"></div>
-                <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black text-white shadow">${escapeHtml(ep.code)}</span>
-                <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/20 px-2 py-0.5 text-[10px] font-bold text-slate-200">${escapeHtml(ep.covers)}</span>
-                <span class="font-mono-hud absolute bottom-2 left-2 rounded border px-2 py-0.5 text-[11px] font-black uppercase shadow ${badgeClass}">${escapeHtml(badgeText)}</span>
+              <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
+                <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                <span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-2 py-0.5 text-[10px] font-bold text-slate-100 shadow">${escapeHtml(ep.covers)}</span>
               </div>
 
               <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
                 <div class="space-y-2 min-w-0 flex-1">
+                  <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
+                    <span class="rounded bg-[var(--t-red)] px-2 py-0.5 text-[10px] font-black text-white shadow">${escapeHtml(ep.code)}</span>
+                    <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow ${badgeClass}">${escapeHtml(badgeText)}</span>
+                  </div>
                   <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
                     ${escapeHtml(titleText)}
                   </h3>
