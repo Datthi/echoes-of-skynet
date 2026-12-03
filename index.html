@@ -535,7 +535,6 @@
           <div id="hero-reel-stage" class="absolute inset-0 overflow-hidden bg-black">
             <img id="hero-reel-a" src="./assets/hero.webp" alt="Terminator T-800 optical cinema reel" class="reel-layer is-visible motion-0" />
             <img id="hero-reel-b" src="./assets/skynet_2029.webp" alt="" class="reel-layer" />
-            <video id="hero-custom-video" class="hidden absolute inset-0 h-full w-full object-cover" autoplay muted loop playsinline></video>
             <!-- Readability Gradients -->
             <div class="absolute inset-0 bg-gradient-to-r from-[#050609]/92 via-[#050609]/70 to-[#050609]/20"></div>
             <div class="absolute inset-0 bg-gradient-to-t from-[#050609]/90 via-transparent to-[#050609]/45"></div>
@@ -1281,9 +1280,6 @@
       </div>
     </footer>
   </div>
-
-  <!-- EMBEDDED BACKGROUND AUDIO ELEMENT -->
-  <audio id="custom-bgm-audio" loop preload="auto" class="hidden"></audio>
 
   <!-- TV REMOTE D-PAD HUD HINT (ONLY SHOWN IN TV / KEYBOARD NAVIGATION MODE) -->
   <div id="tv-remote-hud" aria-hidden="true" class="fixed bottom-4 left-4 z-40 hidden items-center gap-2 rounded border border-[rgba(var(--t-accent-rgb),0.55)] bg-[#070a10]/92 px-3 py-1.5 font-mono-hud text-[11px] text-slate-200 shadow-2xl backdrop-blur-md pointer-events-none">
@@ -2476,8 +2472,6 @@
         masterGain: null,
         bgmBus: null,
         delaySend: null,
-        customObjectUrl: '',
-        customTrackLabel: '',
         currentTrackIndex: -1,
         autoStartArmed: false,
 
@@ -2585,10 +2579,6 @@
             this.masterGain.gain.setValueAtTime(Math.max(0.0001, this.masterGain.gain.value), now);
             this.masterGain.gain.linearRampToValueAtTime(this.getTargetGain(), now + 0.45);
           }
-        },
-
-        getCustomSource() {
-          return this.customObjectUrl || (config && config.customBgmUrl ? config.customBgmUrl.trim() : '');
         },
 
         ensureAudioGraph() {
@@ -2788,22 +2778,6 @@
             this.elapsed = 0;
             this.stepIndex = 0;
           }
-          const customSrc = this.getCustomSource();
-
-          if (customSrc) {
-            const audioEl = $('custom-bgm-audio');
-            if (audioEl.src !== customSrc) audioEl.src = customSrc;
-            audioEl.volume = gentleFadeIn ? 0.02 : this.volume;
-            audioEl.play().then(() => {
-              this.playing = true;
-              this.startUiLoop();
-              this.updateUi();
-            }).catch(() => {
-              this.startSynth({ gentleFadeIn });
-            });
-            return;
-          }
-
           this.startSynth({ gentleFadeIn });
         },
 
@@ -2852,9 +2826,6 @@
           clearInterval(this.schedulerId);
           clearInterval(this.uiTimerId);
 
-          const audioEl = $('custom-bgm-audio');
-          if (audioEl && !audioEl.paused) audioEl.pause();
-
           if (this.masterGain && SoundFX.ctx) {
             const now = SoundFX.ctx.currentTime;
             this.masterGain.gain.cancelScheduledValues(now);
@@ -2879,8 +2850,6 @@
         setVolume(pct) {
           const clamped = Math.max(0, Math.min(100, Math.round(Number(pct))));
           this.volume = clamped / 100;
-          const audioEl = $('custom-bgm-audio');
-          if (audioEl) audioEl.volume = this.volume;
           if (this.masterGain && SoundFX.ctx && this.playing) {
             if (SoundFX.ctx.state === 'suspended') {
               SoundFX.ctx.resume().catch(() => {});
@@ -2932,31 +2901,19 @@
           showToast(`♪ VOLUME: ${nextPct}%`);
         },
 
-        loadLocalFile(file) {
-          if (!file) return;
-          if (this.customObjectUrl) URL.revokeObjectURL(this.customObjectUrl);
-          this.customObjectUrl = URL.createObjectURL(file);
-          this.customTrackLabel = file.name.replace(/\.[^/.]+$/, '').toUpperCase().slice(0, 26);
-          if (this.playing) this.pause(false);
-          if (SoundFX.enabled) this.start();
-          showToast(`LOADED TRACK: ${this.customTrackLabel}`);
-        },
-
         startUiLoop() {
           clearInterval(this.uiTimerId);
           this.uiTimerId = setInterval(() => {
             if (!this.playing) return;
-            if (!this.getCustomSource()) {
-              const sec = (performance.now() - this.startedAt) / 1000;
-              if (sec >= this.TOTAL_SECONDS) {
-                // Seamlessly pick a new random track from the 5 dark sci-fi tracks
-                this.pickRandomTrack();
-                this.elapsed = 0;
-                this.stepIndex = 0;
-                this.startedAt = performance.now();
-              } else {
-                this.elapsed = sec;
-              }
+            const sec = (performance.now() - this.startedAt) / 1000;
+            if (sec >= this.TOTAL_SECONDS) {
+              // Seamlessly pick a new random track from the 5 dark sci-fi tracks
+              this.pickRandomTrack();
+              this.elapsed = 0;
+              this.stepIndex = 0;
+              this.startedAt = performance.now();
+            } else {
+              this.elapsed = sec;
             }
           }, 500);
         },
@@ -3034,19 +2991,6 @@
         heroTitle: 'CAN YOU SURVIVE SKYNET?',
         heroSubtitle: 'Terminator films, Future War lore & the interactive T-800 Quiz.',
         reelIntervalMs: 5500,
-        customBgVideoUrl: '',
-        customBgmUrl: '',
-        chatFirebaseUrl: '',
-        telemetry: {
-          subscribers: 14820,
-          subGoal: 25000,
-          views: 1284910,
-          watchHours: 86412.4,
-          watchingNow: 128,
-          liveTicker: true,
-          youtubeChannelId: '@Echoes_of_Skynet',
-          youtubeApiKey: ''
-        },
         links: {
           youtube: 'https://www.youtube.com/@Echoes_of_Skynet',
           // Paste your Buy Me a Coffee URL below (e.g. 'https://buymeacoffee.com/echoesofskynet')
@@ -3442,7 +3386,14 @@
       // =========================================================
       const SCORE_KEY  = 'terminator_hub_scores_v3_en';
 
-      const config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+      const deepFreeze = (obj) => {
+        if (obj && typeof obj === 'object') {
+          Object.freeze(obj);
+          Object.values(obj).forEach(deepFreeze);
+        }
+        return obj;
+      };
+      const config = deepFreeze(JSON.parse(JSON.stringify(DEFAULT_CONFIG)));
       const DEFAULT_CREATOR_PHOTO = './assets/avatar.webp';
 
       let leaderboard = Storage.get(SCORE_KEY, null);
@@ -3657,20 +3608,6 @@
 
         togglePlay() {
           this.setPlaying(!this.playing);
-        },
-
-        syncCustomVideo() {
-          const vid = $('hero-custom-video');
-          const url = (config.customBgVideoUrl || '').trim();
-          if (url) {
-            vid.src = url;
-            vid.classList.remove('hidden');
-            vid.play().catch(() => {});
-          } else {
-            vid.pause();
-            vid.removeAttribute('src');
-            vid.classList.add('hidden');
-          }
         }
       };
 
@@ -3753,7 +3690,6 @@
         });
 
         renderAboutSection();
-        ReelEngine.syncCustomVideo();
         renderVideos();
       }
 
