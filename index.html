@@ -1360,7 +1360,18 @@
         r_rainOptics: './assets/reel_t800_hud_visor_rain.webp',
         r_timeChamber: './assets/reel_time_chamber_rings.webp',
         r_tokyoStorm: './assets/reel_tokyo_rain_cyberpunk.webp',
-        r_wastelandArena: './assets/reel_wasteland_arena_ruins.webp'
+        r_wastelandArena: './assets/reel_wasteland_arena_ruins.webp',
+        u_film0: './assets/universe/film0_trailer.webp',
+        u_ch2: './assets/universe/ch2_reckoning.webp',
+        u_spinoff01: './assets/universe/spinoff01_zero_hour.webp',
+        u_ch3: './assets/universe/ch3_ascension.webp',
+        u_ch4: './assets/universe/ch4_experiment_x.webp',
+        u_ch5: './assets/universe/ch5_extinction.webp',
+        u_ch6: './assets/universe/ch6_1944.webp',
+        u_ch7: './assets/universe/ch7_swarm.webp',
+        u_ch8: './assets/universe/ch8_architects.webp',
+        u_ch9: './assets/universe/ch9_2026.webp',
+        u_ch10: './assets/universe/ch10_convergence.webp'
       };
 
       const REEL_SCENES = [
@@ -3065,7 +3076,7 @@
             duration: 'TRAILER',
             views: 'Official Premiere',
             date: 'YouTube',
-            cover: 'hero',
+            cover: 'u_film0',
             youtubeUrl: 'https://youtu.be/wpGskznbjMk',
             desc: 'Official channel trailer, creator intro, and a look inside our Future War universe.'
           }
@@ -5205,7 +5216,7 @@
           progress: 100,
           duration: 'TRAILER + BTS',
           releaseDate: { en: 'LIVE NOW', pt: 'NO AR', es: 'DISPONIBLE' },
-          cover: 'hero',
+          cover: 'u_film0',
           youtubeUrl: 'https://youtu.be/wpGskznbjMk',
           title: {
             en: 'TERMINATOR: ECHOES OF SKYNET (Trailer + BTS)',
@@ -5243,7 +5254,7 @@
           progress: 100,
           duration: '53:34',
           releaseDate: { en: '~DEC 19', pt: '~19 DEZ', es: '~19 DIC' },
-          cover: 'r_tokyoStorm',
+          cover: 'u_ch2',
           youtubeUrl: '',
           title: {
             en: 'TERMINATOR: RECKONING',
@@ -5263,7 +5274,7 @@
           progress: 85,
           duration: '~20 MIN',
           releaseDate: { en: '~JAN 3', pt: '~3 JAN', es: '~3 ENE' },
-          cover: 'r_judgmentDay',
+          cover: 'u_spinoff01',
           youtubeUrl: '',
           title: {
             en: 'SKYNET FILES: ZERO HOUR (Lore Special)',
@@ -5282,7 +5293,7 @@
           progress: 92,
           duration: '',
           releaseDate: { en: '~JAN 18', pt: '~18 JAN', es: '~18 ENE' },
-          cover: 'r_orbitalGrid',
+          cover: 'u_ch3',
           youtubeUrl: '',
           title: {
             en: 'TERMINATOR: ASCENSION (Skynet God)',
@@ -5301,7 +5312,7 @@
           progress: 92,
           duration: '',
           releaseDate: { en: '~FEB 2', pt: '~2 FEV', es: '~2 FEB' },
-          cover: 'r_a10',
+          cover: 'u_ch4',
           youtubeUrl: '',
           title: {
             en: 'TERMINATOR: EXPERIMENT X',
@@ -5320,7 +5331,7 @@
           progress: 78,
           duration: '',
           releaseDate: { en: '~FEB 17', pt: '~17 FEV', es: '~17 FEB' },
-          cover: 'r_foundryCatwalk',
+          cover: 'u_ch5',
           youtubeUrl: '',
           title: {
             en: 'TERMINATOR: EXTINCTION (Dinosaurs)',
@@ -5339,7 +5350,7 @@
           progress: 25,
           duration: '',
           releaseDate: { en: '~MAR 4', pt: '~4 MAR', es: '~4 MAR' },
-          cover: 'r_trench',
+          cover: 'u_ch6',
           youtubeUrl: '',
           title: {
             en: 'TERMINATOR: 1944 (World War II)',
@@ -5358,7 +5369,7 @@
           progress: 15,
           duration: '',
           releaseDate: { en: '~MAR 19', pt: '~19 MAR', es: '~19 MAR' },
-          cover: 'r_subwayShelter',
+          cover: 'u_ch7',
           youtubeUrl: '',
           title: {
             en: 'TERMINATOR: SWARM (The Hive)',
@@ -5377,7 +5388,7 @@
           progress: 10,
           duration: '',
           releaseDate: { en: '~APR 3', pt: '~3 ABR', es: '~3 ABR' },
-          cover: 'r_timeChamber',
+          cover: 'u_ch8',
           youtubeUrl: '',
           title: {
             en: 'TERMINATOR: THE ARCHITECTS (Genesis)',
@@ -5396,7 +5407,7 @@
           progress: 10,
           duration: '',
           releaseDate: { en: '~APR 18', pt: '~18 ABR', es: '~18 ABR' },
-          cover: 'r_neonAlley',
+          cover: 'u_ch9',
           youtubeUrl: '',
           title: {
             en: 'TERMINATOR: 2026 (Infiltration)',
@@ -5415,7 +5426,7 @@
           progress: 10,
           duration: '',
           releaseDate: { en: '~MAY 3', pt: '~3 MAI', es: '~3 MAY' },
-          cover: 'r_pyramidCore',
+          cover: 'u_ch10',
           youtubeUrl: '',
           title: {
             en: 'TERMINATOR: CONVERGENCE (Season 1 Finale)',
@@ -5518,22 +5529,21 @@
             const ytIconSvg = '<svg class="h-3.5 w-3.5 shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31.4 31.4 0 0 0 0 12a31.4 31.4 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31.4 31.4 0 0 0 24 12a31.4 31.4 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>';
 
             const inner = `
-              <div class="relative w-full sm:w-56 md:w-64 aspect-video shrink-0 overflow-hidden bg-black">
-                <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105 ${!isLive && !isReady && !hasLink ? 'brightness-75' : ''}" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25"></div>
-                <span class="font-mono-hud absolute top-2 left-2 rounded px-2 py-0.5 text-[11px] font-black shadow ${codeBadgeClass}">${escapeHtml(ep.code)}</span>
-                ${ep.duration ? `<span class="font-mono-hud absolute bottom-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white">${escapeHtml(ep.duration)}</span>` : ''}
-                <span class="font-mono-hud absolute bottom-2 left-2 rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow ${badgeClass}">${escapeHtml(badgeText)}</span>
+              <div class="relative w-full sm:w-64 md:w-80 aspect-video shrink-0 overflow-hidden bg-black">
+                <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105" />
+                ${ep.duration ? `<span class="font-mono-hud absolute top-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white shadow">${escapeHtml(ep.duration)}</span>` : ''}
               </div>
 
               <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
                 <div class="space-y-2 min-w-0 flex-1">
-                  <div class="flex flex-wrap items-center gap-2">
-                    <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
-                      ${escapeHtml(titleText)}
-                    </h3>
-                    ${relText ? `<span class="font-mono-hud rounded border ${ep.code === 'CHAPTER 1' ? 'border-amber-400/70 bg-amber-500/20 text-amber-100' : (isLive ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100' : 'border-white/20 bg-white/10 text-slate-200')} px-2 py-0.5 text-[11px] font-bold uppercase">${escapeHtml(relText)}</span>` : ''}
+                  <div class="flex flex-wrap items-center gap-1.5 font-mono-hud">
+                    <span class="rounded px-2 py-0.5 text-[10px] font-black shadow ${codeBadgeClass}">${escapeHtml(ep.code)}</span>
+                    <span class="rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow ${badgeClass}">${escapeHtml(badgeText)}</span>
+                    ${relText ? `<span class="rounded border ${ep.code === 'CHAPTER 1' ? 'border-amber-400/70 bg-amber-500/20 text-amber-100' : (isLive ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100' : 'border-white/20 bg-white/10 text-slate-200')} px-2 py-0.5 text-[10px] font-bold uppercase">${escapeHtml(relText)}</span>` : ''}
                   </div>
+                  <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
+                    ${escapeHtml(titleText)}
+                  </h3>
                   <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
                   ${pct > 0 ? `
                     <div class="flex items-center gap-2.5 pt-0.5 max-w-xs">
