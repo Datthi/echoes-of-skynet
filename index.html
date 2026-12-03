@@ -699,18 +699,29 @@
           </a>
         </div>
 
-        <!-- Compact Overall Season Progress Bar -->
+        <!-- Compact Overall Season Progress Bar + Release Cadence -->
         <div class="hud-frame rounded-lg p-4 sm:p-5 bg-[#080b11]/95 space-y-3">
+          <div class="flex flex-wrap items-center gap-2 font-mono-hud text-xs">
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-emerald-400/60 bg-emerald-500/20 px-2.5 py-1 font-bold uppercase text-emerald-100">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse"></span>
+              <span data-i18n="s1_schedule_premiere">EPISODE 1 PREMIERE: DEC 4</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5 rounded-md border border-sky-400/50 bg-sky-500/15 px-2.5 py-1 font-bold uppercase text-sky-100">
+              <span>📅</span>
+              <span data-i18n="s1_schedule_cadence">NEW RELEASE APPROX. EVERY 15 DAYS</span>
+            </span>
+          </div>
+
           <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
-            <span id="season1-summary-text" class="text-slate-200 font-bold uppercase">1 READY • 3 IN PROGRESS • 10 FILMS</span>
-            <span id="season1-pct-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-0.5 text-[var(--t-accent-light)] font-black">15%</span>
+            <span id="season1-summary-text" class="text-slate-200 font-bold uppercase">3 READY • 4 IN FINAL REVIEW • 10 CHAPTERS + TRAILER + SPIN-OFF</span>
+            <span id="season1-pct-badge" class="rounded border border-[rgba(var(--t-accent-rgb),0.5)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-0.5 text-[var(--t-accent-light)] font-black">56%</span>
           </div>
           <div class="h-2 w-full overflow-hidden rounded-full bg-white/10">
-            <div id="season1-progress-bar" class="h-full bg-[var(--t-red)] transition-all duration-500" style="width: 15%;"></div>
+            <div id="season1-progress-bar" class="h-full bg-[var(--t-red)] transition-all duration-500" style="width: 56%;"></div>
           </div>
         </div>
 
-        <!-- Trailer + Episodes 01 to 10 Dynamic List -->
+        <!-- Film 0 + Chapters 1–10 + Spin-Off Dynamic List -->
         <div id="season1-episodes-list" class="space-y-3"></div>
       </section>
 
@@ -1422,21 +1433,30 @@
           nav_season1: 'UNIVERSE',
           nav_bts: 'BTS',
           nav_quiz: 'QUIZ',
-          s1_eyebrow: '// ECHOES OF SKYNET • ORIGINAL 10-FILM SAGA',
+          s1_eyebrow: '// ECHOES OF SKYNET • ORIGINAL 10-CHAPTER SAGA + SPIN-OFF',
           s1_title: 'SKYNET UNIVERSE — SEASON 1',
           s1_yt_cta: 'SUBSCRIBE FOR NEW EPISODES ↗',
+          s1_schedule_premiere: 'EPISODE 1 PREMIERE: DEC 4',
+          s1_schedule_cadence: 'NEW RELEASE APPROX. EVERY 15 DAYS',
+          s1_status_live: '● LIVE NOW',
           s1_status_ready: '✓ READY',
+          s1_status_review: '✓ FINAL REVIEW',
+          s1_status_polish: '⚙ FINAL POLISH',
+          s1_status_almost: '● ALMOST READY',
+          s1_status_next: '🟡 NEXT TO PLAN',
+          s1_status_planning: '🟡 IN PLANNING',
+          s1_status_script: '📝 SCRIPT IN DEV',
           s1_status_editing: '⚙ IN PROGRESS',
           s1_status_production: '🎬 IN PRODUCTION',
           s1_status_planned: '🔒 COMING SOON',
           s1_btn_watch: 'WATCH ON YOUTUBE ↗',
-          s1_btn_premiere: 'WATCH / NOTIFY ON YOUTUBE ↗',
+          s1_btn_premiere: 'PREMIERE DEC 4 ON YOUTUBE ↗',
           s1_btn_soon: 'EXCLUSIVE ON YOUTUBE ↗',
           yt_exclusive_badge: 'EXCLUSIVE ON YOUTUBE ONLY',
           yt_exclusive_btn: 'YOUTUBE EXCLUSIVE ↗',
-          s1_summary_ready: 'READY',
-          s1_summary_progress: 'IN PROGRESS',
-          s1_summary_films: '10 FILMS',
+          s1_summary_ready: 'READY / LIVE',
+          s1_summary_progress: 'IN REVIEW / POLISH',
+          s1_summary_films: '10 CHAPTERS + TRAILER + SPIN-OFF',
           s1_toast_wip: '⚙ IN PROGRESS — SUBSCRIBE ON YOUTUBE SO YOU DON’T MISS THE PREMIERE!',
           s1_toast_soon: '🔒 COMING SOON IN SKYNET UNIVERSE — STAY TUNED ON @Echoes_of_Skynet!',
           bts_eyebrow: '// HUMAN-DIRECTED CRAFT • EVERY 2 EPISODES',
@@ -1634,21 +1654,30 @@
           nav_season1: 'UNIVERSO',
           nav_bts: 'BASTIDORES',
           nav_quiz: 'QUIZ',
-          s1_eyebrow: '// ECHOES OF SKYNET • SAGA ORIGINAL DE 10 FILMES',
+          s1_eyebrow: '// ECHOES OF SKYNET • SAGA ORIGINAL DE 10 CAPÍTULOS + SPIN-OFF',
           s1_title: 'UNIVERSO SKYNET — TEMPORADA 1',
           s1_yt_cta: 'INSCREVER-SE PARA NOVOS EPISÓDIOS ↗',
+          s1_schedule_premiere: 'ESTREIA DO EPISÓDIO 1: 4 DE DEZEMBRO',
+          s1_schedule_cadence: 'NOVO LANÇAMENTO APROX. A CADA 15 DIAS',
+          s1_status_live: '● NO AR',
           s1_status_ready: '✓ PRONTO',
+          s1_status_review: '✓ PRONTO P/ REVISÃO',
+          s1_status_polish: '⚙ PRONTO P/ POLIR',
+          s1_status_almost: '● QUASE PRONTO',
+          s1_status_next: '🟡 PRÓXIMO A PLANEJAR',
+          s1_status_planning: '🟡 EM PLANEJAMENTO',
+          s1_status_script: '📝 ROTEIRO EM DEV',
           s1_status_editing: '⚙ EM ANDAMENTO',
           s1_status_production: '🎬 EM PRODUÇÃO',
           s1_status_planned: '🔒 EM BREVE',
           s1_btn_watch: 'ASSISTIR NO YOUTUBE ↗',
-          s1_btn_premiere: 'VER / ATIVAR LEMBRETE NO YOUTUBE ↗',
+          s1_btn_premiere: 'ESTREIA 4 DEZ NO YOUTUBE ↗',
           s1_btn_soon: 'EXCLUSIVO NO YOUTUBE ↗',
           yt_exclusive_badge: 'EXCLUSIVO SOMENTE NO YOUTUBE',
           yt_exclusive_btn: 'EXCLUSIVO NO YOUTUBE ↗',
-          s1_summary_ready: 'PRONTO',
-          s1_summary_progress: 'EM ANDAMENTO',
-          s1_summary_films: '10 FILMES',
+          s1_summary_ready: 'PRONTOS / NO AR',
+          s1_summary_progress: 'EM REVISÃO / POLIMENTO',
+          s1_summary_films: '10 CAPÍTULOS + TRAILER + SPIN-OFF',
           s1_toast_wip: '⚙ EM ANDAMENTO — INSCREVA-SE NO YOUTUBE PARA NÃO PERDER A ESTREIA!',
           s1_toast_soon: '🔒 EM BREVE NO UNIVERSO SKYNET — FIQUE LIGADO NO @Echoes_of_Skynet!',
           bts_eyebrow: '// PRODUÇÃO HUMANA • A CADA 2 EPISÓDIOS',
@@ -1846,21 +1875,30 @@
           nav_season1: 'UNIVERSO',
           nav_bts: 'DETRÁS',
           nav_quiz: 'QUIZ',
-          s1_eyebrow: '// ECHOES OF SKYNET • SAGA ORIGINAL DE 10 PELÍCULAS',
+          s1_eyebrow: '// ECHOES OF SKYNET • SAGA ORIGINAL DE 10 CAPÍTULOS + SPIN-OFF',
           s1_title: 'UNIVERSO SKYNET — TEMPORADA 1',
           s1_yt_cta: 'SUSCRIBIRSE PARA NUEVOS EPISODIOS ↗',
+          s1_schedule_premiere: 'ESTRENO EPISODIO 1: 4 DE DICIEMBRE',
+          s1_schedule_cadence: 'NUEVO ESTRENO APROX. CADA 15 DÍAS',
+          s1_status_live: '● DISPONIBLE',
           s1_status_ready: '✓ LISTO',
+          s1_status_review: '✓ LISTO P/ REVISIÓN',
+          s1_status_polish: '⚙ LISTO P/ PULIR',
+          s1_status_almost: '● CASI LISTO',
+          s1_status_next: '🟡 PRÓXIMO A PLANEAR',
+          s1_status_planning: '🟡 EN PLANIFICACIÓN',
+          s1_status_script: '📝 GUION EN DEV',
           s1_status_editing: '⚙ EN PROGRESO',
           s1_status_production: '🎬 EN PRODUCCIÓN',
           s1_status_planned: '🔒 PRÓXIMAMENTE',
           s1_btn_watch: 'VER EN YOUTUBE ↗',
-          s1_btn_premiere: 'VER / AVISARME EN YOUTUBE ↗',
+          s1_btn_premiere: 'ESTRENO 4 DIC EN YOUTUBE ↗',
           s1_btn_soon: 'EXCLUSIVO EN YOUTUBE ↗',
           yt_exclusive_badge: 'EXCLUSIVO SOLO EN YOUTUBE',
           yt_exclusive_btn: 'EXCLUSIVO EN YOUTUBE ↗',
-          s1_summary_ready: 'LISTO',
-          s1_summary_progress: 'EN PROGRESO',
-          s1_summary_films: '10 PELÍCULAS',
+          s1_summary_ready: 'LISTOS / AL AIRE',
+          s1_summary_progress: 'EN REVISIÓN / PULIDO',
+          s1_summary_films: '10 CAPÍTULOS + TRÁILER + SPIN-OFF',
           s1_toast_wip: '⚙ EN PROGRESO — ¡SUSCRÍBETE EN YOUTUBE PARA NO PERDERTE EL ESTRENO!',
           s1_toast_soon: '🔒 PRÓXIMAMENTE EN UNIVERSO SKYNET — ¡SÍGUENOS EN @Echoes_of_Skynet!',
           bts_eyebrow: '// PRODUCCIÓN HUMANA • CADA 2 EPISODIOS',
@@ -2897,14 +2935,14 @@
             id: 'v_uprising_1',
             featured: true,
             comingSoon: true,
-            title: 'TERMINATOR UPRISING: Why Skynet\'s Newest Machine Has Blue Eyes (Ch. 1)',
-            category: 'Coming Soon',
-            duration: '58:12',
+            title: 'TERMINATOR: UPRISING — Chapter 1 (Why Skynet\'s Newest Machine Has Blue Eyes)',
+            category: 'Premieres Dec 4',
+            duration: '58:11',
             views: 'FULL-LENGTH FILM',
-            date: 'SCHEDULED PREMIERE',
+            date: 'DEC 4 • PREMIERE',
             cover: 'uprisingCh1',
             youtubeUrl: 'https://youtu.be/bqo43N1OLik',
-            desc: 'Years after Judgment Day, something deeper woke up beneath the ruins. Skynet didn\'t die — it evolved.'
+            desc: 'Desert • Arena • Foundry — Years after Judgment Day, something deeper woke up beneath the ruins. Skynet didn\'t die — it evolved.'
           },
           {
             id: 'v0',
@@ -4998,196 +5036,238 @@
       };
 
       // =========================================================
-      // 16B. SEASON 1 — 10-FILM SEQUENCE (TRAILER + EPISODES 01–10)
-      // Status options: 'ready' | 'editing' | 'production' | 'planned'
-      // To release an episode: set status to 'ready', progress to 100, and paste the YouTube URL!
+      // 16B. SKYNET UNIVERSE — SEASON 1 (FILM 0 + CHAPTERS 1–10 + SPIN-OFF 01)
+      // Release cadence: approx. every 15 days starting Chapter 1 on Dec 4
+      // Status options: 'live' | 'ready' | 'review' | 'polish' | 'almost' | 'next' | 'planning' | 'script'
       // =========================================================
       const SEASON_ONE_EPISODES = [
         {
-          code: 'TRAILER',
-          status: 'ready',
+          code: 'FILM 0',
+          status: 'live',
           progress: 100,
+          duration: 'TRAILER + BTS',
+          releaseDate: { en: 'LIVE NOW', pt: 'NO AR', es: 'DISPONIBLE' },
           cover: 'hero',
           youtubeUrl: 'https://youtu.be/wpGskznbjMk',
           title: {
-            en: 'Official Trailer — Echoes of Skynet',
-            pt: 'Trailer Oficial — Echoes of Skynet',
-            es: 'Tráiler Oficial — Echoes of Skynet'
+            en: 'TERMINATOR: ECHOES OF SKYNET (Trailer + BTS)',
+            pt: 'TERMINATOR: ECHOES OF SKYNET (Trailer + BTS)',
+            es: 'TERMINATOR: ECHOES OF SKYNET (Tráiler + BTS)'
           },
           desc: {
-            en: 'Official channel trailer introducing our connected Future War universe and Season 1.',
-            pt: 'Trailer oficial do canal apresentando nosso universo conectado da Guerra do Futuro e a Temporada 1.',
-            es: 'Tráiler oficial del canal presentando nuestro universo conectado de la Guerra del Futuro y la Temporada 1.'
+            en: 'Multiverse introduction & director’s behind-the-scenes look inside the Echoes of Skynet editing room.',
+            pt: 'Apresentação do Multiverso e bastidores da direção e edição do Echoes of Skynet.',
+            es: 'Presentación del Multiverso y detrás de cámaras de dirección y edición de Echoes of Skynet.'
           }
         },
         {
-          code: 'EP 01',
-          status: 'editing',
-          progress: 85,
+          code: 'CHAPTER 1',
+          status: 'ready',
+          progress: 100,
+          duration: '58:11',
+          releaseDate: { en: 'DEC 4 • PREMIERE', pt: '4 DEZ • ESTREIA', es: '4 DIC • ESTRENO' },
           cover: 'uprisingCh1',
           youtubeUrl: 'https://youtu.be/bqo43N1OLik',
           title: {
-            en: 'Episode 01 — Terminator: Uprising (Blue Eyes)',
-            pt: 'Episódio 01 — Terminator: Uprising (Olhos Azuis)',
-            es: 'Episodio 01 — Terminator: Uprising (Ojos Azules)'
+            en: 'TERMINATOR: UPRISING',
+            pt: 'TERMINATOR: UPRISING',
+            es: 'TERMINATOR: UPRISING'
           },
           desc: {
-            en: 'Years after Judgment Day, a new machine with blue eyes wakes up beneath the ruins.',
-            pt: 'Anos após o Dia do Julgamento, uma nova máquina de olhos azuis desperta sob as ruínas.',
-            es: 'Años después del Día del Juicio, una nueva máquina de ojos azules despierta bajo las ruinas.'
+            en: 'Desert • Arena • Foundry — Full-length Season 1 premiere (58:11). Something deeper woke up beneath the ruins.',
+            pt: 'Deserto • Arena • Fundição — Estreia completa da Temporada 1 (58:11). Algo mais profundo despertou sob as ruínas.',
+            es: 'Desierto • Arena • Fundición — Estreno completo de la Temporada 1 (58:11). Algo más profundo despertó bajo las ruinas.'
           }
         },
         {
-          code: 'EP 02',
-          status: 'editing',
-          progress: 50,
-          cover: 'r_foundryCatwalk',
+          code: 'CHAPTER 2',
+          status: 'ready',
+          progress: 100,
+          duration: '53:34',
+          releaseDate: { en: '~DEC 19', pt: '~19 DEZ', es: '~19 DIC' },
+          cover: 'r_tokyoStorm',
           youtubeUrl: '',
           title: {
-            en: 'Episode 02 — Echoes of the Foundry',
-            pt: 'Episódio 02 — Ecos da Fundição',
-            es: 'Episodio 02 — Ecos de la Fundición'
+            en: 'TERMINATOR: RECKONING',
+            pt: 'TERMINATOR: RECKONING',
+            es: 'TERMINATOR: RECKONING'
           },
           desc: {
-            en: 'In editing — Cole & Vex face the aftermath inside the industrial sector.',
-            pt: 'Em edição — Cole e Vex enfrentam as consequências no setor industrial.',
-            es: 'En edición — Cole y Vex enfrentan las consecuencias dentro del sector industrial.'
+            en: 'Cyberpunk Metropolis • Lab • T-800 Corridor — Full-length feature (53:34) ready for release.',
+            pt: 'Metrópole Cyberpunk • Laboratório • Corredor T-800 — Longa completo (53:34) pronto para lançamento.',
+            es: 'Metrópolis Cyberpunk • Laboratorio • Pasillo T-800 — Película completa (53:34) lista para estreno.'
           }
         },
         {
-          code: 'EP 03',
-          status: 'production',
-          progress: 30,
-          cover: 'r_signalRuins',
+          code: 'SPIN-OFF 01',
+          isSpinOff: true,
+          status: 'polish',
+          progress: 85,
+          duration: '~20 MIN',
+          releaseDate: { en: '~JAN 3', pt: '~3 JAN', es: '~3 ENE' },
+          cover: 'r_judgmentDay',
           youtubeUrl: '',
           title: {
-            en: 'Episode 03 — The Signal in the Ruins',
-            pt: 'Episódio 03 — O Sinal nas Ruínas',
-            es: 'Episodio 03 — La Señal en las Ruinas'
+            en: 'SKYNET FILES: ZERO HOUR (Lore Special)',
+            pt: 'SKYNET FILES: ZERO HOUR (Especial de Lore ~20 min)',
+            es: 'SKYNET FILES: ZERO HOUR (Especial de Lore ~20 min)'
           },
           desc: {
-            en: 'In production — A mysterious transmission pulls the Resistance deeper into 2029.',
-            pt: 'Em produção — Uma transmissão misteriosa leva a Resistência ainda mais fundo em 2029.',
-            es: 'En producción — Una transmisión misteriosa lleva a la Resistencia más adentro en 2029.'
+            en: 'Origin of Skynet • Judgment Day — Special ~20-minute lore chronicle uncovering how the apocalypse began.',
+            pt: 'Origem da Skynet • Dia do Julgamento — Especial de lore (~20 min) revelando como o apocalipse começou.',
+            es: 'Origen de Skynet • Día del Juicio — Especial de lore (~20 min) revelando cómo comenzó el apocalipsis.'
           }
         },
         {
-          code: 'EP 04',
-          status: 'production',
-          progress: 20,
-          cover: 'r_chromeFighter',
-          youtubeUrl: '',
-          title: {
-            en: 'Episode 04 — The Chrome Fighter',
-            pt: 'Episódio 04 — O Guerreiro de Cromo',
-            es: 'Episodio 04 — El Guerrero de Cromo'
-          },
-          desc: {
-            en: 'In production — A rogue machine defies Skynet’s central command.',
-            pt: 'Em produção — Uma máquina rebelde desafia o comando central da Skynet.',
-            es: 'En producción — Una máquina rebelde desafía el comando central de Skynet.'
-          }
-        },
-        {
-          code: 'EP 05',
-          status: 'planned',
-          progress: 0,
-          cover: 'r_redCore',
-          youtubeUrl: '',
-          title: {
-            en: 'Episode 05 — The Red Core',
-            pt: 'Episódio 05 — O Núcleo Vermelho',
-            es: 'Episodio 05 — El Núcleo Rojo'
-          },
-          desc: {
-            en: 'Coming soon — Entering Skynet’s hidden underground reactor.',
-            pt: 'Em breve — A invasão ao reator subterrâneo oculto da Skynet.',
-            es: 'Próximamente — Entrando al reactor subterráneo oculto de Skynet.'
-          }
-        },
-        {
-          code: 'EP 06',
-          status: 'planned',
-          progress: 0,
-          cover: 'r_endoStasis',
-          youtubeUrl: '',
-          title: {
-            en: 'Episode 06 — Endoskeleton Vault',
-            pt: 'Episódio 06 — Cofre dos Endoesqueletos',
-            es: 'Episodio 06 — Bóveda de Endoesqueletos'
-          },
-          desc: {
-            en: 'Coming soon — Thousands of dormant units await activation.',
-            pt: 'Em breve — Milhares de unidades adormecidas aguardam ativação.',
-            es: 'Próximamente — Miles de unidades dormidas esperan su activación.'
-          }
-        },
-        {
-          code: 'EP 07',
-          status: 'planned',
-          progress: 0,
-          cover: 'r_convoy',
-          youtubeUrl: '',
-          title: {
-            en: 'Episode 07 — Night Convoy 2029',
-            pt: 'Episódio 07 — Comboio Noturno 2029',
-            es: 'Episodio 07 — Convoy Nocturno 2029'
-          },
-          desc: {
-            en: 'Coming soon — A desperate Resistance ambush across the dead zone.',
-            pt: 'Em breve — Uma emboscada desesperada da Resistência pela zona morta.',
-            es: 'Próximamente — Una emboscada desesperada de la Resistencia en la zona muerta.'
-          }
-        },
-        {
-          code: 'EP 08',
-          status: 'planned',
-          progress: 0,
+          code: 'CHAPTER 3',
+          status: 'review',
+          progress: 92,
+          duration: '',
+          releaseDate: { en: '~JAN 18', pt: '~18 JAN', es: '~18 ENE' },
           cover: 'r_orbitalGrid',
           youtubeUrl: '',
           title: {
-            en: 'Episode 08 — Orbital Defense Grid',
-            pt: 'Episódio 08 — Rede de Defesa Orbital',
-            es: 'Episodio 08 — Red de Defensa Orbital'
+            en: 'TERMINATOR: ASCENSION (Skynet God)',
+            pt: 'TERMINATOR: ASCENSION (Skynet God)',
+            es: 'TERMINATOR: ASCENSION (Skynet God)'
           },
           desc: {
-            en: 'Coming soon — Skynet activates its skyward defense network.',
-            pt: 'Em breve — A Skynet ativa sua rede de defesa orbital.',
-            es: 'Próximamente — Skynet activa su red de defensa orbital.'
+            en: 'Cyborg Civil War • Skynet God Halo — Golden & dark sci-fi clash between rival machine factions.',
+            pt: 'Guerra Civil Ciborgue • Skynet God Halo — Confronto épico em tons dourados e sombrios entre máquinas.',
+            es: 'Guerra Civil Ciborg • Skynet God Halo — Choque épico en tonos dorados y oscuros entre máquinas.'
           }
         },
         {
-          code: 'EP 09',
-          status: 'planned',
-          progress: 0,
-          cover: 'r_desertStorm',
+          code: 'CHAPTER 4',
+          status: 'review',
+          progress: 92,
+          duration: '',
+          releaseDate: { en: '~FEB 2', pt: '~2 FEV', es: '~2 FEB' },
+          cover: 'r_a10',
           youtubeUrl: '',
           title: {
-            en: 'Episode 09 — Storm on the Horizon',
-            pt: 'Episódio 09 — Tempestade no Horizonte',
-            es: 'Episodio 09 — Tormenta en el Horizonte'
+            en: 'TERMINATOR: EXPERIMENT X',
+            pt: 'TERMINATOR: EXPERIMENT X',
+            es: 'TERMINATOR: EXPERIMENT X'
           },
           desc: {
-            en: 'Coming soon — All forces converge before the final battle.',
-            pt: 'Em breve — Todas as forças convergem antes da batalha final.',
-            es: 'Próximamente — Todas las fuerzas convergen antes de la batalla final.'
+            en: 'Daylight Ruins • Aerial Gunship Strike — Relentless daytime warfare across concrete ruins.',
+            pt: 'Ruínas Diurnas • Ataque Aéreo — Combate implacável em céu claro e concreto destruído.',
+            es: 'Ruinas Diurnas • Ataque Aéreo — Combate implacable bajo cielo claro y concreto destruido.'
           }
         },
         {
-          code: 'EP 10',
-          status: 'planned',
-          progress: 0,
+          code: 'CHAPTER 5',
+          status: 'almost',
+          progress: 78,
+          duration: '',
+          releaseDate: { en: '~FEB 17', pt: '~17 FEV', es: '~17 FEB' },
+          cover: 'r_foundryCatwalk',
+          youtubeUrl: '',
+          title: {
+            en: 'TERMINATOR: EXTINCTION (Dinosaurs)',
+            pt: 'TERMINATOR: EXTINCTION (Dinossauros)',
+            es: 'TERMINATOR: EXTINCTION (Dinosaurios)'
+          },
+          desc: {
+            en: 'Prehistoric 66M BC • Dinosaurs • Volcano — Time displacement collides with the age of dinosaurs.',
+            pt: 'Pré-História 66M a.C. • Dinossauros • Vulcão — O deslocamento temporal colide com a era dos dinossauros.',
+            es: 'Prehistoria 66M a.C. • Dinosaurios • Volcán — El viaje en el tiempo choca con la era de los dinosaurios.'
+          }
+        },
+        {
+          code: 'CHAPTER 6',
+          status: 'next',
+          progress: 25,
+          duration: '',
+          releaseDate: { en: '~MAR 4', pt: '~4 MAR', es: '~4 MAR' },
+          cover: 'r_trench',
+          youtubeUrl: '',
+          title: {
+            en: 'TERMINATOR: 1944 (World War II)',
+            pt: 'TERMINATOR: 1944 (2ª Guerra)',
+            es: 'TERMINATOR: 1944 (2ª Guerra Mundial)'
+          },
+          desc: {
+            en: 'WWII Trenches • B-17 Bombers — Gritty sepia-toned mission behind the lines of World War II.',
+            pt: 'Trincheiras • Bombardeiros B-17 — Missão intensa em tons cinza e sépia na Segunda Guerra Mundial.',
+            es: 'Trincheras • Bombarderos B-17 — Misión intensa en tonos gris y sepia en la Segunda Guerra Mundial.'
+          }
+        },
+        {
+          code: 'CHAPTER 7',
+          status: 'planning',
+          progress: 15,
+          duration: '',
+          releaseDate: { en: '~MAR 19', pt: '~19 MAR', es: '~19 MAR' },
+          cover: 'r_subwayShelter',
+          youtubeUrl: '',
+          title: {
+            en: 'TERMINATOR: SWARM (The Hive)',
+            pt: 'TERMINATOR: SWARM (The Hive)',
+            es: 'TERMINATOR: SWARM (The Hive)'
+          },
+          desc: {
+            en: 'Underground Tunnels • Alien Hive — Claustrophobic survival deep inside an emerald subterranean hive.',
+            pt: 'Túneis Subterrâneos • Colmeia Alienígena — Sobrevivência claustrofóbica nas profundezas da colmeia.',
+            es: 'Túneles Subterráneos • Colmena Alienígena — Supervivencia claustrofóbica en las profundidades de la colmena.'
+          }
+        },
+        {
+          code: 'CHAPTER 8',
+          status: 'script',
+          progress: 10,
+          duration: '',
+          releaseDate: { en: '~APR 3', pt: '~3 ABR', es: '~3 ABR' },
+          cover: 'r_timeChamber',
+          youtubeUrl: '',
+          title: {
+            en: 'TERMINATOR: THE ARCHITECTS (Genesis)',
+            pt: 'TERMINATOR: THE ARCHITECTS (ou GENESIS)',
+            es: 'TERMINATOR: THE ARCHITECTS (o GENESIS)'
+          },
+          desc: {
+            en: 'Cosmic Vortex • Cathedral Beyond Time — Uncovering the entities watching over the timelines.',
+            pt: 'Vórtice Cósmico • Catedral Além do Tempo — Revelando os segredos por trás das linhas temporais.',
+            es: 'Vórtice Cósmico • Catedral Más Allá del Tiempo — Revelando los secretos detrás de las líneas temporales.'
+          }
+        },
+        {
+          code: 'CHAPTER 9',
+          status: 'script',
+          progress: 10,
+          duration: '',
+          releaseDate: { en: '~APR 18', pt: '~18 ABR', es: '~18 ABR' },
+          cover: 'r_neonAlley',
+          youtubeUrl: '',
+          title: {
+            en: 'TERMINATOR: 2026 (Infiltration)',
+            pt: 'TERMINATOR: 2026 (ou INFILTRATION)',
+            es: 'TERMINATOR: 2026 (o INFILTRATION)'
+          },
+          desc: {
+            en: 'Present-Day 2026 • Arrival — A new arrival lands in 2026, setting off the countdown to the finale.',
+            pt: 'Presente 2026 • Chegada — Uma nova chegada em 2026 inicia a contagem regressiva para o final.',
+            es: 'Presente 2026 • Llegada — Una nueva llegada en 2026 inicia la cuenta regresiva hacia el final.'
+          }
+        },
+        {
+          code: 'CHAPTER 10',
+          status: 'script',
+          progress: 10,
+          duration: '',
+          releaseDate: { en: '~MAY 3', pt: '~3 MAI', es: '~3 MAY' },
           cover: 'r_pyramidCore',
           youtubeUrl: '',
           title: {
-            en: 'Episode 10 — Season 1 Finale',
-            pt: 'Episódio 10 — Final da Temporada 1',
-            es: 'Episodio 10 — Final de la Temporada 1'
+            en: 'TERMINATOR: CONVERGENCE (Season 1 Finale)',
+            pt: 'TERMINATOR: CONVERGENCE (Final da Temporada 1)',
+            es: 'TERMINATOR: CONVERGENCE (Final de la Temporada 1)'
           },
           desc: {
-            en: 'Coming soon — The explosive conclusion of Season 1.',
-            pt: 'Em breve — A conclusão explosiva da Temporada 1.',
-            es: 'Próximamente — La conclusión explosiva de la Temporada 1.'
+            en: 'Final Multiverse Battle → Season 2 Cliffhanger — Every timeline collides in the explosive Season 1 climax.',
+            pt: 'Batalha Final do Multiverso → Gancho para Temporada 2 — Todas as linhas do tempo colidem no clímax final.',
+            es: 'Batalla Final del Multiverso → Gancho Temporada 2 — Todas las líneas temporales chocan en el clímax final.'
           }
         }
       ];
@@ -5202,8 +5282,8 @@
           if (!listEl) return;
           const lang = ['en', 'pt', 'es'].includes(I18nEngine.lang) ? I18nEngine.lang : 'en';
 
-          const readyCount = SEASON_ONE_EPISODES.filter((e) => e.status === 'ready').length;
-          const wipCount = SEASON_ONE_EPISODES.filter((e) => e.status === 'editing' || e.status === 'production').length;
+          const readyCount = SEASON_ONE_EPISODES.filter((e) => e.status === 'live' || e.status === 'ready').length;
+          const wipCount = SEASON_ONE_EPISODES.filter((e) => ['review', 'polish', 'almost'].includes(e.status)).length;
           const avgPct = Math.round(
             SEASON_ONE_EPISODES.reduce((sum, e) => sum + (Number(e.progress) || 0), 0) / Math.max(1, SEASON_ONE_EPISODES.length)
           );
@@ -5214,37 +5294,66 @@
           if ($('season1-pct-badge')) $('season1-pct-badge').textContent = `${avgPct}%`;
           if ($('season1-progress-bar')) $('season1-progress-bar').style.width = `${Math.max(4, avgPct)}%`;
 
-          listEl.innerHTML = SEASON_ONE_EPISODES.map((ep, idx) => {
+          listEl.innerHTML = SEASON_ONE_EPISODES.map((ep) => {
             const imgSrc = ARTWORK[ep.cover] || ARTWORK.hero;
             const titleText = (ep.title && (ep.title[lang] || ep.title.en)) || ep.code;
             const descText = (ep.desc && (ep.desc[lang] || ep.desc.en)) || '';
+            const relText = ep.releaseDate ? (ep.releaseDate[lang] || ep.releaseDate.en || '') : '';
             const hasLink = Boolean(ep.youtubeUrl && ep.youtubeUrl.trim());
+            const isLive = ep.status === 'live';
             const isReady = ep.status === 'ready';
-            const isEditing = ep.status === 'editing';
-            const isProd = ep.status === 'production';
+            const isReview = ep.status === 'review';
+            const isPolish = ep.status === 'polish';
+            const isAlmost = ep.status === 'almost';
+            const isNext = ep.status === 'next';
+            const isPlanning = ep.status === 'planning';
             const pct = Math.max(0, Math.min(100, Number(ep.progress) || 0));
 
             let badgeClass = 'bg-slate-700/90 text-slate-200 border-white/15';
-            let badgeText = I18nEngine.t('s1_status_planned');
+            let badgeText = I18nEngine.t('s1_status_script');
             let borderClass = 'border-white/10 hover:border-white/30';
             let barClass = 'bg-slate-500';
 
-            if (isReady) {
+            if (isLive) {
+              badgeClass = 'bg-emerald-500 text-black border-emerald-400';
+              badgeText = I18nEngine.t('s1_status_live');
+              borderClass = 'border-emerald-500/65 hover:border-emerald-400';
+              barClass = 'bg-emerald-400';
+            } else if (isReady) {
               badgeClass = 'bg-emerald-500 text-black border-emerald-400';
               badgeText = I18nEngine.t('s1_status_ready');
-              borderClass = 'border-emerald-500/60 hover:border-emerald-400';
+              borderClass = 'border-emerald-500/55 hover:border-emerald-400';
               barClass = 'bg-emerald-400';
-            } else if (isEditing) {
+            } else if (isReview) {
+              badgeClass = 'bg-teal-400/90 text-black border-teal-300';
+              badgeText = I18nEngine.t('s1_status_review');
+              borderClass = 'border-teal-400/50 hover:border-teal-300';
+              barClass = 'bg-teal-400';
+            } else if (isPolish) {
               badgeClass = 'bg-amber-400 text-black border-amber-300';
-              badgeText = I18nEngine.t('s1_status_editing');
-              borderClass = 'border-amber-400/55 hover:border-amber-400';
+              badgeText = I18nEngine.t('s1_status_polish');
+              borderClass = 'border-amber-400/55 hover:border-amber-300';
               barClass = 'bg-amber-400';
-            } else if (isProd) {
+            } else if (isAlmost) {
+              badgeClass = 'bg-emerald-500/25 text-emerald-200 border-emerald-400/60';
+              badgeText = I18nEngine.t('s1_status_almost');
+              borderClass = 'border-emerald-400/40 hover:border-emerald-400';
+              barClass = 'bg-emerald-400';
+            } else if (isNext) {
+              badgeClass = 'bg-amber-500/25 text-amber-200 border-amber-400/55';
+              badgeText = I18nEngine.t('s1_status_next');
+              borderClass = 'border-amber-400/35 hover:border-amber-400/70';
+              barClass = 'bg-amber-400';
+            } else if (isPlanning) {
               badgeClass = 'bg-sky-500/25 text-sky-200 border-sky-400/50';
-              badgeText = I18nEngine.t('s1_status_production');
+              badgeText = I18nEngine.t('s1_status_planning');
               borderClass = 'border-sky-400/35 hover:border-sky-400/70';
               barClass = 'bg-sky-400';
             }
+
+            const codeBadgeClass = ep.isSpinOff
+              ? 'bg-purple-600 text-white border border-purple-300/60'
+              : 'bg-[var(--t-red)] text-white';
 
             const ytChannelSubUrl = ((config.links && config.links.youtube) || 'https://www.youtube.com/@Echoes_of_Skynet') + '?sub_confirmation=1';
             const targetUrl = hasLink ? ep.youtubeUrl.trim() : ytChannelSubUrl;
@@ -5252,17 +5361,21 @@
 
             const inner = `
               <div class="relative w-full sm:w-56 md:w-64 aspect-video shrink-0 overflow-hidden bg-black">
-                <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105 ${!isReady && !hasLink ? 'brightness-75' : ''}" />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-black/25"></div>
-                <span class="font-mono-hud absolute top-2 left-2 rounded bg-[var(--t-red)] px-2 py-0.5 text-[11px] font-black text-white shadow">${escapeHtml(ep.code)}</span>
-                <span class="font-mono-hud absolute bottom-2 left-2 rounded border px-2 py-0.5 text-[11px] font-black uppercase shadow ${badgeClass}">${escapeHtml(badgeText)}</span>
+                <img src="${imgSrc}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async" class="h-full w-full object-cover transition duration-300 group-hover:scale-105 ${!isLive && !isReady && !hasLink ? 'brightness-75' : ''}" />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-transparent to-black/25"></div>
+                <span class="font-mono-hud absolute top-2 left-2 rounded px-2 py-0.5 text-[11px] font-black shadow ${codeBadgeClass}">${escapeHtml(ep.code)}</span>
+                ${ep.duration ? `<span class="font-mono-hud absolute bottom-2 right-2 rounded bg-black/85 border border-white/25 px-1.5 py-0.5 text-[10px] font-bold text-white">${escapeHtml(ep.duration)}</span>` : ''}
+                <span class="font-mono-hud absolute bottom-2 left-2 rounded border px-2 py-0.5 text-[10px] font-black uppercase shadow ${badgeClass}">${escapeHtml(badgeText)}</span>
               </div>
 
               <div class="flex-1 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
                 <div class="space-y-2 min-w-0 flex-1">
-                  <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
-                    ${escapeHtml(titleText)}
-                  </h3>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="text-base sm:text-lg font-black text-white leading-snug group-hover:text-[var(--t-accent-light)] transition">
+                      ${escapeHtml(titleText)}
+                    </h3>
+                    ${relText ? `<span class="font-mono-hud rounded border ${ep.code === 'CHAPTER 1' ? 'border-amber-400/70 bg-amber-500/20 text-amber-100' : (isLive ? 'border-emerald-400/60 bg-emerald-500/20 text-emerald-100' : 'border-white/20 bg-white/10 text-slate-200')} px-2 py-0.5 text-[11px] font-bold uppercase">${escapeHtml(relText)}</span>` : ''}
+                  </div>
                   <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${escapeHtml(descText)}</p>
                   ${pct > 0 ? `
                     <div class="flex items-center gap-2.5 pt-0.5 max-w-xs">
@@ -5275,10 +5388,10 @@
                 </div>
 
                 <div class="shrink-0">
-                  ${isReady && hasLink
+                  ${isLive && hasLink
                     ? `<span class="hud-btn-primary font-mono-hud inline-flex items-center gap-1.5 rounded px-4 py-2.5 text-xs font-bold uppercase tracking-wider">${ytIconSvg}<span>${escapeHtml(I18nEngine.t('s1_btn_watch'))}</span></span>`
                     : (hasLink
-                      ? `<span class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-amber-400/60 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-amber-200"><span class="text-[#ff0033]">${ytIconSvg}</span><span>${escapeHtml(I18nEngine.t('s1_btn_premiere'))}</span></span>`
+                      ? `<span class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-amber-400/70 bg-amber-500/15 px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-amber-100 group-hover:bg-amber-400 group-hover:text-black"><span class="text-[#ff0033] group-hover:text-black">${ytIconSvg}</span><span>${escapeHtml(I18nEngine.t('s1_btn_premiere'))}</span></span>`
                       : `<span class="hud-btn-steel font-mono-hud inline-flex items-center gap-1.5 rounded border-[#ff0033]/45 px-3.5 py-2 text-xs font-bold uppercase text-slate-200 group-hover:border-[#ff0033] group-hover:text-white"><span class="text-[#ff0033]">${ytIconSvg}</span><span>${escapeHtml(I18nEngine.t('yt_exclusive_btn'))}</span></span>`
                     )
                   }
@@ -5300,39 +5413,39 @@
       };
 
       // =========================================================
-      // 16C. BEHIND THE SCENES (1 MAKING-OF EVERY 2 EPISODES)
+      // 16C. BEHIND THE SCENES (1 MAKING-OF EVERY 2 CHAPTERS)
       // Status options: 'ready' | 'editing' | 'planned'
       // =========================================================
       const BTS_EPISODES = [
         {
           code: 'BTS #00',
-          covers: 'TRAILER',
+          covers: 'FILM 0',
           status: 'ready',
           progress: 100,
           cover: 'r_blueprints',
           youtubeUrl: 'https://youtu.be/wpGskznbjMk',
           title: {
-            en: 'Behind the Scenes — Channel Trailer & Production Setup',
-            pt: 'Bastidores — Trailer Oficial e Estrutura de Produção',
-            es: 'Detrás de Cámaras — Tráiler Oficial y Producción'
+            en: 'Behind the Scenes — Echoes of Skynet Trailer & Director Setup',
+            pt: 'Bastidores — Trailer Oficial & Visão do Diretor',
+            es: 'Detrás de Cámaras — Tráiler Oficial y Visión del Director'
           },
           desc: {
-            en: 'Creator intro, creative direction, and how the Echoes of Skynet workflow comes together.',
-            pt: 'Apresentação do criador, direção criativa e como o fluxo de produção do Echoes of Skynet funciona.',
-            es: 'Presentación del creador, dirección creativa y cómo funciona la producción de Echoes of Skynet.'
+            en: 'Creator intro, creative direction, and how the Echoes of Skynet editing workflow comes together.',
+            pt: 'Apresentação do criador, direção criativa e como o fluxo de edição do Echoes of Skynet funciona.',
+            es: 'Presentación del creador, dirección creativa y cómo funciona el flujo de edición de Echoes of Skynet.'
           }
         },
         {
           code: 'BTS #01',
-          covers: 'EP 01 + 02',
+          covers: 'CH. 1 + 2',
           status: 'editing',
           progress: 40,
           cover: 'r_neuralCpu',
           youtubeUrl: '',
           title: {
-            en: 'Making Of Episodes 01 & 02 — Creation, Generation & Editing',
-            pt: 'Bastidores dos Episódios 01 e 02 — Geração, Criação e Edição',
-            es: 'Making-Of Episodios 01 y 02 — Generación, Creación y Edición'
+            en: 'Making Of Chapters 1 & 2 — Uprising & Reckoning',
+            pt: 'Bastidores dos Capítulos 1 e 2 — Uprising & Reckoning',
+            es: 'Making-Of Capítulos 1 y 2 — Uprising y Reckoning'
           },
           desc: {
             en: 'Step-by-step look at scriptwriting, visual scene generation, editing timeline, and custom sound design.',
@@ -5342,74 +5455,74 @@
         },
         {
           code: 'BTS #02',
-          covers: 'EP 03 + 04',
+          covers: 'CH. 3 + 4',
           status: 'planned',
           progress: 0,
           cover: 'r_cyberArm',
           youtubeUrl: '',
           title: {
-            en: 'Making Of Episodes 03 & 04 — VFX, Cuts & Sound Mix',
-            pt: 'Bastidores dos Episódios 03 e 04 — Efeitos, Cortes e Áudio',
-            es: 'Making-Of Episodios 03 y 04 — Efectos, Cortes y Mezcla'
+            en: 'Making Of Chapters 3 & 4 — Ascension & Experiment X',
+            pt: 'Bastidores dos Capítulos 3 e 4 — Ascension & Experiment X',
+            es: 'Making-Of Capítulos 3 y 4 — Ascension y Experiment X'
           },
           desc: {
-            en: 'Released right after Episodes 3 and 4 — full breakdown of creation, visual continuity, and editing.',
-            pt: 'Lançado logo após os Episódios 3 e 4 — bastidores completos da criação, continuidade visual e edição.',
-            es: 'Publicado justo tras los Episodios 3 y 4 — desglose completo de creación, continuidad visual y edición.'
+            en: 'Released right after Chapters 3 and 4 — full breakdown of creation, visual continuity, and editing.',
+            pt: 'Lançado logo após os Capítulos 3 e 4 — bastidores completos da criação, continuidade visual e edição.',
+            es: 'Publicado tras los Capítulos 3 y 4 — desglose completo de creación, continuidad visual y edición.'
           }
         },
         {
           code: 'BTS #03',
-          covers: 'EP 05 + 06',
+          covers: 'CH. 5 + 6',
           status: 'planned',
           progress: 0,
           cover: 'r_serverAisle',
           youtubeUrl: '',
           title: {
-            en: 'Making Of Episodes 05 & 06 — Pipeline & Color Grading',
-            pt: 'Bastidores dos Episódios 05 e 06 — Produção e Colorização',
-            es: 'Making-Of Episodios 05 y 06 — Producción y Color'
+            en: 'Making Of Chapters 5 & 6 — Extinction & 1944',
+            pt: 'Bastidores dos Capítulos 5 e 6 — Extinction & 1944',
+            es: 'Making-Of Capítulos 5 y 6 — Extinction y 1944'
           },
           desc: {
-            en: 'Released right after Episodes 5 and 6 — inside the scene generation, grading, and sound mixing.',
-            pt: 'Lançado logo após os Episódios 5 e 6 — por dentro da geração de cenas, colorização e mixagem.',
-            es: 'Publicado tras los Episodios 5 y 6 — dentro de la generación de escenas, color y mezcla de sonido.'
+            en: 'Released right after Chapters 5 and 6 — prehistoric dinosaurs, WWII visuals, color grading & sound mix.',
+            pt: 'Lançado logo após os Capítulos 5 e 6 — dinossauros pré-históricos, visual da 2ª Guerra, cor e som.',
+            es: 'Publicado tras los Capítulos 5 y 6 — dinosaurios prehistóricos, estética WWII, color y mezcla.'
           }
         },
         {
           code: 'BTS #04',
-          covers: 'EP 07 + 08',
+          covers: 'CH. 7 + 8',
           status: 'planned',
           progress: 0,
           cover: 'r_timeChamber',
           youtubeUrl: '',
           title: {
-            en: 'Making Of Episodes 07 & 08 — Action & Audio Engineering',
-            pt: 'Bastidores dos Episódios 07 e 08 — Ação e Engenharia de Som',
-            es: 'Making-Of Episodios 07 y 08 — Acción e Ingeniería de Sonido'
+            en: 'Making Of Chapters 7 & 8 — Swarm & The Architects',
+            pt: 'Bastidores dos Capítulos 7 e 8 — Swarm & The Architects',
+            es: 'Making-Of Capítulos 7 y 8 — Swarm y The Architects'
           },
           desc: {
-            en: 'Released right after Episodes 7 and 8 — action sequences, pacing, and cinematic audio layers.',
-            pt: 'Lançado logo após os Episódios 7 e 8 — sequências de ação, ritmo de edição e camadas sonoras.',
-            es: 'Publicado tras los Episodios 7 y 8 — secuencias de acción, ritmo de edición y capas de sonido.'
+            en: 'Released right after Chapters 7 and 8 — subterranean action, cosmic visuals, and cinematic audio layers.',
+            pt: 'Lançado logo após os Capítulos 7 e 8 — ação subterrânea, visuais cósmicos e camadas sonoras.',
+            es: 'Publicado tras los Capítulos 7 y 8 — acción subterránea, visuales cósmicos y capas de sonido.'
           }
         },
         {
           code: 'BTS #05',
-          covers: 'EP 09 + 10',
+          covers: 'CH. 9 + 10',
           status: 'planned',
           progress: 0,
           cover: 'factory',
           youtubeUrl: '',
           title: {
-            en: 'Making Of Episodes 09 & 10 — Season 1 Finale Breakdown',
-            pt: 'Bastidores dos Episódios 09 e 10 — Especial Final da Temporada 1',
-            es: 'Making-Of Episodios 09 y 10 — Especial Final Temporada 1'
+            en: 'Making Of Chapters 9 & 10 — 2026 & Convergence (Finale)',
+            pt: 'Bastidores dos Capítulos 9 e 10 — 2026 & Convergence (Final)',
+            es: 'Making-Of Capítulos 9 y 10 — 2026 y Convergence (Final)'
           },
           desc: {
-            en: 'Released right after the Season 1 Finale — full behind-the-scenes look at the climax and editing.',
-            pt: 'Lançado logo após o final da Temporada 1 — tudo sobre a criação, geração e edição do grande final.',
-            es: 'Publicado tras el final de la Temporada 1 — todo sobre la creación, generación y edición del gran final.'
+            en: 'Released right after the Season 1 Finale — full behind-the-scenes look at the multiverse climax and editing.',
+            pt: 'Lançado logo após o final da Temporada 1 — tudo sobre a criação, geração e edição do clímax final.',
+            es: 'Publicado tras el final de la Temporada 1 — todo sobre la creación, generación y edición del clímax final.'
           }
         }
       ];
