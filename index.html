@@ -411,6 +411,116 @@
       animation: none !important;
     }
 
+    /* War Room 2029 — Resistance vs Skynet Tactical Styles */
+    .war-res-card {
+      background: linear-gradient(155deg, rgba(6, 20, 32, 0.94), rgba(6, 10, 17, 0.96));
+      border-color: rgba(34, 211, 238, 0.34);
+    }
+    .war-sky-card {
+      background: linear-gradient(155deg, rgba(22, 8, 14, 0.94), rgba(9, 7, 12, 0.96));
+      border-color: rgba(var(--t-accent-rgb), 0.42);
+    }
+    .war-unit-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.6rem 0.75rem;
+      border-radius: 0.45rem;
+      background: rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .war-step-btn {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.375rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.1s ease, color 0.15s ease;
+    }
+    .war-step-btn:active:not(:disabled) { transform: scale(0.94); }
+    .war-step-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .war-step-res {
+      background: rgba(6, 182, 212, 0.14);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #a5f3fc;
+    }
+    .war-step-res:hover:not(:disabled) {
+      background: rgba(6, 182, 212, 0.34);
+      border-color: #67e8f9;
+      color: #ffffff;
+    }
+    .war-step-sky {
+      background: rgba(var(--t-accent-rgb), 0.16);
+      border: 1px solid rgba(var(--t-accent-rgb), 0.48);
+      color: var(--t-accent-light);
+    }
+    .war-step-sky:hover:not(:disabled) {
+      background: rgba(var(--t-accent-rgb), 0.38);
+      border-color: var(--t-red);
+      color: #ffffff;
+    }
+    .war-reinforce-res {
+      background: rgba(6, 182, 212, 0.16);
+      border: 1px solid rgba(34, 211, 238, 0.45);
+      color: #a5f3fc;
+    }
+    .war-reinforce-res:hover:not(:disabled) {
+      background: rgba(6, 182, 212, 0.32);
+      color: #ffffff;
+    }
+    .war-reinforce-sky {
+      background: rgba(var(--t-accent-rgb), 0.16);
+      border: 1px solid rgba(var(--t-accent-rgb), 0.48);
+      color: var(--t-accent-light);
+    }
+    .war-reinforce-sky:hover:not(:disabled) {
+      background: rgba(var(--t-accent-rgb), 0.34);
+      color: #ffffff;
+    }
+    .war-bar-res {
+      background: linear-gradient(90deg, #0284c7, #22d3ee);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 14px rgba(34, 211, 238, 0.45);
+    }
+    .war-bar-sky {
+      background: linear-gradient(90deg, var(--t-red), #991b1b);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 14px rgba(var(--t-accent-rgb), 0.45);
+    }
+    .war-clash-spark {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 4px;
+      transform: translateX(-50%);
+      background: #ffffff;
+      box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.9);
+      transition: left 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+      pointer-events: none;
+    }
+    @keyframes warPulse {
+      0%, 100% { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18); }
+      50% { box-shadow: 0 0 24px 1px rgba(var(--t-accent-rgb), 0.55); }
+    }
+    .war-engaging {
+      animation: warPulse 0.65s ease-in-out infinite;
+    }
+    .war-winner-res {
+      border-color: rgba(34, 211, 238, 0.9) !important;
+      box-shadow: 0 0 26px -4px rgba(34, 211, 238, 0.55);
+    }
+    .war-winner-sky {
+      border-color: var(--t-red) !important;
+      box-shadow: 0 0 26px -4px rgba(var(--t-accent-rgb), 0.6);
+    }
+
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #07090d; }
@@ -606,78 +716,182 @@
         </div>
       </section>
 
-      <!-- SECTION 1.5: GLOBAL HUMANITY SCAN -->
+      <!-- SECTION 1.5: WAR ROOM 2029 — RESISTANCE VS SKYNET SIMULATOR -->
       <section id="telemetry" data-tab-panel="home" class="scroll-mt-20 space-y-3">
-        <div class="flex items-center gap-2.5">
-          <span class="rec-dot inline-block h-2 w-2 rounded-full bg-[var(--t-red)]"></span>
-          <p class="font-mono-hud text-xs uppercase tracking-[0.16em] text-slate-300">
-            // <span data-i18n="scan_title" class="text-white font-bold">SKYNET HUMANITY SCAN</span>
-          </p>
+        <!-- Top Header & Primary Battle Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2.5">
+            <span class="rec-dot inline-block h-2 w-2 rounded-full bg-[var(--t-red)]"></span>
+            <p class="font-mono-hud text-xs uppercase tracking-[0.16em] text-slate-300">
+              // <span data-i18n="war_title" class="text-white font-bold">FUTURE WAR 2029 • RESISTANCE VS SKYNET</span>
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-war-simulate" type="button" data-i18n="war_btn_simulate" class="hud-btn-primary font-mono-hud rounded px-3.5 py-1.5 text-xs font-black uppercase tracking-wider">
+              ⚔ SIMULATE BATTLE
+            </button>
+            <button id="btn-war-reset" type="button" data-i18n="war_btn_reset" class="hud-btn-steel font-mono-hud rounded px-3 py-1.5 text-xs font-bold uppercase tracking-wider">
+              ↺ RESET
+            </button>
+          </div>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
-          <!-- Left: Current Earth Population -->
-          <div class="hud-frame rounded-lg p-4 space-y-2.5 bg-[#070b11]/95">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
-              <span class="inline-flex items-center gap-1.5 text-emerald-300 font-bold uppercase tracking-wider">
-                <span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-                <span data-i18n="scan_earth">EARTH POPULATION</span>
-              </span>
-              <span id="stat-pop-current-delta" data-i18n="scan_earth_delta" class="rounded border border-emerald-500/35 bg-emerald-500/12 px-2 py-0.5 text-[11px] text-emerald-300 font-semibold">
-                +2.3 / SEC LIVE
-              </span>
+        <!-- Global Dominance Tug-of-War Meter + Live Combat Feed -->
+        <div class="hud-frame rounded-lg p-3.5 sm:p-4 space-y-2.5 bg-[#070a10]/95">
+          <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
+            <div class="flex items-center gap-2">
+              <span class="font-black text-cyan-300 uppercase" data-i18n="war_res_name">HUMAN RESISTANCE</span>
+              <span id="war-res-pct" class="rounded border border-cyan-400/40 bg-cyan-500/15 px-2 py-0.5 font-black text-cyan-200 tabular-nums">50%</span>
+              <span id="war-res-pwr" class="hidden sm:inline text-[11px] text-slate-400 tabular-nums">POWER: 1,450</span>
             </div>
 
-            <div id="stat-pop-current" class="font-mono-hud text-2xl sm:text-3xl font-black tracking-tight text-white tabular-nums">
-              8,266,418,920
-            </div>
+            <span id="war-status-badge" class="font-mono-hud rounded border border-amber-400/45 bg-amber-500/15 px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider text-amber-200">
+              ⚔ STANDOFF
+            </span>
 
-            <div class="space-y-1.5">
-              <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                <div class="h-full w-full bg-gradient-to-r from-emerald-500 to-teal-300"></div>
-              </div>
-              <div class="font-mono-hud flex items-center justify-between text-[11px] text-slate-400">
-                <span data-i18n="scan_pre">PRE-SKYNET</span>
-                <span class="text-emerald-300 font-semibold">100.0%</span>
-              </div>
+            <div class="flex items-center gap-2">
+              <span id="war-sky-pwr" class="hidden sm:inline text-[11px] text-slate-400 tabular-nums">POWER: 1,452</span>
+              <span id="war-sky-pct" class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2 py-0.5 font-black text-[var(--t-accent-light)] tabular-nums">50%</span>
+              <span class="font-black text-[var(--t-accent-light)] uppercase" data-i18n="war_sky_name">SKYNET ARMY</span>
             </div>
           </div>
 
-          <!-- Right: Population After Skynet -->
-          <div id="card-pop-skynet" class="hud-frame rounded-lg p-4 space-y-2.5 bg-[#0d070a]/95 border-[rgba(var(--t-accent-rgb),0.45)] transition">
-            <div class="flex flex-wrap items-center justify-between gap-2 font-mono-hud text-xs">
-              <span class="inline-flex items-center gap-1.5 text-[var(--t-accent-light)] font-bold uppercase tracking-wider">
-                <span class="rec-dot inline-block h-1.5 w-1.5 rounded-full bg-[var(--t-red)]"></span>
-                <span data-i18n="scan_after">AFTER SKYNET</span>
+          <!-- Split Battle Bar -->
+          <div class="relative h-3.5 w-full overflow-hidden rounded-full bg-black/70 border border-white/10 flex">
+            <div id="war-bar-res" class="war-bar-res h-full" style="width: 50%;"></div>
+            <div id="war-bar-sky" class="war-bar-sky h-full" style="width: 50%;"></div>
+            <div id="war-clash-spark" class="war-clash-spark" style="left: 50%;"></div>
+          </div>
+
+          <!-- Tactical Feed Line -->
+          <div class="flex items-center gap-2 rounded border border-white/10 bg-black/45 px-3 py-1.5 font-mono-hud text-xs text-slate-200">
+            <span class="text-[var(--t-red)] font-black shrink-0">&gt;</span>
+            <p id="war-tactical-log" class="leading-snug">Adjust both armies with − / + and press SIMULATE BATTLE to decide the fate of 2029.</p>
+          </div>
+        </div>
+
+        <!-- Dual Army Command Panels -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-3">
+          <!-- LEFT: HUMAN RESISTANCE -->
+          <div id="war-card-res" class="hud-frame war-res-card rounded-lg p-4 space-y-3 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="rec-dot inline-block h-2 w-2 rounded-full bg-cyan-400"></span>
+                  <h3 data-i18n="war_res_name" class="font-mono-hud text-sm font-black uppercase tracking-wider text-cyan-300">HUMAN RESISTANCE</h3>
+                </div>
+                <p data-i18n="war_res_cmd" class="font-mono-hud text-[10px] uppercase tracking-widest text-slate-400 mt-0.5">JOHN CONNOR COMMAND</p>
+              </div>
+              <span id="war-res-units" class="font-mono-hud rounded border border-cyan-400/35 bg-cyan-500/15 px-2.5 py-1 text-[11px] font-bold text-cyan-200 tabular-nums">
+                185 UNITS
               </span>
-              <div class="flex items-center gap-1.5">
-                <span id="stat-pop-skynet-delta" class="rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2 py-0.5 text-[11px] text-[var(--t-accent-light)] font-semibold">
-                  -14 / SEC
-                </span>
-                <button id="btn-sim-judgment" type="button" data-i18n="scan_sim_btn" class="hud-btn-primary rounded px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider" title="Simulate Judgment Day">
-                  ☢ SIMULATE
-                </button>
+            </div>
+
+            <div class="space-y-2">
+              <!-- Unit 1: Plasma Troopers -->
+              <div class="war-unit-row">
+                <div class="min-w-0">
+                  <p data-i18n="war_u_troopers" class="text-sm font-bold text-white leading-tight">Plasma Troopers</p>
+                  <p data-i18n="war_u_troopers_sub" class="font-mono-hud text-[11px] text-slate-400">Frontline infantry • +25 per click</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-war-side="res" data-war-unit="troopers" data-war-step="-1" class="war-step-btn war-step-res" aria-label="Decrease Plasma Troopers">−</button>
+                  <span id="war-val-troopers" class="font-mono-hud w-11 text-center text-base font-black text-cyan-200 tabular-nums">150</span>
+                  <button type="button" data-war-side="res" data-war-unit="troopers" data-war-step="1" class="war-step-btn war-step-res" aria-label="Increase Plasma Troopers">+</button>
+                </div>
+              </div>
+
+              <!-- Unit 2: EMP / Hacker Squads -->
+              <div class="war-unit-row">
+                <div class="min-w-0">
+                  <p data-i18n="war_u_emp" class="text-sm font-bold text-white leading-tight">EMP / Hacker Squads</p>
+                  <p data-i18n="war_u_emp_sub" class="font-mono-hud text-[11px] text-slate-400">Counters HK-Aerial &amp; Skynet grids</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-war-side="res" data-war-unit="emp" data-war-step="-1" class="war-step-btn war-step-res" aria-label="Decrease EMP Squads">−</button>
+                  <span id="war-val-emp" class="font-mono-hud w-11 text-center text-base font-black text-cyan-200 tabular-nums">25</span>
+                  <button type="button" data-war-side="res" data-war-unit="emp" data-war-step="1" class="war-step-btn war-step-res" aria-label="Increase EMP Squads">+</button>
+                </div>
+              </div>
+
+              <!-- Unit 3: Reprogrammed T-800s -->
+              <div class="war-unit-row">
+                <div class="min-w-0">
+                  <p data-i18n="war_u_rt800" class="text-sm font-bold text-white leading-tight">Reprogrammed T-800s</p>
+                  <p data-i18n="war_u_rt800_sub" class="font-mono-hud text-[11px] text-slate-400">Heavy armor counter vs T-1000</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-war-side="res" data-war-unit="t800" data-war-step="-1" class="war-step-btn war-step-res" aria-label="Decrease Reprogrammed T-800s">−</button>
+                  <span id="war-val-rt800" class="font-mono-hud w-11 text-center text-base font-black text-cyan-200 tabular-nums">10</span>
+                  <button type="button" data-war-side="res" data-war-unit="t800" data-war-step="1" class="war-step-btn war-step-res" aria-label="Increase Reprogrammed T-800s">+</button>
+                </div>
               </div>
             </div>
 
-            <div class="flex flex-wrap items-baseline justify-between gap-2">
-              <div id="stat-pop-skynet" class="font-mono-hud text-2xl sm:text-3xl font-black tracking-tight text-[var(--t-accent-light)] tabular-nums">
-                2,841,920,115
+            <button type="button" data-war-reinforce="res" data-i18n="war_btn_reinforce_res" class="war-reinforce-res font-mono-hud w-full rounded py-2 text-xs font-black uppercase tracking-wider transition">
+              + REINFORCE RESISTANCE
+            </button>
+          </div>
+
+          <!-- RIGHT: SKYNET MACHINE ARMY -->
+          <div id="war-card-sky" class="hud-frame war-sky-card rounded-lg p-4 space-y-3 transition">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/10 pb-2.5">
+              <div>
+                <div class="flex items-center gap-2">
+                  <span class="rec-dot inline-block h-2 w-2 rounded-full bg-[var(--t-red)]"></span>
+                  <h3 data-i18n="war_sky_name" class="font-mono-hud text-sm font-black uppercase tracking-wider text-[var(--t-accent-light)]">SKYNET ARMY</h3>
+                </div>
+                <p data-i18n="war_sky_cmd" class="font-mono-hud text-[10px] uppercase tracking-widest text-slate-400 mt-0.5">CENTRAL CORE 2029</p>
               </div>
-              <span id="stat-pop-skynet-status" class="font-mono-hud text-[10px] uppercase text-amber-300">
-                FUTURE WAR
+              <span id="war-sky-units" class="font-mono-hud rounded border border-[rgba(var(--t-accent-rgb),0.45)] bg-[rgba(var(--t-accent-rgb),0.15)] px-2.5 py-1 text-[11px] font-bold text-[var(--t-accent-light)] tabular-nums">
+                149 UNITS
               </span>
             </div>
 
-            <div class="space-y-1.5">
-              <div class="h-1.5 w-full overflow-hidden rounded-full bg-white/10">
-                <div id="stat-pop-skynet-bar" class="h-full bg-[var(--t-red)] transition-all duration-200" style="width: 34.4%;"></div>
+            <div class="space-y-2">
+              <!-- Unit 1: T-800 Endoskeletons -->
+              <div class="war-unit-row">
+                <div class="min-w-0">
+                  <p data-i18n="war_u_endo" class="text-sm font-bold text-white leading-tight">T-800 Endoskeletons</p>
+                  <p data-i18n="war_u_endo_sub" class="font-mono-hud text-[11px] text-slate-400">Relentless ground legion • +20</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-war-side="sky" data-war-unit="endo" data-war-step="-1" class="war-step-btn war-step-sky" aria-label="Decrease T-800 Endoskeletons">−</button>
+                  <span id="war-val-endo" class="font-mono-hud w-11 text-center text-base font-black text-[var(--t-accent-light)] tabular-nums">120</span>
+                  <button type="button" data-war-side="sky" data-war-unit="endo" data-war-step="1" class="war-step-btn war-step-sky" aria-label="Increase T-800 Endoskeletons">+</button>
+                </div>
               </div>
-              <div id="stat-pop-skynet-meta" class="font-mono-hud flex items-center justify-between text-[11px] text-slate-400">
-                <span>SURVIVORS: <strong class="text-white">34.4%</strong></span>
-                <span class="text-[var(--t-accent-soft)]">WIPED OUT: <strong>65.6%</strong></span>
+
+              <!-- Unit 2: HK-Aerial / HK-Tanks -->
+              <div class="war-unit-row">
+                <div class="min-w-0">
+                  <p data-i18n="war_u_hk" class="text-sm font-bold text-white leading-tight">HK-Aerial / HK-Tanks</p>
+                  <p data-i18n="war_u_hk_sub" class="font-mono-hud text-[11px] text-slate-400">Air superiority &amp; heavy plasma</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-war-side="sky" data-war-unit="hk" data-war-step="-1" class="war-step-btn war-step-sky" aria-label="Decrease HK-Aerial">−</button>
+                  <span id="war-val-hk" class="font-mono-hud w-11 text-center text-base font-black text-[var(--t-accent-light)] tabular-nums">25</span>
+                  <button type="button" data-war-side="sky" data-war-unit="hk" data-war-step="1" class="war-step-btn war-step-sky" aria-label="Increase HK-Aerial">+</button>
+                </div>
+              </div>
+
+              <!-- Unit 3: T-1000 Infiltrators -->
+              <div class="war-unit-row">
+                <div class="min-w-0">
+                  <p data-i18n="war_u_t1000" class="text-sm font-bold text-white leading-tight">T-1000 Infiltrators</p>
+                  <p data-i18n="war_u_t1000_sub" class="font-mono-hud text-[11px] text-slate-400">Liquid metal • lethal elite</p>
+                </div>
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <button type="button" data-war-side="sky" data-war-unit="t1000" data-war-step="-1" class="war-step-btn war-step-sky" aria-label="Decrease T-1000 Infiltrators">−</button>
+                  <span id="war-val-t1000" class="font-mono-hud w-11 text-center text-base font-black text-[var(--t-accent-light)] tabular-nums">4</span>
+                  <button type="button" data-war-side="sky" data-war-unit="t1000" data-war-step="1" class="war-step-btn war-step-sky" aria-label="Increase T-1000 Infiltrators">+</button>
+                </div>
               </div>
             </div>
+
+            <button type="button" data-war-reinforce="sky" data-i18n="war_btn_reinforce_sky" class="war-reinforce-sky font-mono-hud w-full rounded py-2 text-xs font-black uppercase tracking-wider transition">
+              + DEPLOY SKYNET WAVE
+            </button>
           </div>
         </div>
       </section>
@@ -1520,17 +1734,49 @@
           hero_subtitle: 'Terminator films, Future War lore & the interactive T-800 Quiz.',
           hero_cta_quiz: 'PLAY T-800 QUIZ',
           hero_cta_trailer: 'WATCH TRAILER ↗',
-          scan_title: 'SKYNET HUMANITY SCAN',
-          scan_earth: 'EARTH POPULATION',
-          scan_earth_delta: '+2.3 / SEC LIVE',
-          scan_pre: 'PRE-SKYNET',
-          scan_after: 'AFTER SKYNET',
-          scan_sim_btn: '☢ SIMULATE',
-          scan_replay_btn: '☢ REPLAY JUDGMENT DAY',
-          scan_impact_btn: '☢ IMPACT IN PROGRESS...',
-          scan_survivors: 'SURVIVORS',
-          scan_wiped_out: 'WIPED OUT',
-          scan_future_war: 'POST-JUDGMENT DAY • FUTURE WAR',
+          war_title: 'FUTURE WAR 2029 • RESISTANCE VS SKYNET',
+          war_btn_simulate: '⚔ SIMULATE BATTLE',
+          war_btn_fighting: '⚔ ENGAGING...',
+          war_btn_rematch: '⚔ NEXT WAVE',
+          war_btn_reset: '↺ RESET',
+          war_res_name: 'HUMAN RESISTANCE',
+          war_res_cmd: 'JOHN CONNOR COMMAND',
+          war_sky_name: 'SKYNET ARMY',
+          war_sky_cmd: 'CENTRAL CORE 2029',
+          war_units_suffix: 'UNITS',
+          war_pwr_label: 'POWER',
+          war_u_troopers: 'Plasma Troopers',
+          war_u_troopers_sub: 'Frontline infantry • +25 per click',
+          war_u_emp: 'EMP / Hacker Squads',
+          war_u_emp_sub: 'Counters HK-Aerial & Skynet grids',
+          war_u_rt800: 'Reprogrammed T-800s',
+          war_u_rt800_sub: 'Heavy armor counter vs T-1000',
+          war_u_endo: 'T-800 Endoskeletons',
+          war_u_endo_sub: 'Relentless ground legion • +20',
+          war_u_hk: 'HK-Aerial / HK-Tanks',
+          war_u_hk_sub: 'Air superiority & heavy plasma',
+          war_u_t1000: 'T-1000 Infiltrators',
+          war_u_t1000_sub: 'Liquid metal • lethal elite',
+          war_btn_reinforce_res: '+ REINFORCE RESISTANCE',
+          war_btn_reinforce_sky: '+ DEPLOY SKYNET WAVE',
+          war_status_standoff: '⚔ STANDOFF',
+          war_status_engaging: '⚡ LIVE COMBAT',
+          war_status_res_win: '✓ RESISTANCE VICTORY',
+          war_status_sky_win: '☢ SKYNET DOMINION',
+          war_status_draw: '⚖ TACTICAL STALEMATE',
+          war_log_ready: 'Adjust both armies with − / + and press SIMULATE BATTLE to decide the fate of 2029.',
+          war_log_res_up: 'RESISTANCE REINFORCED (+{delta} units) — Tactical balance updated.',
+          war_log_res_down: 'RESISTANCE PULLED BACK -{delta} units from the frontline.',
+          war_log_sky_up: 'SKYNET DEPLOYED +{delta} machines from the automated foundry.',
+          war_log_sky_down: 'SKYNET REASSIGNED -{delta} units to another sector.',
+          war_log_res_wave: 'REINFORCEMENT WAVE! John Connor committed full human reserves.',
+          war_log_sky_wave: 'RED ALERT! Skynet unleashed a fresh wave of hunter-killers.',
+          war_wave_1: 'PHASE 1 // Plasma rifles light up the 2029 ruins as HK-Aerial gunships dive from above...',
+          war_wave_2: 'PHASE 2 // EMP blast detonated! Skynet drones drop while T-800 phalanxes march forward...',
+          war_wave_3: 'PHASE 3 // Reprogrammed T-800s intercept T-1000 infiltrators in the final core assault...',
+          war_result_res: '✓ RESISTANCE VICTORY — Skynet Central Core destroyed! {units} human units survived.',
+          war_result_sky: '☢ SKYNET VICTORY — Defense perimeter breached. {units} machines control the sector.',
+          war_result_draw: '⚖ TACTICAL STALEMATE — Heavy casualties on both sides. Reinforce armies for the next wave.',
           quiz_eyebrow: '// 260 QUESTIONS • 4 LEVELS',
           quiz_title: 'T-800 QUIZ',
           quiz_name_label: 'YOUR NAME',
@@ -1753,17 +1999,49 @@
           hero_subtitle: 'Filmes de O Exterminador do Futuro, história da Guerra do Futuro e o Quiz interativo do T-800.',
           hero_cta_quiz: 'JOGAR QUIZ T-800',
           hero_cta_trailer: 'VER TRAILER ↗',
-          scan_title: 'RADAR DA HUMANIDADE SKYNET',
-          scan_earth: 'POPULAÇÃO DA TERRA',
-          scan_earth_delta: '+2,3 / SEG AO VIVO',
-          scan_pre: 'PRÉ-SKYNET',
-          scan_after: 'APÓS A SKYNET',
-          scan_sim_btn: '☢ SIMULAR',
-          scan_replay_btn: '☢ REPETIR DIA DO JULGAMENTO',
-          scan_impact_btn: '☢ IMPACTO EM ANDAMENTO...',
-          scan_survivors: 'SOBREVIVENTES',
-          scan_wiped_out: 'ELIMINADOS',
-          scan_future_war: 'PÓS-DIA DO JULGAMENTO • GUERRA DO FUTURO',
+          war_title: 'GUERRA DO FUTURO 2029 • RESISTÊNCIA VS SKYNET',
+          war_btn_simulate: '⚔ SIMULAR BATALHA',
+          war_btn_fighting: '⚔ EM COMBATE...',
+          war_btn_rematch: '⚔ PRÓXIMA ONDA',
+          war_btn_reset: '↺ RESETAR',
+          war_res_name: 'RESISTÊNCIA HUMANA',
+          war_res_cmd: 'COMANDO JOHN CONNOR',
+          war_sky_name: 'EXÉRCITO SKYNET',
+          war_sky_cmd: 'NÚCLEO CENTRAL 2029',
+          war_units_suffix: 'UNIDADES',
+          war_pwr_label: 'PODER',
+          war_u_troopers: 'Soldados Plasma',
+          war_u_troopers_sub: 'Infantaria de linha • +25 por clique',
+          war_u_emp: 'Esquadrão EMP / Hackers',
+          war_u_emp_sub: 'Derruba HK-Aerial e redes Skynet',
+          war_u_rt800: 'T-800 Reprogramados',
+          war_u_rt800_sub: 'Linha pesada contra T-1000',
+          war_u_endo: 'Endoesqueletos T-800',
+          war_u_endo_sub: 'Tropa terrestre metálica • +20',
+          war_u_hk: 'HK-Aerial / Tanques HK',
+          war_u_hk_sub: 'Ataque aéreo e fogo pesado',
+          war_u_t1000: 'Infiltradores T-1000',
+          war_u_t1000_sub: 'Metal líquido • elite letal',
+          war_btn_reinforce_res: '+ REFORÇAR RESISTÊNCIA',
+          war_btn_reinforce_sky: '+ LANÇAR MÁQUINAS SKYNET',
+          war_status_standoff: '⚔ IMPASSE',
+          war_status_engaging: '⚡ BATALHA AO VIVO',
+          war_status_res_win: '✓ VITÓRIA DA RESISTÊNCIA',
+          war_status_sky_win: '☢ DOMÍNIO DA SKYNET',
+          war_status_draw: '⚖ EMPATE TÁTICO',
+          war_log_ready: 'Ajuste os exércitos com − / + e clique em SIMULAR BATALHA para decidir o destino de 2029.',
+          war_log_res_up: 'RESISTÊNCIA REFORÇADA (+{delta} unidades) — Equilíbrio de guerra atualizado.',
+          war_log_res_down: 'RESISTÊNCIA RECUOU -{delta} unidades da linha de frente.',
+          war_log_sky_up: 'SKYNET FABRICOU +{delta} máquinas no núcleo automatizado.',
+          war_log_sky_down: 'SKYNET REALOCOU -{delta} unidades para outro setor.',
+          war_log_res_wave: 'ONDA DE REFORÇO! John Connor enviou toda a reserva humana ao combate.',
+          war_log_sky_wave: 'ALERTA VERMELHO! Skynet liberou uma nova onda de exterminadores.',
+          war_wave_1: 'FASE 1 // Rifles de plasma cortam a noite de Los Angeles enquanto HK-Aerial bombardeiam o setor...',
+          war_wave_2: 'FASE 2 // Pulso EMP detonado! Drones Skynet caem enquanto falanges de T-800 avançam nas ruínas...',
+          war_wave_3: 'FASE 3 // T-800 reprogramados interceptam infiltradores T-1000 no ataque decisivo ao núcleo...',
+          war_result_res: '✓ VITÓRIA DA RESISTÊNCIA — Núcleo da Skynet destruído! {units} unidades humanas sobreviveram.',
+          war_result_sky: '☢ VITÓRIA DA SKYNET — Linha defensiva rompida. {units} máquinas dominam o campo de batalha.',
+          war_result_draw: '⚖ EMPATE TÁTICO — Baixas pesadas dos dois lados. Reforce os exércitos para a próxima onda.',
           quiz_eyebrow: '// 260 PERGUNTAS • 4 NÍVEIS',
           quiz_title: 'QUIZ T-800',
           quiz_name_label: 'SEU NOME',
@@ -1986,17 +2264,49 @@
           hero_subtitle: 'Películas de Terminator, historia de la Guerra del Futuro y el Quiz interactivo T-800.',
           hero_cta_quiz: 'JUGAR QUIZ T-800',
           hero_cta_trailer: 'VER TRÁILER ↗',
-          scan_title: 'ESCÁNER DE HUMANIDAD SKYNET',
-          scan_earth: 'POBLACIÓN DE LA TIERRA',
-          scan_earth_delta: '+2,3 / SEG EN VIVO',
-          scan_pre: 'PRE-SKYNET',
-          scan_after: 'TRAS SKYNET',
-          scan_sim_btn: '☢ SIMULAR',
-          scan_replay_btn: '☢ REPETIR DÍA DEL JUICIO',
-          scan_impact_btn: '☢ IMPACTO EN CURSO...',
-          scan_survivors: 'SUPERVIVIENTES',
-          scan_wiped_out: 'ELIMINADOS',
-          scan_future_war: 'POS-DÍA DEL JUICIO • GUERRA DEL FUTURO',
+          war_title: 'GUERRA DEL FUTURO 2029 • RESISTENCIA VS SKYNET',
+          war_btn_simulate: '⚔ SIMULAR BATALLA',
+          war_btn_fighting: '⚔ EN COMBATE...',
+          war_btn_rematch: '⚔ NUEVA OLEADA',
+          war_btn_reset: '↺ REINICIAR',
+          war_res_name: 'RESISTENCIA HUMANA',
+          war_res_cmd: 'COMANDO JOHN CONNOR',
+          war_sky_name: 'EJÉRCITO SKYNET',
+          war_sky_cmd: 'NÚCLEO CENTRAL 2029',
+          war_units_suffix: 'UNIDADES',
+          war_pwr_label: 'PODER',
+          war_u_troopers: 'Soldados de Plasma',
+          war_u_troopers_sub: 'Infantería ligera • +25 por clic',
+          war_u_emp: 'Escuadrón EMP / Hackers',
+          war_u_emp_sub: 'Anula HK-Aerial y redes Skynet',
+          war_u_rt800: 'T-800 Reprogramados',
+          war_u_rt800_sub: 'Defensa pesada contra T-1000',
+          war_u_endo: 'Endoesqueletos T-800',
+          war_u_endo_sub: 'Fuerza terrestre metálica • +20',
+          war_u_hk: 'HK-Aerial / Tanques HK',
+          war_u_hk_sub: 'Superioridad aérea y fuego pesado',
+          war_u_t1000: 'Infiltradores T-1000',
+          war_u_t1000_sub: 'Metal líquido • asesinos de élite',
+          war_btn_reinforce_res: '+ REFORZAR RESISTENCIA',
+          war_btn_reinforce_sky: '+ DESPLEGAR SKYNET',
+          war_status_standoff: '⚔ EQUILIBRIO',
+          war_status_engaging: '⚡ BATALLA EN CURSO',
+          war_status_res_win: '✓ VICTORIA DE LA RESISTENCIA',
+          war_status_sky_win: '☢ DOMINIO DE SKYNET',
+          war_status_draw: '⚖ EMPATE TÁCTICO',
+          war_log_ready: 'Ajusta ambos ejércitos con − / + y pulsa SIMULAR BATALLA para decidir el destino de 2029.',
+          war_log_res_up: 'RESISTENCIA REFORZADA (+{delta} unidades) — Equilibrio de poder actualizado.',
+          war_log_res_down: 'RESISTENCIA RETIRÓ -{delta} unidades del frente.',
+          war_log_sky_up: 'SKYNET ACTIVÓ +{delta} máquinas desde la fábrica central.',
+          war_log_sky_down: 'SKYNET REASIGNÓ -{delta} unidades a otro sector.',
+          war_log_res_wave: '¡OLA DE REFUERZOS! John Connor desplegó toda la reserva humana.',
+          war_log_sky_wave: '¡ALERTA ROJA! Skynet liberó una nueva oleada de máquinas asesinas.',
+          war_wave_1: 'FASE 1 // Rifles de plasma iluminan Los Ángeles mientras cazas HK-Aerial atacan desde el cielo...',
+          war_wave_2: 'FASE 2 // ¡Pulso EMP detonado! Drones Skynet caen mientras falanges T-800 avanzan por las ruinas...',
+          war_wave_3: 'FASE 3 // T-800 reprogramados interceptan infiltradores T-1000 en el asalto final al núcleo...',
+          war_result_res: '✓ VICTORIA HUMANA — ¡Núcleo de Skynet destruido! {units} unidades de la Resistencia sobrevivieron.',
+          war_result_sky: '☢ VICTORIA DE SKYNET — La línea defensiva cayó. {units} máquinas dominan el sector.',
+          war_result_draw: '⚖ EMPATE TÁCTICO — Ambos bandos sufrieron graves bajas. Refuerza tropas para la siguiente oleada.',
           quiz_eyebrow: '// 260 PREGUNTAS • 4 NIVELES',
           quiz_title: 'QUIZ T-800',
           quiz_name_label: 'TU NOMBRE',
@@ -2216,9 +2526,8 @@
           if (typeof BehindTheScenesEngine !== 'undefined') BehindTheScenesEngine.render();
           if (typeof TerminatorMoviesEngine !== 'undefined') TerminatorMoviesEngine.render();
           if (typeof LoreExplainedEngine !== 'undefined') LoreExplainedEngine.render();
-          if (typeof PopulationSimEngine !== 'undefined' && !PopulationSimEngine.simulating) {
-            const cur = PopulationSimEngine.getCurrentPop();
-            PopulationSimEngine.render(cur, PopulationSimEngine.getPostSkynetPop(cur), this.t('scan_future_war'), '-14 / SEC');
+          if (typeof WarRoomEngine !== 'undefined') {
+            WarRoomEngine.render();
           }
           if (announce && typeof showToast === 'function') {
             showToast(this.t('toast_lang_changed'));
@@ -5018,131 +5327,366 @@
         }
       };
 
-      const PopulationSimEngine = {
-        anchorTime: Date.UTC(2026, 0, 1, 0, 0, 0),
-        anchorPop: 8200000000,
-        growthPerSec: 2.28,
-        skynetLosses: 0,
+      // =========================================================
+      // 16A. WAR ROOM 2029 — RESISTANCE VS SKYNET BATTLE SIMULATOR
+      // =========================================================
+      const WarRoomEngine = {
+        DEFAULTS: {
+          res: { troopers: 150, emp: 25, t800: 10 },
+          sky: { endo: 120, hk: 25, t1000: 4 }
+        },
+        META: {
+          res: {
+            troopers: { step: 25, max: 500, pwr: 4 },
+            emp:      { step: 5,  max: 100, pwr: 18 },
+            t800:     { step: 2,  max: 50,  pwr: 40 }
+          },
+          sky: {
+            endo:  { step: 20, max: 500, pwr: 6 },
+            hk:    { step: 5,  max: 100, pwr: 20 },
+            t1000: { step: 1,  max: 30,  pwr: 58 }
+          }
+        },
+        state: {
+          res: { troopers: 150, emp: 25, t800: 10 },
+          sky: { endo: 120, hk: 25, t1000: 4 }
+        },
         simulating: false,
-        simRaf: null,
-        tickTimer: null,
+        simTimers: [],
+        lastOutcome: 'standoff', // 'standoff' | 'engaging' | 'res_win' | 'sky_win' | 'draw'
+        lastLogKey: 'war_log_ready',
+        lastLogVars: {},
 
-        getCurrentPop() {
-          const elapsedSec = Math.max(0, (Date.now() - this.anchorTime) / 1000);
-          return Math.floor(this.anchorPop + elapsedSec * this.growthPerSec);
+        computePowers(st = this.state) {
+          const r = st.res;
+          const s = st.sky;
+          const resBase = r.troopers * 4 + r.emp * 18 + r.t800 * 40;
+          const skyBase = s.endo * 6 + s.hk * 20 + s.t1000 * 58;
+
+          // Tactical counters:
+          // - EMP squads disrupt HK-Aerial/Tank & T-800 networks
+          // - HK-Aerials gain air superiority when Resistance has few EMPs
+          // - Reprogrammed T-800s neutralize T-1000 ambushes
+          const empCounter = Math.min(r.emp * 7, (s.hk * 20 + s.endo * 2) * 0.35);
+          const hkAirBonus = s.hk > r.emp ? Math.min((s.hk - r.emp) * 8, r.troopers * 1.4) : 0;
+          const t1000Counter = Math.min(r.t800 * 14, s.t1000 * 24);
+
+          const resPower = Math.max(0, Math.round(resBase + empCounter + t1000Counter));
+          const skyPower = Math.max(0, Math.round(skyBase + hkAirBonus));
+          const total = resPower + skyPower;
+          const resPct = total > 0 ? Math.max(4, Math.min(96, Math.round((resPower / total) * 100))) : 50;
+          const skyPct = 100 - resPct;
+
+          return {
+            resPower,
+            skyPower,
+            resPct: total === 0 ? 50 : (resPower === 0 ? 0 : (skyPower === 0 ? 100 : resPct)),
+            skyPct: total === 0 ? 50 : (resPower === 0 ? 100 : (skyPower === 0 ? 0 : skyPct)),
+            resUnits: r.troopers + r.emp + r.t800,
+            skyUnits: s.endo + s.hk + s.t1000
+          };
         },
 
-        getPostSkynetPop(currentPop) {
-          const baseSurvivors = Math.floor(currentPop * 0.3435);
-          return Math.max(1200000, baseSurvivors - this.skynetLosses);
+        formatLog(key, vars = {}) {
+          let txt = I18nEngine.t(key) || key;
+          Object.keys(vars).forEach((k) => {
+            txt = txt.replace(new RegExp(`\\{${k}\\}`, 'g'), String(vars[k]));
+          });
+          return txt;
         },
 
-        formatBillions(n) {
-          return `${(n / 1e9).toFixed(2)}B`;
-        },
-
-        render(currentPop, skynetPop, statusText, deltaText) {
-          const curEl = $('stat-pop-current');
-          const skyEl = $('stat-pop-skynet');
-          const barEl = $('stat-pop-skynet-bar');
-          const metaEl = $('stat-pop-skynet-meta');
-          const statusEl = $('stat-pop-skynet-status');
-          const deltaEl = $('stat-pop-skynet-delta');
-
-          const pct = Math.max(0, Math.min(100, (skynetPop / Math.max(1, currentPop)) * 100));
-          const lost = Math.max(0, currentPop - skynetPop);
-          const lostPct = Math.max(0, 100 - pct);
-
-          if (curEl) curEl.textContent = Math.round(currentPop).toLocaleString('en-US');
-          if (skyEl) skyEl.textContent = Math.round(skynetPop).toLocaleString('en-US');
-          if (barEl) barEl.style.width = `${pct.toFixed(1)}%`;
-          if (metaEl) {
-            metaEl.innerHTML = `<span>${escapeHtml(I18nEngine.t('scan_survivors'))}: <strong class="text-white">${pct.toFixed(1)}%</strong></span><span class="text-[var(--t-accent-soft)]">${escapeHtml(I18nEngine.t('scan_wiped_out'))}: <strong>${this.formatBillions(lost)} (${lostPct.toFixed(1)}%)</strong></span>`;
-          }
-          if (statusEl && statusText) statusEl.textContent = statusText;
-          if (deltaEl && deltaText) deltaEl.textContent = deltaText;
-        },
-
-        triggerJudgmentDay() {
+        adjust(side, unit, dir) {
           if (this.simulating) return;
-          this.simulating = true;
-          cancelAnimationFrame(this.simRaf);
-
-          // Dramatic DEFCON 1 pulse (honors unified SFX mute toggle)
-          SoundFX.tone(440, 0.14, 'sawtooth', 0.05, 0);
-          SoundFX.tone(330, 0.16, 'sawtooth', 0.055, 0.16);
-          SoundFX.tone(180, 0.32, 'sawtooth', 0.065, 0.34);
-
-          const btn = $('btn-sim-judgment');
-          const card = $('card-pop-skynet');
-          if (btn) {
-            btn.disabled = true;
-            btn.textContent = I18nEngine.t('scan_impact_btn');
+          const meta = this.META[side] && this.META[side][unit];
+          if (!meta) return;
+          const cur = this.state[side][unit];
+          const next = Math.max(0, Math.min(meta.max, cur + dir * meta.step));
+          if (next === cur) {
+            SoundFX.tone(160, 0.06, 'square', 0.025, 0);
+            return;
           }
-          if (card) card.classList.add('ring-2', 'ring-[var(--t-red)]');
+          this.state[side][unit] = next;
+          this.lastOutcome = 'standoff';
+          this.lastLogKey = side === 'res'
+            ? (dir > 0 ? 'war_log_res_up' : 'war_log_res_down')
+            : (dir > 0 ? 'war_log_sky_up' : 'war_log_sky_down');
+          this.lastLogVars = { delta: Math.abs(next - cur) };
+          SoundFX.tone(dir > 0 ? 640 : 420, 0.055, 'triangle', 0.035, 0);
+          this.render();
+        },
 
-          const startTime = performance.now();
-          const duration = 3800;
-          const startPop = this.getCurrentPop();
-          this.skynetLosses = 0;
-          const targetPop = this.getPostSkynetPop(startPop);
+        reinforceSide(side) {
+          if (this.simulating) return;
+          const units = this.META[side];
+          Object.keys(units).forEach((u) => {
+            const m = units[u];
+            this.state[side][u] = Math.min(m.max, this.state[side][u] + m.step);
+          });
+          this.lastOutcome = 'standoff';
+          this.lastLogKey = side === 'res' ? 'war_log_res_wave' : 'war_log_sky_wave';
+          this.lastLogVars = {};
+          SoundFX.tone(side === 'res' ? 580 : 280, 0.09, 'sawtooth', 0.04, 0);
+          SoundFX.tone(side === 'res' ? 760 : 210, 0.11, 'triangle', 0.04, 0.07);
+          this.render();
+        },
 
-          const step = (now) => {
-            const t = Math.min(1, (now - startTime) / duration);
-            // Fast nuclear drop curve (easeOutExpo-like)
-            const eased = t === 1 ? 1 : 1 - Math.pow(2, -8 * t);
-            const cur = this.getCurrentPop();
-            const simPop = Math.round(startPop - (startPop - targetPop) * eased);
+        reset() {
+          this.simTimers.forEach((id) => clearTimeout(id));
+          this.simTimers = [];
+          this.simulating = false;
+          this.state = {
+            res: { ...this.DEFAULTS.res },
+            sky: { ...this.DEFAULTS.sky }
+          };
+          this.lastOutcome = 'standoff';
+          this.lastLogKey = 'war_log_ready';
+          this.lastLogVars = {};
+          SoundFX.click();
+          this.render();
+        },
 
-            let stage = '02:14 AM EDT • SKYNET SELF-AWARE';
-            let delta = '☢ LAUNCH DETECTED';
-            if (t > 0.18 && t <= 0.55) {
-              stage = 'DEFCON 1 • GLOBAL NUCLEAR EXCHANGE';
-              delta = '-1.4B / SEC • MISSILES';
-            } else if (t > 0.55 && t <= 0.85) {
-              stage = '3.0B+ INITIAL IMPACT • NUCLEAR WINTER';
-              delta = '☢ FALLOUT SPREADING';
-            } else if (t > 0.85) {
-              stage = 'HK PATROLS DEPLOYED • RESISTANCE RISES';
-              delta = '-14 / SEC • HK PATROLS';
+        simulateBattle() {
+          if (this.simulating) return;
+          const initial = this.computePowers();
+          if (initial.resUnits === 0 && initial.skyUnits === 0) {
+            this.reset();
+            return;
+          }
+
+          this.simulating = true;
+          this.lastOutcome = 'engaging';
+          const btn = $('btn-war-simulate');
+          if (btn) btn.disabled = true;
+
+          // Opening battle alarm + plasma pulse
+          SoundFX.tone(360, 0.12, 'sawtooth', 0.045, 0);
+          SoundFX.tone(520, 0.12, 'sawtooth', 0.045, 0.13);
+          SoundFX.tone(240, 0.24, 'sawtooth', 0.055, 0.28);
+
+          // Determine final outcome with small tactical variance (±6%)
+          const variance = 0.94 + Math.random() * 0.12;
+          const resEff = initial.resPower * variance;
+          const skyEff = initial.skyPower;
+          const ratio = skyEff === 0 ? 5 : (resEff / Math.max(1, skyEff));
+
+          let winner = 'draw';
+          if (ratio > 1.04) winner = 'res_win';
+          else if (ratio < 0.96) winner = 'sky_win';
+
+          // Compute realistic surviving unit counts per wave
+          const calcFinalCounts = () => {
+            const r = this.state.res;
+            const s = this.state.sky;
+            if (winner === 'res_win') {
+              const keep = Math.max(0.22, Math.min(0.86, 1 - (skyEff / Math.max(1, resEff * 1.18))));
+              return {
+                res: {
+                  troopers: Math.max(r.troopers > 0 ? 5 : 0, Math.round(r.troopers * keep)),
+                  emp:      Math.max(r.emp > 0 ? 2 : 0, Math.round(r.emp * Math.min(0.92, keep + 0.08))),
+                  t800:     Math.max(r.t800 > 0 ? 1 : 0, Math.round(r.t800 * keep))
+                },
+                sky: { endo: 0, hk: 0, t1000: 0 }
+              };
             }
-
-            this.render(cur, simPop, stage, delta);
-
-            if (t < 1) {
-              this.simRaf = requestAnimationFrame(step);
-            } else {
-              this.simulating = false;
-              if (card) card.classList.remove('ring-2', 'ring-[var(--t-red)]');
-              if (btn) {
-                btn.disabled = false;
-                btn.textContent = I18nEngine.t('scan_replay_btn');
+            if (winner === 'sky_win') {
+              const keep = Math.max(0.22, Math.min(0.86, 1 - (resEff / Math.max(1, skyEff * 1.18))));
+              return {
+                res: { troopers: 0, emp: 0, t800: 0 },
+                sky: {
+                  endo:  Math.max(s.endo > 0 ? 5 : 0, Math.round(s.endo * keep)),
+                  hk:    Math.max(s.hk > 0 ? 2 : 0, Math.round(s.hk * Math.min(0.92, keep + 0.06))),
+                  t1000: Math.max(s.t1000 > 0 ? 1 : 0, Math.round(s.t1000 * Math.min(0.95, keep + 0.12)))
+                }
+              };
+            }
+            return {
+              res: {
+                troopers: Math.round(r.troopers * 0.28),
+                emp:      Math.round(r.emp * 0.3),
+                t800:     Math.round(r.t800 * 0.3)
+              },
+              sky: {
+                endo:  Math.round(s.endo * 0.28),
+                hk:    Math.round(s.hk * 0.3),
+                t1000: Math.round(s.t1000 * 0.35)
               }
-              this.render(this.getCurrentPop(), this.getPostSkynetPop(this.getCurrentPop()), I18nEngine.t('scan_future_war'), '-14 / SEC • HK PATROLS');
-            }
+            };
           };
 
-          this.simRaf = requestAnimationFrame(step);
+          const startSnap = {
+            res: { ...this.state.res },
+            sky: { ...this.state.sky }
+          };
+          const endSnap = calcFinalCounts();
+
+          const lerpState = (frac) => {
+            ['troopers', 'emp', 't800'].forEach((u) => {
+              this.state.res[u] = Math.round(startSnap.res[u] + (endSnap.res[u] - startSnap.res[u]) * frac);
+            });
+            ['endo', 'hk', 't1000'].forEach((u) => {
+              this.state.sky[u] = Math.round(startSnap.sky[u] + (endSnap.sky[u] - startSnap.sky[u]) * frac);
+            });
+          };
+
+          const waves = [
+            { delay: 0,    frac: 0.22, log: 'war_wave_1', sfx: () => { SoundFX.tone(720, 0.08, 'sawtooth', 0.035, 0); SoundFX.tone(420, 0.1, 'square', 0.03, 0.09); } },
+            { delay: 1050, frac: 0.52, log: 'war_wave_2', sfx: () => { SoundFX.tone(240, 0.14, 'sawtooth', 0.04, 0); SoundFX.tone(860, 0.09, 'triangle', 0.035, 0.12); } },
+            { delay: 2150, frac: 0.80, log: 'war_wave_3', sfx: () => { SoundFX.tone(540, 0.1, 'square', 0.04, 0); SoundFX.tone(190, 0.18, 'sawtooth', 0.045, 0.11); } },
+            { delay: 3250, frac: 1.00, final: true }
+          ];
+
+          waves.forEach((w) => {
+            const tid = setTimeout(() => {
+              lerpState(w.frac);
+              if (w.final) {
+                this.simulating = false;
+                this.lastOutcome = winner;
+                const finalPwr = this.computePowers();
+                if (winner === 'res_win') {
+                  this.lastLogKey = 'war_result_res';
+                  this.lastLogVars = { units: finalPwr.resUnits };
+                  SoundFX.tone(523, 0.12, 'triangle', 0.05, 0);
+                  SoundFX.tone(659, 0.14, 'triangle', 0.05, 0.12);
+                  SoundFX.tone(784, 0.26, 'triangle', 0.055, 0.25);
+                } else if (winner === 'sky_win') {
+                  this.lastLogKey = 'war_result_sky';
+                  this.lastLogVars = { units: finalPwr.skyUnits };
+                  SoundFX.tone(220, 0.18, 'sawtooth', 0.055, 0);
+                  SoundFX.tone(165, 0.22, 'sawtooth', 0.055, 0.19);
+                  SoundFX.tone(110, 0.32, 'sawtooth', 0.06, 0.40);
+                } else {
+                  this.lastLogKey = 'war_result_draw';
+                  this.lastLogVars = {};
+                  SoundFX.tone(330, 0.14, 'triangle', 0.045, 0);
+                  SoundFX.tone(294, 0.22, 'triangle', 0.045, 0.15);
+                }
+                if (btn) btn.disabled = false;
+                this.render();
+              } else {
+                this.lastLogKey = w.log;
+                this.lastLogVars = {};
+                if (w.sfx) w.sfx();
+                this.render();
+              }
+            }, w.delay);
+            this.simTimers.push(tid);
+          });
         },
 
-        tick() {
-          if (this.simulating) return;
-          const loss = Math.floor(Math.random() * 13) + 8; // 8–20 casualties/sec during Future War
-          this.skynetLosses += loss;
-          const cur = this.getCurrentPop();
-          const sky = this.getPostSkynetPop(cur);
-          this.render(cur, sky, I18nEngine.t('scan_future_war'), `-${loss} / SEC • HK PATROLS`);
+        render() {
+          const p = this.computePowers();
+
+          // Counts
+          const map = [
+            ['war-val-troopers', this.state.res.troopers],
+            ['war-val-emp',      this.state.res.emp],
+            ['war-val-rt800',    this.state.res.t800],
+            ['war-val-endo',     this.state.sky.endo],
+            ['war-val-hk',       this.state.sky.hk],
+            ['war-val-t1000',    this.state.sky.t1000]
+          ];
+          map.forEach(([id, val]) => {
+            const el = $(id);
+            if (el) el.textContent = String(val);
+          });
+
+          // Unit totals & power scores
+          const resUnitsEl = $('war-res-units');
+          const skyUnitsEl = $('war-sky-units');
+          if (resUnitsEl) resUnitsEl.textContent = `${p.resUnits} ${I18nEngine.t('war_units_suffix')}`;
+          if (skyUnitsEl) skyUnitsEl.textContent = `${p.skyUnits} ${I18nEngine.t('war_units_suffix')}`;
+
+          const resPctEl = $('war-res-pct');
+          const skyPctEl = $('war-sky-pct');
+          const resPwrEl = $('war-res-pwr');
+          const skyPwrEl = $('war-sky-pwr');
+          if (resPctEl) resPctEl.textContent = `${p.resPct}%`;
+          if (skyPctEl) skyPctEl.textContent = `${p.skyPct}%`;
+          if (resPwrEl) resPwrEl.textContent = `${I18nEngine.t('war_pwr_label')}: ${p.resPower.toLocaleString('en-US')}`;
+          if (skyPwrEl) skyPwrEl.textContent = `${I18nEngine.t('war_pwr_label')}: ${p.skyPower.toLocaleString('en-US')}`;
+
+          // Tug-of-war split bar
+          const resBar = $('war-bar-res');
+          const skyBar = $('war-bar-sky');
+          const spark = $('war-clash-spark');
+          if (resBar) resBar.style.width = `${p.resPct}%`;
+          if (skyBar) skyBar.style.width = `${p.skyPct}%`;
+          if (spark) {
+            spark.style.left = `${p.resPct}%`;
+            spark.style.opacity = (p.resPct > 2 && p.resPct < 98) ? '1' : '0';
+          }
+
+          // Center status badge & cards visual glow
+          const badge = $('war-status-badge');
+          const resCard = $('war-card-res');
+          const skyCard = $('war-card-sky');
+          const simBtn = $('btn-war-simulate');
+
+          if (resCard) {
+            resCard.classList.toggle('war-engaging', this.simulating);
+            resCard.classList.toggle('war-winner-res', this.lastOutcome === 'res_win');
+          }
+          if (skyCard) {
+            skyCard.classList.toggle('war-engaging', this.simulating);
+            skyCard.classList.toggle('war-winner-sky', this.lastOutcome === 'sky_win');
+          }
+
+          if (badge) {
+            let badgeText = I18nEngine.t('war_status_standoff');
+            let cls = 'border-amber-400/45 bg-amber-500/15 text-amber-200';
+            if (this.simulating) {
+              badgeText = I18nEngine.t('war_status_engaging');
+              cls = 'border-white/50 bg-white/15 text-white';
+            } else if (this.lastOutcome === 'res_win') {
+              badgeText = I18nEngine.t('war_status_res_win');
+              cls = 'border-cyan-400/70 bg-cyan-500/20 text-cyan-200';
+            } else if (this.lastOutcome === 'sky_win') {
+              badgeText = I18nEngine.t('war_status_sky_win');
+              cls = 'border-[rgba(var(--t-accent-rgb),0.75)] bg-[rgba(var(--t-accent-rgb),0.22)] text-white';
+            } else if (this.lastOutcome === 'draw') {
+              badgeText = I18nEngine.t('war_status_draw');
+              cls = 'border-amber-400/60 bg-amber-500/20 text-amber-200';
+            }
+            badge.textContent = badgeText;
+            badge.className = `font-mono-hud rounded border px-2.5 py-0.5 text-[11px] font-black uppercase tracking-wider ${cls}`;
+          }
+
+          if (simBtn) {
+            simBtn.textContent = this.simulating
+              ? I18nEngine.t('war_btn_fighting')
+              : (this.lastOutcome === 'res_win' || this.lastOutcome === 'sky_win' || this.lastOutcome === 'draw')
+                ? I18nEngine.t('war_btn_rematch')
+                : I18nEngine.t('war_btn_simulate');
+          }
+
+          const logEl = $('war-tactical-log');
+          if (logEl) {
+            logEl.textContent = this.formatLog(this.lastLogKey, this.lastLogVars);
+          }
+
+          // Disable steppers while battle is running
+          document.querySelectorAll('#telemetry [data-war-step], #telemetry [data-war-reinforce]').forEach((el) => {
+            el.disabled = this.simulating;
+          });
         },
 
         init() {
-          const btn = $('btn-sim-judgment');
-          if (btn) btn.addEventListener('click', () => this.triggerJudgmentDay());
-
-          const cur = this.getCurrentPop();
-          this.render(cur, this.getPostSkynetPop(cur), I18nEngine.t('scan_future_war'), '-14 / SEC • HK PATROLS');
-
-          clearInterval(this.tickTimer);
-          this.tickTimer = setInterval(() => this.tick(), 1000);
+          document.querySelectorAll('#telemetry [data-war-step]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const side = btn.dataset.warSide;
+              const unit = btn.dataset.warUnit;
+              const dir = Number(btn.dataset.warStep);
+              this.adjust(side, unit, dir);
+            });
+          });
+          document.querySelectorAll('#telemetry [data-war-reinforce]').forEach((btn) => {
+            btn.addEventListener('click', () => this.reinforceSide(btn.dataset.warReinforce));
+          });
+          const simBtn = $('btn-war-simulate');
+          const rstBtn = $('btn-war-reset');
+          if (simBtn) simBtn.addEventListener('click', () => this.simulateBattle());
+          if (rstBtn) rstBtn.addEventListener('click', () => this.reset());
+          this.render();
         }
       };
 
@@ -6304,7 +6848,7 @@
       renderLeaderboard();
       ReelEngine.init();
       ReelEngine.syncLabels();
-      PopulationSimEngine.init();
+      WarRoomEngine.init();
       TerminatorMoviesEngine.init();
       LoreExplainedEngine.init();
       SeasonOneEngine.init();
