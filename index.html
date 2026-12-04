@@ -526,6 +526,46 @@
       }
     }
 
+    /* Compact Home Visitor Counter & Side Vote Buttons */
+    .pulse-btn {
+      cursor: pointer;
+      transition: background 0.18s ease, border-color 0.18s ease, transform 0.12s ease, box-shadow 0.18s ease, opacity 0.2s ease;
+    }
+    .pulse-btn:active:not(:disabled) { transform: scale(0.98); }
+    .pulse-btn:disabled { cursor: default; }
+    .pulse-btn-res {
+      background: rgba(6, 182, 212, 0.13);
+      border: 1px solid rgba(34, 211, 238, 0.42);
+      color: #cffafe;
+    }
+    .pulse-btn-res:hover:not(:disabled) {
+      background: rgba(6, 182, 212, 0.28);
+      border-color: #67e8f9;
+      color: #ffffff;
+    }
+    .pulse-btn-sky {
+      background: rgba(var(--t-accent-rgb), 0.14);
+      border: 1px solid rgba(var(--t-accent-rgb), 0.45);
+      color: var(--t-accent-light);
+    }
+    .pulse-btn-sky:hover:not(:disabled) {
+      background: rgba(var(--t-accent-rgb), 0.3);
+      border-color: var(--t-red);
+      color: #ffffff;
+    }
+    .pulse-chosen-res {
+      background: rgba(6, 182, 212, 0.3) !important;
+      border-color: #22d3ee !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 18px -4px rgba(34, 211, 238, 0.65);
+    }
+    .pulse-chosen-sky {
+      background: rgba(var(--t-accent-rgb), 0.32) !important;
+      border-color: var(--t-red) !important;
+      color: #ffffff !important;
+      box-shadow: 0 0 18px -4px rgba(var(--t-accent-rgb), 0.7);
+    }
+
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar { width: 8px; height: 8px; }
     ::-webkit-scrollbar-track { background: #07090d; }
@@ -717,6 +757,70 @@
 
             <!-- 10 Visual Clip Progress Segments -->
             <div id="reel-scrubber" class="grid grid-cols-10 gap-1.5" aria-hidden="true"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SECTION 1.25: COMPACT VISITOR COUNTER + CHOOSE YOUR SIDE (1x PER PERSON) -->
+      <section id="community-pulse" data-tab-panel="home" class="scroll-mt-20">
+        <div class="hud-frame rounded-lg bg-[#070a10]/95 p-3 sm:p-4 grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
+          <!-- Left: Real Global Site Visitor Counter -->
+          <div class="md:col-span-4 flex md:flex-col items-center md:items-start justify-between gap-2 md:border-r md:border-white/10 md:pr-4">
+            <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-emerald-300 font-bold">
+              <span class="rec-dot inline-block h-2 w-2 rounded-full bg-emerald-400 shrink-0"></span>
+              <span data-i18n="pulse_visitors_label">SITE VISITORS</span>
+            </div>
+            <div class="flex items-baseline gap-2">
+              <span id="pulse-visits-count" class="font-mono-hud text-2xl sm:text-3xl font-black tracking-tight text-white tabular-nums">—</span>
+              <span data-i18n="pulse_visitors_sub" class="font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">GLOBAL ACCESSES</span>
+            </div>
+          </div>
+
+          <!-- Right: Choose Your Side (Resistance vs Skynet — Locked 1x per person) -->
+          <div class="md:col-span-8 space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-2 font-mono-hud text-[11px] uppercase tracking-wider text-white font-bold">
+                <span class="text-[var(--t-red)]">//</span>
+                <span data-i18n="pulse_choose_title">CHOOSE YOUR SIDE</span>
+              </div>
+              <span id="pulse-vote-status" data-i18n="pulse_once_badge" class="font-mono-hud rounded border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-300">
+                1 VOTE PER PERSON
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2">
+              <button id="btn-vote-resistance" type="button" class="pulse-btn pulse-btn-res rounded px-2.5 sm:px-3 py-2 flex items-center justify-between gap-1.5 font-mono-hud text-xs font-black uppercase tracking-wider">
+                <span class="inline-flex items-center gap-1.5 min-w-0 truncate">
+                  <span aria-hidden="true">🛡</span>
+                  <span data-i18n="pulse_side_res" class="truncate">RESISTANCE</span>
+                </span>
+                <span class="inline-flex items-center gap-1 shrink-0 tabular-nums text-[11px]">
+                  <span id="pulse-res-count" class="text-white">0</span>
+                  <span id="pulse-res-pct" class="text-cyan-300">50%</span>
+                </span>
+              </button>
+
+              <button id="btn-vote-skynet" type="button" class="pulse-btn pulse-btn-sky rounded px-2.5 sm:px-3 py-2 flex items-center justify-between gap-1.5 font-mono-hud text-xs font-black uppercase tracking-wider">
+                <span class="inline-flex items-center gap-1.5 min-w-0 truncate">
+                  <span aria-hidden="true">🤖</span>
+                  <span data-i18n="pulse_side_sky" class="truncate">SKYNET</span>
+                </span>
+                <span class="inline-flex items-center gap-1 shrink-0 tabular-nums text-[11px]">
+                  <span id="pulse-sky-count" class="text-white">0</span>
+                  <span id="pulse-sky-pct" class="text-[var(--t-accent-light)]">50%</span>
+                </span>
+              </button>
+            </div>
+
+            <div class="space-y-1">
+              <div class="h-2 w-full overflow-hidden rounded-full bg-black/70 border border-white/10 flex">
+                <div id="pulse-bar-res" class="war-bar-res h-full" style="width: 50%;"></div>
+                <div id="pulse-bar-sky" class="war-bar-sky h-full" style="width: 50%;"></div>
+              </div>
+              <div class="flex items-center justify-end font-mono-hud text-[10px] uppercase tracking-wider text-slate-400">
+                <span id="pulse-total-votes">GLOBAL VOTES: 0</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1782,6 +1886,17 @@
           war_result_res: '✓ RESISTANCE VICTORY — Skynet Central Core destroyed! {units} human units survived.',
           war_result_sky: '☢ SKYNET VICTORY — Defense perimeter breached. {units} machines control the sector.',
           war_result_draw: '⚖ TACTICAL STALEMATE — Heavy casualties on both sides. Reinforce armies for the next wave.',
+          pulse_visitors_label: 'SITE VISITORS',
+          pulse_visitors_sub: 'GLOBAL ACCESSES',
+          pulse_choose_title: 'CHOOSE YOUR SIDE',
+          pulse_once_badge: '1 VOTE PER PERSON',
+          pulse_locked_res: '✓ LOCKED: RESISTANCE',
+          pulse_locked_sky: '✓ LOCKED: SKYNET',
+          pulse_side_res: 'RESISTANCE',
+          pulse_side_sky: 'SKYNET',
+          pulse_total_votes: 'GLOBAL VOTES',
+          pulse_toast_res: '✓ SIDE LOCKED — YOU JOINED THE RESISTANCE!',
+          pulse_toast_sky: '☢ SIDE LOCKED — YOU JOINED SKYNET!',
           quiz_eyebrow: '// 260 QUESTIONS • 4 LEVELS',
           quiz_title: 'T-800 QUIZ',
           quiz_name_label: 'YOUR NAME',
@@ -2047,6 +2162,17 @@
           war_result_res: '✓ VITÓRIA DA RESISTÊNCIA — Núcleo da Skynet destruído! {units} unidades humanas sobreviveram.',
           war_result_sky: '☢ VITÓRIA DA SKYNET — Linha defensiva rompida. {units} máquinas dominam o campo de batalha.',
           war_result_draw: '⚖ EMPATE TÁTICO — Baixas pesadas dos dois lados. Reforce os exércitos para a próxima onda.',
+          pulse_visitors_label: 'VISITANTES DO SITE',
+          pulse_visitors_sub: 'ACESSOS GLOBAIS',
+          pulse_choose_title: 'ESCOLHA SEU LADO',
+          pulse_once_badge: '1 VOTO POR PESSOA',
+          pulse_locked_res: '✓ GRAVADO: RESISTÊNCIA',
+          pulse_locked_sky: '✓ GRAVADO: SKYNET',
+          pulse_side_res: 'RESISTÊNCIA',
+          pulse_side_sky: 'SKYNET',
+          pulse_total_votes: 'VOTOS GLOBAIS',
+          pulse_toast_res: '✓ LADO GRAVADO — VOCÊ ESCOLHEU A RESISTÊNCIA!',
+          pulse_toast_sky: '☢ LADO GRAVADO — VOCÊ ESCOLHEU A SKYNET!',
           quiz_eyebrow: '// 260 PERGUNTAS • 4 NÍVEIS',
           quiz_title: 'QUIZ T-800',
           quiz_name_label: 'SEU NOME',
@@ -2312,6 +2438,17 @@
           war_result_res: '✓ VICTORIA HUMANA — ¡Núcleo de Skynet destruido! {units} unidades de la Resistencia sobrevivieron.',
           war_result_sky: '☢ VICTORIA DE SKYNET — La línea defensiva cayó. {units} máquinas dominan el sector.',
           war_result_draw: '⚖ EMPATE TÁCTICO — Ambos bandos sufrieron graves bajas. Refuerza tropas para la siguiente oleada.',
+          pulse_visitors_label: 'VISITANTES DEL SITIO',
+          pulse_visitors_sub: 'ACCESOS GLOBALES',
+          pulse_choose_title: 'ELIGE TU BANDO',
+          pulse_once_badge: '1 VOTO POR PERSONA',
+          pulse_locked_res: '✓ REGISTRADO: RESISTENCIA',
+          pulse_locked_sky: '✓ REGISTRADO: SKYNET',
+          pulse_side_res: 'RESISTENCIA',
+          pulse_side_sky: 'SKYNET',
+          pulse_total_votes: 'VOTOS GLOBALES',
+          pulse_toast_res: '✓ VOTO GUARDADO — ¡TE UNISTE A LA RESISTENCIA!',
+          pulse_toast_sky: '☢ VOTO GUARDADO — ¡TE UNISTE A SKYNET!',
           quiz_eyebrow: '// 260 PREGUNTAS • 4 NIVELES',
           quiz_title: 'QUIZ T-800',
           quiz_name_label: 'TU NOMBRE',
@@ -2533,6 +2670,9 @@
           if (typeof LoreExplainedEngine !== 'undefined') LoreExplainedEngine.render();
           if (typeof WarRoomEngine !== 'undefined') {
             WarRoomEngine.render();
+          }
+          if (typeof CommunityPulseEngine !== 'undefined') {
+            CommunityPulseEngine.render();
           }
           if (announce && typeof showToast === 'function') {
             showToast(this.t('toast_lang_changed'));
@@ -5697,6 +5837,212 @@
       };
 
       // =========================================================
+      // 16A-2. COMMUNITY PULSE — GLOBAL VISITOR COUNTER & FACTION VOTE
+      // =========================================================
+      const CommunityPulseEngine = {
+        API_BASE: 'https://abacus.jasoncameron.dev',
+        NAMESPACE: 'echoesofskynet-portal-v1',
+        KEYS: {
+          visits: 'visits',
+          resistance: 'vote-resistance',
+          skynet: 'vote-skynet'
+        },
+        LS_VISITED: 'eos_visited_v1',
+        LS_VOTE: 'eos_side_vote_v1',
+        LS_CACHE: 'eos_pulse_cache_v1',
+        counts: { visits: null, resistance: 0, skynet: 0 },
+        userVote: '', // '' | 'resistance' | 'skynet'
+        voting: false,
+
+        getCookie(name) {
+          try {
+            const m = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+            return m ? decodeURIComponent(m[1]) : '';
+          } catch { return ''; }
+        },
+
+        setCookie(name, value) {
+          try {
+            document.cookie = `${name}=${encodeURIComponent(value)}; max-age=31536000; path=/; SameSite=Lax`;
+          } catch {}
+        },
+
+        readSavedVote() {
+          const fromLs = Storage.get(this.LS_VOTE, '');
+          const fromCk = this.getCookie(this.LS_VOTE);
+          const v = (fromLs === 'resistance' || fromLs === 'skynet') ? fromLs
+                  : (fromCk === 'resistance' || fromCk === 'skynet') ? fromCk : '';
+          if (v) {
+            Storage.set(this.LS_VOTE, v);
+            this.setCookie(this.LS_VOTE, v);
+          }
+          return v;
+        },
+
+        hasVisitedBefore() {
+          return Boolean(Storage.get(this.LS_VISITED, false) || this.getCookie(this.LS_VISITED) === '1');
+        },
+
+        markVisited() {
+          Storage.set(this.LS_VISITED, true);
+          this.setCookie(this.LS_VISITED, '1');
+        },
+
+        saveCache() {
+          Storage.set(this.LS_CACHE, this.counts);
+        },
+
+        loadCache() {
+          const c = Storage.get(this.LS_CACHE, null);
+          if (c && typeof c === 'object') {
+            if (typeof c.visits === 'number') this.counts.visits = c.visits;
+            if (typeof c.resistance === 'number') this.counts.resistance = c.resistance;
+            if (typeof c.skynet === 'number') this.counts.skynet = c.skynet;
+          }
+        },
+
+        async fetchCounter(op, key) {
+          const url = `${this.API_BASE}/${op}/${this.NAMESPACE}/${key}`;
+          const res = await fetch(url, { mode: 'cors', cache: 'no-store' });
+          if (res.status === 404) return 0;
+          if (!res.ok) throw new Error('Counter HTTP ' + res.status);
+          const data = await res.json();
+          return typeof data.value === 'number' ? data.value : 0;
+        },
+
+        async syncGlobal() {
+          try {
+            const visitOp = this.hasVisitedBefore() ? 'get' : 'hit';
+            const [visits, resVotes, skyVotes] = await Promise.all([
+              this.fetchCounter(visitOp, this.KEYS.visits),
+              this.fetchCounter('get', this.KEYS.resistance),
+              this.fetchCounter('get', this.KEYS.skynet)
+            ]);
+            if (visitOp === 'hit') this.markVisited();
+            this.counts.visits = Math.max(1, visits);
+            this.counts.resistance = Math.max(0, resVotes);
+            this.counts.skynet = Math.max(0, skyVotes);
+            this.saveCache();
+          } catch {
+            // Offline / adblocker fallback — keep cached counts & at least 1 visit
+            if (typeof this.counts.visits !== 'number' || this.counts.visits < 1) {
+              this.counts.visits = 1;
+            }
+          }
+          this.render();
+        },
+
+        async castVote(side) {
+          if (this.voting || this.userVote) return;
+          if (side !== 'resistance' && side !== 'skynet') return;
+          this.voting = true;
+
+          // Optimistic lock & instant UX feedback
+          this.userVote = side;
+          Storage.set(this.LS_VOTE, side);
+          this.setCookie(this.LS_VOTE, side);
+          this.counts[side] = (this.counts[side] || 0) + 1;
+          this.saveCache();
+
+          if (side === 'resistance') {
+            SoundFX.tone(520, 0.08, 'triangle', 0.045, 0);
+            SoundFX.tone(740, 0.14, 'triangle', 0.05, 0.08);
+          } else {
+            SoundFX.tone(300, 0.09, 'sawtooth', 0.045, 0);
+            SoundFX.tone(190, 0.16, 'sawtooth', 0.05, 0.09);
+          }
+          this.render();
+
+          try {
+            const exact = await this.fetchCounter('hit', this.KEYS[side]);
+            if (exact > 0) {
+              this.counts[side] = exact;
+              this.saveCache();
+            }
+          } catch {
+            // Keep local recorded vote even if counter API is blocked by an ad-blocker
+          } finally {
+            this.voting = false;
+            this.render();
+            const toastKey = side === 'resistance' ? 'pulse_toast_res' : 'pulse_toast_sky';
+            showToast(I18nEngine.t(toastKey));
+          }
+        },
+
+        render() {
+          const visitsEl = $('pulse-visits-count');
+          const resCountEl = $('pulse-res-count');
+          const skyCountEl = $('pulse-sky-count');
+          const resPctEl = $('pulse-res-pct');
+          const skyPctEl = $('pulse-sky-pct');
+          const barRes = $('pulse-bar-res');
+          const barSky = $('pulse-bar-sky');
+          const statusEl = $('pulse-vote-status');
+          const totalEl = $('pulse-total-votes');
+          const btnRes = $('btn-vote-resistance');
+          const btnSky = $('btn-vote-skynet');
+
+          if (visitsEl) {
+            visitsEl.textContent = typeof this.counts.visits === 'number'
+              ? this.counts.visits.toLocaleString('en-US')
+              : '—';
+          }
+
+          const r = Math.max(0, this.counts.resistance || 0);
+          const s = Math.max(0, this.counts.skynet || 0);
+          const total = r + s;
+          const resPct = total > 0 ? Math.round((r / total) * 100) : 50;
+          const skyPct = total > 0 ? (100 - resPct) : 50;
+
+          if (resCountEl) resCountEl.textContent = r.toLocaleString('en-US');
+          if (skyCountEl) skyCountEl.textContent = s.toLocaleString('en-US');
+          if (resPctEl) resPctEl.textContent = `${resPct}%`;
+          if (skyPctEl) skyPctEl.textContent = `${skyPct}%`;
+          if (barRes) barRes.style.width = `${resPct}%`;
+          if (barSky) barSky.style.width = `${skyPct}%`;
+          if (totalEl) {
+            totalEl.textContent = `${I18nEngine.t('pulse_total_votes')}: ${total.toLocaleString('en-US')}`;
+          }
+
+          const locked = Boolean(this.userVote);
+          if (btnRes) {
+            btnRes.disabled = locked || this.voting;
+            btnRes.classList.toggle('pulse-chosen-res', this.userVote === 'resistance');
+            btnRes.classList.toggle('opacity-55', locked && this.userVote !== 'resistance');
+          }
+          if (btnSky) {
+            btnSky.disabled = locked || this.voting;
+            btnSky.classList.toggle('pulse-chosen-sky', this.userVote === 'skynet');
+            btnSky.classList.toggle('opacity-55', locked && this.userVote !== 'skynet');
+          }
+
+          if (statusEl) {
+            if (this.userVote === 'resistance') {
+              statusEl.textContent = I18nEngine.t('pulse_locked_res');
+              statusEl.className = 'font-mono-hud rounded border border-cyan-400/55 bg-cyan-500/15 px-2 py-0.5 text-[10px] font-bold uppercase text-cyan-200';
+            } else if (this.userVote === 'skynet') {
+              statusEl.textContent = I18nEngine.t('pulse_locked_sky');
+              statusEl.className = 'font-mono-hud rounded border border-[rgba(var(--t-accent-rgb),0.55)] bg-[rgba(var(--t-accent-rgb),0.18)] px-2 py-0.5 text-[10px] font-bold uppercase text-[var(--t-accent-light)]';
+            } else {
+              statusEl.textContent = I18nEngine.t('pulse_once_badge');
+              statusEl.className = 'font-mono-hud rounded border border-white/15 bg-white/5 px-2 py-0.5 text-[10px] font-bold uppercase text-slate-300';
+            }
+          }
+        },
+
+        init() {
+          this.loadCache();
+          this.userVote = this.readSavedVote();
+          const btnRes = $('btn-vote-resistance');
+          const btnSky = $('btn-vote-skynet');
+          if (btnRes) btnRes.addEventListener('click', () => this.castVote('resistance'));
+          if (btnSky) btnSky.addEventListener('click', () => this.castVote('skynet'));
+          this.render();
+          this.syncGlobal();
+        }
+      };
+
+      // =========================================================
       // 16B. SKYNET UNIVERSE — SEASON 1 (FILM 0 + CHAPTERS 1–10 + SPIN-OFF 01)
       // Release cadence: approx. every 15 days starting Chapter 1 on Dec 4
       // Status options: 'live' | 'ready' | 'review' | 'polish' | 'almost' | 'next' | 'planning' | 'script'
@@ -6292,6 +6638,7 @@
           'about-creator'
         ],
         subAnchorMap: {
+          'community-pulse': 'home',
           telemetry: 'home',
           'season-1': 'skynet-universe',
           'behind-the-scenes': 'videos',
@@ -6854,6 +7201,7 @@
       renderLeaderboard();
       ReelEngine.init();
       ReelEngine.syncLabels();
+      CommunityPulseEngine.init();
       WarRoomEngine.init();
       TerminatorMoviesEngine.init();
       LoreExplainedEngine.init();
